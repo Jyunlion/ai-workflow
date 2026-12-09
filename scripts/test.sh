@@ -6,16 +6,23 @@ T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 pass() { printf '  ✅ %s\n' "$*"; }
 fail() { printf '  ❌ %s\n' "$*"; [ -n "${GITHUB_ACTIONS:-}" ] && printf '::error::%s\n' "$*" | tr '\n' ' ' && echo; exit 1; }
 trap 'rc=$?; [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error::test.sh line $LINENO exit $rc: $BASH_COMMAND"' ERR
+bootstrap() {
+  local out
+  if ! out="$("$KIT/scripts/bootstrap.sh" "$@" 2>&1)"; then
+    local trace; trace="$(bash -x "$KIT/scripts/bootstrap.sh" "$@" 2>&1 | tail -8 | tr '\n' ' ')"
+    fail "bootstrap $* 失敗：$(printf '%s' "$out" | tail -3 | tr '\n' ' ') ｜ trace: $trace"
+  fi
+}
 doctor_ok() { local out; out="$("$1/.agents/doctor.sh" "$1" 2>&1)" || fail "doctor 失敗：$(printf '%s' "$out" | grep -E '❌' | tr '\n' ' ')"; }
 
 echo "==> 新專案"
 mkdir "$T/a"; git -C "$T/a" init -q
-"$KIT/scripts/bootstrap.sh" "$T/a" >/dev/null
+bootstrap "$T/a"
 doctor_ok "$T/a"; pass "doctor 通過"
 [ -L "$T/a/.claude/skills/wf-plan" ] && pass "skills 以符號連結提供給 Claude" || fail "缺少 skills 連結"
 
 echo "==> 重複執行不會產生變更"
-cp -R "$T/a" "$T/a0"; "$KIT/scripts/bootstrap.sh" "$T/a" >/dev/null
+cp -R "$T/a" "$T/a0"; bootstrap "$T/a"
 diff -r "$T/a0" "$T/a" >/dev/null && pass "冪等" || fail "第二次執行產生了變更"
 
 echo "==> 既有專案"
@@ -24,7 +31,7 @@ printf '# Existing\n\nUse pnpm.\n' > "$T/b/AGENTS.md"
 printf '# Claude notes\n' > "$T/b/CLAUDE.md"
 printf '{"theme":"dark","contextFileName":"GEMINI.md"}\n' > "$T/b/.gemini/settings.json"
 printf -- '---\nname: deploy\ndescription: Deploy the app.\n---\n' > "$T/b/.agents/skills/deploy/SKILL.md"
-"$KIT/scripts/bootstrap.sh" "$T/b" >/dev/null
+bootstrap "$T/b"
 grep -q 'Use pnpm.' "$T/b/AGENTS.md" && pass "保留既有 AGENTS.md 內容" || fail "既有內容遺失"
 [ "$(head -1 "$T/b/CLAUDE.md")" = "@AGENTS.md" ] && grep -q 'Claude notes' "$T/b/CLAUDE.md" && pass "CLAUDE.md 加入匯入並保留內容" || fail "CLAUDE.md 處理錯誤"
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["theme"]=="dark" and d["context"]["fileName"][0]=="AGENTS.md" and "contextFileName" not in d' "$T/b/.gemini/settings.json" \
@@ -34,7 +41,7 @@ doctor_ok "$T/b"; pass "doctor 通過"
 
 echo "==> 複製模式與不同步偵測"
 mkdir "$T/c"; git -C "$T/c" init -q
-"$KIT/scripts/bootstrap.sh" --copy "$T/c" >/dev/null
+bootstrap --copy "$T/c"
 [ -d "$T/c/.claude/skills/wf-plan" ] && [ ! -L "$T/c/.claude/skills/wf-plan" ] && pass "以複本提供" || fail "複製模式失敗"
 echo drift >> "$T/c/.claude/skills/wf-plan/SKILL.md"
 if "$T/c/.agents/doctor.sh" "$T/c" >/dev/null; then fail "doctor 沒抓到不同步"; else pass "doctor 抓到不同步"; fi
@@ -52,20 +59,20 @@ HOME="$H" "$KIT/scripts/install-global.sh" --uninstall >/dev/null
 
 echo "==> 舊版 skill 名稱遷移"
 mkdir "$T/m"; git -C "$T/m" init -q
-"$KIT/scripts/bootstrap.sh" "$T/m" >/dev/null
+bootstrap "$T/m"
 for s in plan verify review ship; do
   mkdir -p "$T/m/.agents/skills/$s"
   sed -e "s/^name: wf-$s$/name: $s/" "$KIT/template/.agents/skills/wf-$s/SKILL.md" > "$T/m/.agents/skills/$s/SKILL.md"
   ln -s "../../.agents/skills/$s" "$T/m/.claude/skills/$s"
 done
 sed -e 's/^description: .*/description: My own plan skill./' "$T/m/.agents/skills/plan/SKILL.md" > "$T/m/own.md"
-"$KIT/scripts/bootstrap.sh" "$T/m" >/dev/null
+bootstrap "$T/m"
 [ ! -e "$T/m/.agents/skills/verify" ] && [ ! -L "$T/m/.claude/skills/verify" ] && pass "移除舊版 skill 與連結" || fail "舊版 skill 未移除"
 mkdir -p "$T/m/.agents/skills/plan"; cp "$T/m/own.md" "$T/m/.agents/skills/plan/SKILL.md"
-"$KIT/scripts/bootstrap.sh" "$T/m" >/dev/null
+bootstrap "$T/m"
 [ -f "$T/m/.agents/skills/plan/SKILL.md" ] && pass "保留使用者自己的同名 skill" || fail "誤刪使用者 skill"
 ln -s ../../.agents/skills/gone "$T/m/.claude/skills/gone"
-"$KIT/scripts/bootstrap.sh" "$T/m" >/dev/null
+bootstrap "$T/m"
 [ ! -L "$T/m/.claude/skills/gone" ] && pass "清除失效連結" || fail "失效連結未清除"
 doctor_ok "$T/m"; pass "doctor 通過"
 
