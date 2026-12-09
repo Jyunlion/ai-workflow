@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# End-to-end tests for bootstrap.sh, doctor.sh and install-global.sh. Run from anywhere.
+set -euo pipefail
+KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
+pass() { printf '  ✅ %s\n' "$*"; }
+fail() { printf '  ❌ %s\n' "$*"; exit 1; }
+
+echo "==> 新專案"
+mkdir "$T/a"; git -C "$T/a" init -q
+"$KIT/scripts/bootstrap.sh" "$T/a" >/dev/null
+"$T/a/.agents/doctor.sh" "$T/a" >/dev/null && pass "doctor 通過" || fail "doctor 失敗"
+[ -L "$T/a/.claude/skills/plan" ] && pass "skills 以符號連結提供給 Claude" || fail "缺少 skills 連結"
+
+echo "==> 重複執行不會產生變更"
+cp -R "$T/a" "$T/a0"; "$KIT/scripts/bootstrap.sh" "$T/a" >/dev/null
+diff -r "$T/a0" "$T/a" >/dev/null && pass "冪等" || fail "第二次執行產生了變更"
+
+echo "==> 既有專案"
+mkdir -p "$T/b/.gemini" "$T/b/.agents/skills/deploy"; git -C "$T/b" init -q
+printf '# Existing\n\nUse pnpm.\n' > "$T/b/AGENTS.md"
+printf '# Claude notes\n' > "$T/b/CLAUDE.md"
+printf '{"theme":"dark","contextFileName":"GEMINI.md"}\n' > "$T/b/.gemini/settings.json"
+printf -- '---\nname: deploy\ndescription: Deploy the app.\n---\n' > "$T/b/.agents/skills/deploy/SKILL.md"
+"$KIT/scripts/bootstrap.sh" "$T/b" >/dev/null
+grep -q 'Use pnpm.' "$T/b/AGENTS.md" && pass "保留既有 AGENTS.md 內容" || fail "既有內容遺失"
+[ "$(head -1 "$T/b/CLAUDE.md")" = "@AGENTS.md" ] && grep -q 'Claude notes' "$T/b/CLAUDE.md" && pass "CLAUDE.md 加入匯入並保留內容" || fail "CLAUDE.md 處理錯誤"
+python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["theme"]=="dark" and d["context"]["fileName"][0]=="AGENTS.md" and "contextFileName" not in d' "$T/b/.gemini/settings.json" \
+  && pass "Gemini 設定合併正確" || fail "Gemini 設定合併錯誤"
+[ -L "$T/b/.claude/skills/deploy" ] && pass "專案自訂 skill 也連結給 Claude" || fail "自訂 skill 未連結"
+"$T/b/.agents/doctor.sh" "$T/b" >/dev/null && pass "doctor 通過" || fail "doctor 失敗"
+
+echo "==> 複製模式與不同步偵測"
+mkdir "$T/c"; git -C "$T/c" init -q
+"$KIT/scripts/bootstrap.sh" --copy "$T/c" >/dev/null
+[ -d "$T/c/.claude/skills/plan" ] && [ ! -L "$T/c/.claude/skills/plan" ] && pass "以複本提供" || fail "複製模式失敗"
+echo drift >> "$T/c/.claude/skills/plan/SKILL.md"
+if "$T/c/.agents/doctor.sh" "$T/c" >/dev/null; then fail "doctor 沒抓到不同步"; else pass "doctor 抓到不同步"; fi
+
+echo "==> 全域設定"
+H="$T/home"; mkdir -p "$H/.claude"; printf '# Mine\n' > "$H/.claude/CLAUDE.md"
+HOME="$H" "$KIT/scripts/install-global.sh" >/dev/null
+for f in .claude/CLAUDE.md .codex/AGENTS.md .gemini/GEMINI.md; do
+  grep -q 'ai-workflow:global:start' "$H/$f" || fail "$f 未安裝"
+done
+grep -q '# Mine' "$H/.claude/CLAUDE.md" && pass "安裝並保留個人內容" || fail "個人內容遺失"
+HOME="$H" "$KIT/scripts/install-global.sh" | grep -q '已更新' && fail "重複安裝不應變更" || pass "冪等"
+HOME="$H" "$KIT/scripts/install-global.sh" --uninstall >/dev/null
+! grep -q 'ai-workflow' "$H/.claude/CLAUDE.md" && [ ! -e "$H/.codex/AGENTS.md" ] && pass "解除安裝" || fail "解除安裝失敗"
+
+echo; echo "全部通過"

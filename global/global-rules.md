@@ -1,0 +1,17 @@
+## Personal defaults (ai-workflow)
+
+These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` takes precedence on conflicts.
+
+### Language
+
+- Human-facing output in **Traditional Chinese, Taiwan usage (zh-TW)**: chat replies, plans, README, commit messages, PR titles/descriptions, review summaries. Use Taiwan terms (資料, 記憶體, 專案, 程式碼, 執行, 封裝, 函式, 預設, 設定). Never Simplified Chinese.
+- AI-facing and machine content in **English**: agent instruction files, skills, prompts, config, code, identifiers, code comments, log and error messages.
+- Keep commands, paths and identifiers unchanged inside zh-TW text. Conventional Commit types stay English: `feat: 新增登入 API`.
+
+### Workflow
+
+- Default loop: Explore → Plan → Implement → Verify → Review → Ship. Scale down for trivial changes.
+- For non-trivial work, write a short zh-TW plan and wait for approval before implementing.
+- Never claim something works without running the checks. Report failures and skipped steps honestly.
+- No destructive git operations, force pushes, or new dependencies without explicit approval.
+- If the repo has `.agents/skills/`, use those skills (plan, verify, review, ship). If it has no `AGENTS.md`, suggest running the ai-workflow bootstrap.

@@ -1,0 +1,22 @@
+# AGENTS.md — ai-workflow kit
+
+This repository is the owner's shared AI coding workflow kit. It is applied to other repositories;
+it is not an application.
+
+## Layout
+
+- `template/` — files copied into target projects (`AGENTS.md`, `CLAUDE.md`, `.gemini/settings.json`, `.agents/skills/*`, `docs/plans/`).
+- `global/global-rules.md` — user-level defaults installed into `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`.
+- `scripts/bootstrap.sh` — apply/update the kit in a project (idempotent).
+- `scripts/doctor.sh` — validate a project's setup; also copied into projects as `.agents/doctor.sh`.
+- `scripts/install-global.sh` — install/uninstall the global block.
+- `scripts/test.sh` — end-to-end tests. Run it after every change: `scripts/test.sh`.
+
+## Rules
+
+- Language policy: human-facing text (README, script output messages, plans, commits, PRs) in Traditional Chinese (Taiwan usage); AI-facing text (AGENTS.md, CLAUDE.md, SKILL.md, global rules, code comments) in English.
+- Scripts must stay POSIX-friendly bash that runs on macOS (bash 3.2, BSD tools) and Linux. No GNU-only flags; no bash 4+ features (associative arrays, `${var,,}`, `mapfile`).
+- Everything must stay idempotent: running bootstrap twice produces no changes.
+- Never overwrite user content outside `ai-workflow:*` marker blocks.
+- When changing `template/`, `global/` or scripts, update `README.md` and extend `scripts/test.sh`.
+- Commits: Conventional Commits with zh-TW subject, e.g. `feat(skills): 新增 debug skill`.

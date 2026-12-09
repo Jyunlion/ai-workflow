@@ -1,0 +1,131 @@
+# ai-workflow
+
+讓所有專案不論用 **Claude Code、Codex 或 Gemini CLI**（以及 Cursor、Copilot 等支援 `AGENTS.md` 的工具）開發，都遵循同一套 AI 工作流程。
+
+## 設計原則
+
+| 原則 | 做法 |
+|------|------|
+| **單一事實來源** | 所有 AI 共用規則只寫在 `AGENTS.md`（業界跨工具標準），各工具的專屬檔案只「指向」它 |
+| **共用技能** | 工作流程步驟封裝成 [Agent Skills](https://agentskills.io)（`SKILL.md` 開放標準），放在 `.agents/skills/` |
+| **語言分流** | 給人看的（對話、計畫、README、commit、PR）用台灣繁體中文；給 AI 看的（指令檔、skill、程式碼、註解）用英文 |
+| **可更新** | 共用規則包在 `ai-workflow:core` 標記區塊中，重跑 bootstrap 就能更新，不會動到你寫的專案內容 |
+
+### 各工具如何讀到同一份規則
+
+| 工具 | 專案指令 | Skills |
+|------|----------|--------|
+| Claude Code | `CLAUDE.md` 第一行 `@AGENTS.md` 匯入 | `.claude/skills/<name>` → 符號連結到 `.agents/skills/<name>` |
+| Codex | 原生讀 `AGENTS.md` | 原生讀 `.agents/skills/` |
+| Gemini CLI | `.gemini/settings.json` 設定 `context.fileName` 包含 `AGENTS.md` | 讀 `.agents/skills/`（`AGENTS.md` 也有指示 AI 去讀） |
+| Cursor / Copilot 等 | 原生讀 `AGENTS.md` | 依工具支援程度 |
+
+> 新版 Claude Code 在沒有 `CLAUDE.md` 時也會直接讀 `AGENTS.md`，但保留 `CLAUDE.md` + `@AGENTS.md` 是官方建議、相容舊版，也方便放 Claude 專屬設定。
+
+## 工作流程
+
+```
+探索 Explore → 計畫 Plan → 實作 Implement → 驗證 Verify → 審查 Review → 交付 Ship
+```
+
+| 階段 | Skill | 說明 |
+|------|-------|------|
+| 計畫 | `plan` | 非瑣碎變更先寫計畫到 `docs/plans/YYYY-MM-DD-*.md`（繁中），**等你核准才開始寫程式** |
+| 驗證 | `verify` | 實際執行測試、lint、型別檢查、建置，用表格誠實回報結果 |
+| 審查 | `review` | 以資深工程師角度審查自己的 diff：正確性、資安、資料安全、測試、範圍 |
+| 交付 | `ship` | Conventional Commits（類型英文、摘要繁中），推送分支，你要求時才開 PR |
+
+小變更（例如修錯字）會自動縮短流程，直接實作 + 驗證。
+
+在 Claude Code 中可直接用 `/plan`、`/verify`、`/review`、`/ship` 呼叫；其他工具也可以直接說「用 plan skill 規劃這個功能」。
+
+## 使用方式
+
+### 1. 每台電腦裝一次：全域預設
+
+讓沒有導入本套件的專案，也會遵守語言與基本工作流程規則：
+
+```bash
+git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
+```
+
+```bash
+~/ai-workflow/scripts/install-global.sh
+```
+
+會在以下檔案加入一個標記區塊（保留你原本的內容，並備份成 `.bak`）：
+
+- `~/.claude/CLAUDE.md`（Claude Code）
+- `~/.codex/AGENTS.md`（Codex）
+- `~/.gemini/GEMINI.md`（Gemini CLI）
+
+移除：`~/ai-workflow/scripts/install-global.sh --uninstall`
+
+### 2. 每個專案：導入工作流程
+
+新專案或既有專案都適用：
+
+```bash
+~/ai-workflow/scripts/bootstrap.sh /path/to/your-project
+```
+
+接著請 AI 幫你補完專案資訊（在專案中對任一個 AI 說）：
+
+> 請依照專案內容補完 AGENTS.md 的 Project 區塊，並執行 .agents/doctor.sh 確認設定
+
+最後提交：
+
+```bash
+git add AGENTS.md CLAUDE.md .agents .claude .gemini docs/plans && git commit -m "chore: 導入 ai-workflow"
+```
+
+導入後專案會多出：
+
+```
+AGENTS.md                 # 共用指令（Project 區塊由你填，core 區塊由套件管理）
+CLAUDE.md                 # @AGENTS.md
+.gemini/settings.json     # 讓 Gemini CLI 讀 AGENTS.md
+.agents/skills/           # plan / verify / review / ship（+ 你自己的 skills）
+.agents/doctor.sh         # 設定檢查
+.claude/skills/           # 符號連結到 .agents/skills
+docs/plans/               # AI 寫的實作計畫（繁中）
+```
+
+**既有專案的處理方式：**
+
+- 已有 `AGENTS.md`：保留原內容，在最後附加共用規則區塊
+- 已有 `CLAUDE.md`：保留原內容，在開頭加入 `@AGENTS.md`（建議之後把共用內容搬進 `AGENTS.md`）
+- 已有 `.gemini/settings.json`：保留其他設定，只合併 `context.fileName`
+- 先預覽不寫入：加 `--dry-run`
+
+### 3. 更新
+
+套件更新後，在每個專案重跑一次即可（冪等，沒有變更就不會動任何檔案）：
+
+```bash
+cd ~/ai-workflow && git pull && ./scripts/bootstrap.sh /path/to/your-project
+```
+
+### 新增專案專屬 skill
+
+在專案中建立 `.agents/skills/<名稱>/SKILL.md`（名稱只能用小寫英數與 `-`，內容用英文），然後重跑 bootstrap，就會自動連結給 Claude Code。
+
+### Windows
+
+請用 Git Bash 執行。若無法建立符號連結，bootstrap 會自動改用複製模式（也可手動加 `--copy`）；複製模式下請只修改 `.agents/skills/`，改完重跑 bootstrap 同步，`doctor.sh` 會檢查是否不同步。
+
+## 檢查與測試
+
+```bash
+.agents/doctor.sh          # 在專案中檢查設定是否完整
+```
+
+```bash
+~/ai-workflow/scripts/test.sh   # 套件本身的端對端測試（CI 會在 Linux 與 macOS 執行）
+```
+
+## 自訂
+
+- 想調整所有專案共用的規則 → 改 `template/AGENTS.md` 的 core 區塊與 `template/.agents/skills/`
+- 想調整個人全域預設 → 改 `global/global-rules.md`，再執行 `install-global.sh`
+- 給 AI 看的內容一律用英文撰寫；給人看的一律用台灣繁體中文
