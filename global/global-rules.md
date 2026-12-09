@@ -8,11 +8,16 @@ These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GE
 - AI-facing and machine content in **English**: agent instruction files, skills, prompts, config, code, identifiers, log and error messages.
 - Keep commands, paths and identifiers unchanged inside zh-TW text. Conventional Commit types stay English: `feat: 新增登入 API`.
 
+### Tech stack
+
+- New projects and components: backend in **Rust or Go** only (Go by default; Rust for performance-critical, low-level or WASM work); web frontend in **React** with TypeScript (Vite). Existing projects keep their current stack.
+- Installing packages and tools is allowed whenever needed, without asking. Use the ecosystem's package manager, commit lockfiles, and list what was added and why.
+
 ### Workflow
 
 - Default loop: Explore → Plan → Implement → Verify → Review → Ship. Scale down for trivial changes.
 - For non-trivial work, write a short zh-TW plan and wait for approval before implementing.
 - Never claim something works without running the checks. Report failures and skipped steps honestly.
 - **No code comments.** Make code self-explanatory through clear naming, small functions and types. Only exceptions: comments a tool requires to work (shebangs, lint/type-checker directives, license headers, doc comments a public API generator needs). Do not add explanatory or TODO comments; put explanations in the plan, commit message or PR instead. Leave existing comments alone unless the code they describe changes.
-- No destructive git operations, force pushes, or new dependencies without explicit approval.
+- No destructive git operations or force pushes without explicit approval.
 - If the repo has `.agents/skills/`, use those skills (plan, verify, review, ship). If it has no `AGENTS.md`, suggest running the ai-workflow bootstrap.

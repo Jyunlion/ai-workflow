@@ -9,6 +9,7 @@
 | **單一事實來源** | 所有 AI 共用規則只寫在 `AGENTS.md`（業界跨工具標準），各工具的專屬檔案只「指向」它 |
 | **共用技能** | 工作流程步驟封裝成 [Agent Skills](https://agentskills.io)（`SKILL.md` 開放標準），放在 `.agents/skills/` |
 | **語言分流** | 給人看的（對話、計畫、README、commit、PR）用台灣繁體中文；給 AI 看的（指令檔、skill、程式碼）用英文 |
+| **技術選型** | 後端只用 Rust 或 Go（預設 Go；效能關鍵、底層或 WASM 用 Rust）；Web 前端用 React + TypeScript（Vite）；需要的套件與工具可直接安裝，不需事先詢問。既有專案沿用原本的技術 |
 | **程式碼不寫註解** | 靠清楚的命名與結構讓程式碼自我說明；說明寫在計畫、commit 或 PR。僅保留工具運作必要的註解（如 shebang、lint 指令、授權標頭） |
 | **可更新** | 共用規則包在 `ai-workflow:core` 標記區塊中，重跑 bootstrap 就能更新，不會動到你寫的專案內容 |
 
