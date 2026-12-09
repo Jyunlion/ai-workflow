@@ -4,12 +4,14 @@ set -euo pipefail
 KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 pass() { printf '  ✅ %s\n' "$*"; }
-fail() { printf '  ❌ %s\n' "$*"; exit 1; }
+fail() { printf '  ❌ %s\n' "$*"; [ -n "${GITHUB_ACTIONS:-}" ] && printf '::error::%s\n' "$*" | tr '\n' ' ' && echo; exit 1; }
+trap 'rc=$?; [ -n "${GITHUB_ACTIONS:-}" ] && echo "::error::test.sh line $LINENO exit $rc: $BASH_COMMAND"' ERR
+doctor_ok() { local out; out="$("$1/.agents/doctor.sh" "$1" 2>&1)" || fail "doctor 失敗：$(printf '%s' "$out" | grep -E '❌' | tr '\n' ' ')"; }
 
 echo "==> 新專案"
 mkdir "$T/a"; git -C "$T/a" init -q
 "$KIT/scripts/bootstrap.sh" "$T/a" >/dev/null
-"$T/a/.agents/doctor.sh" "$T/a" >/dev/null && pass "doctor 通過" || fail "doctor 失敗"
+doctor_ok "$T/a"; pass "doctor 通過"
 [ -L "$T/a/.claude/skills/wf-plan" ] && pass "skills 以符號連結提供給 Claude" || fail "缺少 skills 連結"
 
 echo "==> 重複執行不會產生變更"
@@ -28,7 +30,7 @@ grep -q 'Use pnpm.' "$T/b/AGENTS.md" && pass "保留既有 AGENTS.md 內容" || 
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["theme"]=="dark" and d["context"]["fileName"][0]=="AGENTS.md" and "contextFileName" not in d' "$T/b/.gemini/settings.json" \
   && pass "Gemini 設定合併正確" || fail "Gemini 設定合併錯誤"
 [ -L "$T/b/.claude/skills/deploy" ] && pass "專案自訂 skill 也連結給 Claude" || fail "自訂 skill 未連結"
-"$T/b/.agents/doctor.sh" "$T/b" >/dev/null && pass "doctor 通過" || fail "doctor 失敗"
+doctor_ok "$T/b"; pass "doctor 通過"
 
 echo "==> 複製模式與不同步偵測"
 mkdir "$T/c"; git -C "$T/c" init -q
@@ -65,6 +67,6 @@ mkdir -p "$T/m/.agents/skills/plan"; cp "$T/m/own.md" "$T/m/.agents/skills/plan/
 ln -s ../../.agents/skills/gone "$T/m/.claude/skills/gone"
 "$KIT/scripts/bootstrap.sh" "$T/m" >/dev/null
 [ ! -L "$T/m/.claude/skills/gone" ] && pass "清除失效連結" || fail "失效連結未清除"
-"$T/m/.agents/doctor.sh" "$T/m" >/dev/null && pass "doctor 通過" || fail "doctor 失敗"
+doctor_ok "$T/m"; pass "doctor 通過"
 
 echo; echo "全部通過"
