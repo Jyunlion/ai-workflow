@@ -2,6 +2,39 @@
 
 讓所有專案不論用 **Claude Code、Codex 或 Gemini CLI**（以及 Cursor、Copilot 等支援 `AGENTS.md` 的工具）開發，都遵循同一套 AI 工作流程。
 
+## 快速開始
+
+| 時機 | 要做的事 | 狀態 |
+|------|---------|------|
+| GitHub 設定（只做一次） | `project-template` 的 Settings 勾選「Template repository」 | ✅ 已完成 |
+| **每台新電腦**（只做一次） | 安裝全域預設，見下方指令 | 每台電腦各做一次 |
+| 每個新專案 | GitHub「New repository」→「Repository template」選 `project-template` | 每次開新專案 |
+| 既有專案 | 執行 `bootstrap.sh`，見[導入工作流程](#2-每個專案導入工作流程) | 每個專案一次 |
+
+### 新電腦安裝全域預設
+
+macOS / Linux 用終端機，Windows 用 Git Bash：
+
+```bash
+git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
+```
+
+```bash
+~/ai-workflow/scripts/install-global.sh
+```
+
+確認是否安裝成功（三個檔案都要有輸出）：
+
+```bash
+grep -l "ai-workflow:global" ~/.claude/CLAUDE.md ~/.codex/AGENTS.md ~/.gemini/GEMINI.md
+```
+
+規則有更新時，在每台電腦執行：
+
+```bash
+cd ~/ai-workflow && git pull && ./scripts/install-global.sh
+```
+
 ## 設計原則
 
 | 原則 | 做法 |
@@ -49,17 +82,9 @@ AI 會依照流程自動使用這些 skill，你不需要特別指定。想手�
 
 ### 1. 每台電腦裝一次：全域預設
 
-讓沒有導入本套件的專案，也會遵守語言與基本工作流程規則：
+安裝指令見[快速開始](#新電腦安裝全域預設)。裝完後，即使專案沒有導入本套件，AI 也會遵守語言、技術選型與基本工作流程規則。
 
-```bash
-git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
-```
-
-```bash
-~/ai-workflow/scripts/install-global.sh
-```
-
-會在以下檔案加入一個標記區塊（保留你原本的內容，並備份成 `.bak`）：
+安裝程式會在以下檔案加入一個標記區塊（保留你原本的內容，並備份成 `.bak`）：
 
 - `~/.claude/CLAUDE.md`（Claude Code）
 - `~/.codex/AGENTS.md`（Codex）
