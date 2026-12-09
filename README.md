@@ -4,36 +4,14 @@
 
 ## 快速開始
 
-| 時機 | 要做的事 | 狀態 |
-|------|---------|------|
-| GitHub 設定（只做一次） | `project-template` 的 Settings 勾選「Template repository」 | ✅ 已完成 |
-| **每台新電腦**（只做一次） | 安裝全域預設，見下方指令 | 每台電腦各做一次 |
-| 每個新專案 | GitHub「New repository」→「Repository template」選 `project-template` | 每次開新專案 |
-| 既有專案 | 執行 `bootstrap.sh`，見[導入工作流程](#2-每個專案導入工作流程) | 每個專案一次 |
+| 情境 | 做法 | 電腦要安裝東西嗎？ |
+|------|------|------------------|
+| **開新專案**（最常用） | GitHub「New repository」→「Repository template」選 `project-template`，clone 下來就能開始 | 不用 |
+| 既有專案導入 | 執行 `bootstrap.sh`，見[導入既有專案](#2-既有專案導入工作流程) | 要 clone 本 repo |
+| 共用規則改了，同步到舊專案 | 重跑 `bootstrap.sh`，見[更新](#3-更新已導入的專案) | 要 clone 本 repo |
+| 在**沒導入**的專案也想套用規則 | 安裝全域預設，見[選用：全域預設](#4-選用電腦全域預設) | 要（每台電腦一次） |
 
-### 新電腦安裝全域預設
-
-macOS / Linux 用終端機，Windows 用 Git Bash：
-
-```bash
-git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
-```
-
-```bash
-~/ai-workflow/scripts/install-global.sh
-```
-
-確認是否安裝成功（三個檔案都要有輸出）：
-
-```bash
-grep -l "ai-workflow:global" ~/.claude/CLAUDE.md ~/.codex/AGENTS.md ~/.gemini/GEMINI.md
-```
-
-規則有更新時，在每台電腦執行：
-
-```bash
-cd ~/ai-workflow && git pull && ./scripts/install-global.sh
-```
+> 專案的規則都存在專案自己的 `AGENTS.md` 和 `.agents/skills/` 裡，任何電腦或雲端環境打開專案都會讀到，所以用範本建立的專案不需要在電腦上安裝任何東西。
 
 ## 設計原則
 
@@ -80,21 +58,19 @@ AI 會依照流程自動使用這些 skill，你不需要特別指定。想手�
 
 ## 使用方式
 
-### 1. 每台電腦裝一次：全域預設
+### 1. 開新專案
 
-安裝指令見[快速開始](#新電腦安裝全域預設)。裝完後，即使專案沒有導入本套件，AI 也會遵守語言、技術選型與基本工作流程規則。
+GitHub「New repository」→「Repository template」選 `project-template` → clone → 開始開發。第一次可以對 AI 說：
 
-安裝程式會在以下檔案加入一個標記區塊（保留你原本的內容，並備份成 `.bak`）：
+> 這是一個 ___ 的專案，請補完 AGENTS.md 的 Project 區塊
 
-- `~/.claude/CLAUDE.md`（Claude Code）
-- `~/.codex/AGENTS.md`（Codex）
-- `~/.gemini/GEMINI.md`（Gemini CLI）
+### 2. 既有專案：導入工作流程
 
-移除：`~/ai-workflow/scripts/install-global.sh --uninstall`
+先 clone 本 repo（只需一次），再對專案執行：
 
-### 2. 每個專案：導入工作流程
-
-新專案或既有專案都適用：
+```bash
+git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
+```
 
 ```bash
 ~/ai-workflow/scripts/bootstrap.sh /path/to/your-project
@@ -129,13 +105,37 @@ docs/plans/               # AI 寫的實作計畫（繁中）
 - 已有 `.gemini/settings.json`：保留其他設定，只合併 `context.fileName`
 - 先預覽不寫入：加 `--dry-run`
 
-### 3. 更新
+### 3. 更新已導入的專案
 
-套件更新後，在每個專案重跑一次即可（冪等，沒有變更就不會動任何檔案）：
+範本只在建立 repo 時複製一次，之後各專案獨立，**修改共用規則後，舊專案不會自動更新**。要同步時，在專案中對 AI 說「請用 ai-workflow 的 bootstrap.sh 更新這個專案的規則」，或自己執行（冪等，沒有變更就不會動任何檔案）：
 
 ```bash
 cd ~/ai-workflow && git pull && ./scripts/bootstrap.sh /path/to/your-project
 ```
+
+### 4. 選用：電腦全域預設
+
+只有在**沒導入本套件的專案**（例如還沒處理的舊 repo、臨時資料夾）也想讓 AI 遵守語言、技術選型與基本流程時才需要。只影響這台電腦本機執行的 Claude Code、Codex、Gemini CLI；雲端環境（如 claude.ai 網頁版）不會讀取。
+
+macOS / Linux 用終端機，Windows 用 Git Bash：
+
+```bash
+git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
+```
+
+```bash
+~/ai-workflow/scripts/install-global.sh
+```
+
+它不會安裝程式，只會在以下檔案加入一段標記區塊（保留原本內容，並備份成 `.bak`）：
+
+- `~/.claude/CLAUDE.md`（Claude Code）
+- `~/.codex/AGENTS.md`（Codex）
+- `~/.gemini/GEMINI.md`（Gemini CLI）
+
+確認安裝：`grep -l "ai-workflow:global" ~/.claude/CLAUDE.md ~/.codex/AGENTS.md ~/.gemini/GEMINI.md`（三個檔案都要列出）
+規則更新：`cd ~/ai-workflow && git pull && ./scripts/install-global.sh`
+移除：`~/ai-workflow/scripts/install-global.sh --uninstall`
 
 ### 新增專案專屬 skill
 
