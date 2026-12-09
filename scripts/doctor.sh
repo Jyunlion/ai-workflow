@@ -47,19 +47,19 @@ if [ -d .agents/skills ]; then
     if [ ! -f "$f" ]; then err "skill $name 缺少 SKILL.md"; continue; fi
     fm_name=$(awk 'NR==1&&$0!="---"{exit} NR>1&&$0=="---"{exit} /^name:/{sub(/^name:[ ]*/,"");print}' "$f")
     fm_desc=$(awk 'NR==1&&$0!="---"{exit} NR>1&&$0=="---"{exit} /^description:/{sub(/^description:[ ]*/,"");print}' "$f")
-    [ "$fm_name" = "$name" ] || err "skill $name：frontmatter name（$fm_name）必須與資料夾名稱相同"
-    echo "$name" | grep -qE '^[a-z0-9]+(-[a-z0-9]+)*$' || err "skill $name：名稱只能用小寫英數與連字號"
-    [ "${#name}" -le 64 ] || err "skill $name：名稱超過 64 字元"
-    [ -n "$fm_desc" ] || err "skill $name：缺少 description"
-    [ "${#fm_desc}" -le 1024 ] || err "skill $name：description 超過 1024 字元"
+    [ "$fm_name" = "$name" ] || err "skill ${name}：frontmatter name（${fm_name}）必須與資料夾名稱相同"
+    echo "$name" | grep -qE '^[a-z0-9]+(-[a-z0-9]+)*$' || err "skill ${name}：名稱只能用小寫英數與連字號"
+    [ "${#name}" -le 64 ] || err "skill ${name}：名稱超過 64 字元"
+    [ -n "$fm_desc" ] || err "skill ${name}：缺少 description"
+    [ "${#fm_desc}" -le 1024 ] || err "skill ${name}：description 超過 1024 字元"
     link=".claude/skills/$name"
     if [ -L "$link" ]; then
-      [ -f "$link/SKILL.md" ] && ok "skill $name（Claude 連結正常）" || err "skill $name：.claude/skills 連結失效"
+      [ -f "$link/SKILL.md" ] && ok "skill ${name}（Claude 連結正常）" || err "skill ${name}：.claude/skills 連結失效"
     elif [ -d "$link" ]; then
-      diff -rq "$dir" "$link" >/dev/null && ok "skill $name（Claude 複本同步）" \
-        || err "skill $name：.claude/skills 複本與 .agents/skills 不一致（重新執行 bootstrap.sh --copy）"
+      diff -rq "$dir" "$link" >/dev/null && ok "skill ${name}（Claude 複本同步）" \
+        || err "skill ${name}：.claude/skills 複本與 .agents/skills 不一致（重新執行 bootstrap.sh --copy）"
     else
-      err "skill $name：Claude Code 看不到（缺少 .claude/skills/$name，重新執行 bootstrap.sh）"
+      err "skill ${name}：Claude Code 看不到（缺少 .claude/skills/${name}，重新執行 bootstrap.sh）"
     fi
   done
 else

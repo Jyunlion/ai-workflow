@@ -15,6 +15,12 @@ bootstrap() {
 }
 doctor_ok() { local out; out="$("$1/.agents/doctor.sh" "$1" 2>&1)" || fail "doctor 失敗：$(printf '%s' "$out" | grep -E '❌' | tr '\n' ' ')"; }
 
+echo "==> 腳本相容性（macOS bash 會把緊鄰的中文字當成變數名稱的一部分）"
+if perl -ne 'if (/\$[A-Za-z_]\w*[^\x00-\x7f]/) { print "$ARGV:$.: $_"; $bad=1 } close ARGV if eof; END { exit($bad ? 0 : 1) }' "$KIT"/scripts/*.sh; then
+  fail "變數後面緊接非 ASCII 字元，請改用 \${var} 寫法"
+fi
+pass "變數都已正確分隔"
+
 echo "==> 新專案"
 mkdir "$T/a"; git -C "$T/a" init -q
 bootstrap "$T/a"

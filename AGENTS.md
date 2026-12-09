@@ -17,6 +17,7 @@ it is not an application.
 - Language policy: human-facing text (README, script output messages, plans, commits, PRs) in Traditional Chinese (Taiwan usage); AI-facing text (AGENTS.md, CLAUDE.md, SKILL.md, global rules) in English.
 - No code comments in scripts, except the top-of-file usage header (it is printed by `--help`) and shebangs.
 - Scripts must stay POSIX-friendly bash that runs on macOS (bash 3.2, BSD tools) and Linux. No GNU-only flags; no bash 4+ features (associative arrays, `${var,,}`, `mapfile`).
+- Always write `${var}` (with braces) when a variable is directly followed by a non-ASCII character such as `（` or `：`. macOS bash treats those bytes as part of the variable name, which fails under `set -u`. `scripts/test.sh` enforces this.
 - Everything must stay idempotent: running bootstrap twice produces no changes.
 - Never overwrite user content outside `ai-workflow:*` marker blocks.
 - When changing `template/`, `global/` or scripts, update `README.md` and extend `scripts/test.sh`.

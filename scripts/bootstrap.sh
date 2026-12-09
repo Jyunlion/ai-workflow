@@ -68,7 +68,7 @@ copy_if_missing() {
   fi
 }
 
-echo "==> 套用 ai-workflow 到 $TARGET（skills 模式：$MODE）"
+echo "==> 套用 ai-workflow 到 ${TARGET}（skills 模式：${MODE}）"
 
 if [ ! -e "$TARGET/AGENTS.md" ]; then
   act "新增：AGENTS.md"
@@ -131,7 +131,7 @@ for entry in "${LEGACY_SKILLS[@]}"; do
   name="${entry%%|*}"; desc="${entry#*|}"
   f="$TARGET/.agents/skills/$name/SKILL.md"
   if [ -f "$f" ] && grep -qF "description: $desc" "$f"; then
-    act "移除舊版 skill：.agents/skills/$name（已改名為 wf-$name）"
+    act "移除舊版 skill：.agents/skills/${name}（已改名為 wf-${name}）"
     run rm -rf "$TARGET/.agents/skills/$name"
     if [ -L "$TARGET/.claude/skills/$name" ] || [ -d "$TARGET/.claude/skills/$name" ]; then
       run rm -rf "$TARGET/.claude/skills/$name"
