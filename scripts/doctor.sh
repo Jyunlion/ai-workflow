@@ -15,7 +15,6 @@ err()  { printf '  ❌ %s\n' "$*"; errors=$((errors+1)); }
 
 echo "==> ai-workflow 檢查：$(pwd)"
 
-# AGENTS.md
 if [ -f AGENTS.md ]; then
   ok "AGENTS.md 存在"
   grep -q '<!-- ai-workflow:core:start -->' AGENTS.md && ok "AGENTS.md 含共用規則區塊" \
@@ -28,7 +27,6 @@ else
   err "缺少 AGENTS.md"
 fi
 
-# CLAUDE.md
 if [ -f CLAUDE.md ]; then
   grep -qE '^@AGENTS\.md[[:space:]]*$' CLAUDE.md && ok "CLAUDE.md 匯入 @AGENTS.md" \
     || err "CLAUDE.md 沒有匯入 @AGENTS.md"
@@ -36,14 +34,12 @@ else
   warn "缺少 CLAUDE.md（新版 Claude Code 會自動讀 AGENTS.md，但建議保留以相容舊版）"
 fi
 
-# Gemini CLI
 if [ -f .gemini/settings.json ] && grep -q '"AGENTS.md"' .gemini/settings.json; then
   ok ".gemini/settings.json 會載入 AGENTS.md"
 else
   err ".gemini/settings.json 沒有設定 context.fileName 包含 AGENTS.md"
 fi
 
-# Skills
 if [ -d .agents/skills ]; then
   for dir in .agents/skills/*/; do
     [ -d "$dir" ] || continue

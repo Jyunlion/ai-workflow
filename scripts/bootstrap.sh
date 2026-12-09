@@ -31,9 +31,6 @@ say()  { printf '  %s\n' "$*"; }
 act()  { if [ "$DRY_RUN" = 1 ]; then say "[dry-run] $*"; else say "$*"; fi; }
 run()  { [ "$DRY_RUN" = 1 ] || "$@"; }
 
-# upsert_block FILE NAME SOURCE_FILE
-# Replace the content between <!-- ai-workflow:NAME:start/end --> markers in FILE with the
-# same marked block from SOURCE_FILE. Appends the block if FILE has no markers.
 upsert_block() {
   local file="$1" name="$2" src="$3"
   local start="<!-- ai-workflow:$name:start -->" end="<!-- ai-workflow:$name:end -->"
@@ -67,7 +64,6 @@ copy_if_missing() {
 
 echo "==> 套用 ai-workflow 到 $TARGET（skills 模式：$MODE）"
 
-# 1. AGENTS.md — single source of truth
 if [ ! -e "$TARGET/AGENTS.md" ]; then
   act "新增：AGENTS.md"
   run cp "$TEMPLATE/AGENTS.md" "$TARGET/AGENTS.md"
@@ -79,7 +75,6 @@ else
   fi
 fi
 
-# 2. CLAUDE.md — import AGENTS.md
 if [ ! -e "$TARGET/CLAUDE.md" ]; then
   copy_if_missing CLAUDE.md
 elif ! grep -qE '^@AGENTS\.md[[:space:]]*$' "$TARGET/CLAUDE.md"; then
@@ -92,7 +87,6 @@ else
   say "最新：CLAUDE.md"
 fi
 
-# 3. Gemini CLI — load AGENTS.md as context
 GEM="$TARGET/.gemini/settings.json"
 if [ ! -e "$GEM" ]; then
   copy_if_missing .gemini/settings.json
@@ -117,7 +111,6 @@ else
   echo "  ⚠️  找不到 python3，請手動在 .gemini/settings.json 加入 \"context\": {\"fileName\": [\"AGENTS.md\", \"GEMINI.md\"]}" >&2
 fi
 
-# 4. Skills — canonical copies in .agents/skills (read by Codex / Gemini CLI)
 for s in "${MANAGED_SKILLS[@]}"; do
   src="$TEMPLATE/.agents/skills/$s"; dst="$TARGET/.agents/skills/$s"
   if [ -d "$dst" ] && diff -rq "$src" "$dst" >/dev/null 2>&1; then
@@ -128,7 +121,6 @@ for s in "${MANAGED_SKILLS[@]}"; do
   fi
 done
 
-# 5. Expose every skill (kit + project-specific) to Claude Code via .claude/skills/<name>
 if [ -d "$TARGET/.agents/skills" ] || [ "$DRY_RUN" = 1 ]; then
   run mkdir -p "$TARGET/.claude/skills"
   for dir in "$TEMPLATE"/.agents/skills/* "$TARGET"/.agents/skills/*; do
@@ -151,7 +143,6 @@ if [ -d "$TARGET/.agents/skills" ] || [ "$DRY_RUN" = 1 ]; then
   done
 fi
 
-# 6. Plans folder + doctor script
 copy_if_missing docs/plans/README.md
 if ! cmp -s "$KIT_DIR/scripts/doctor.sh" "$TARGET/.agents/doctor.sh"; then
   act "$([ -e "$TARGET/.agents/doctor.sh" ] && echo 更新 || echo 新增)：.agents/doctor.sh"

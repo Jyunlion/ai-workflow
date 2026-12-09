@@ -34,9 +34,8 @@ $END"
 
 for f in "${TARGETS[@]}"; do
   existing=""; [ -f "$f" ] && existing="$(cat "$f")"
-  # Strip any previous managed block.
   stripped="$(printf '%s\n' "$existing" | awk -v s="$START" -v e="$END" '$0==s{skip=1;next} $0==e{skip=0;next} !skip')"
-  stripped="$(printf '%s' "$stripped" | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}')"  # trim trailing blank lines
+  stripped="$(printf '%s' "$stripped" | sed -e :a -e '/^\n*$/{$d;N;ba' -e '}')"
   if [ "$UNINSTALL" = 1 ]; then new="$stripped"
   elif [ -n "$stripped" ]; then new="$stripped
 

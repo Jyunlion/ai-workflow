@@ -8,7 +8,8 @@
 |------|------|
 | **單一事實來源** | 所有 AI 共用規則只寫在 `AGENTS.md`（業界跨工具標準），各工具的專屬檔案只「指向」它 |
 | **共用技能** | 工作流程步驟封裝成 [Agent Skills](https://agentskills.io)（`SKILL.md` 開放標準），放在 `.agents/skills/` |
-| **語言分流** | 給人看的（對話、計畫、README、commit、PR）用台灣繁體中文；給 AI 看的（指令檔、skill、程式碼、註解）用英文 |
+| **語言分流** | 給人看的（對話、計畫、README、commit、PR）用台灣繁體中文；給 AI 看的（指令檔、skill、程式碼）用英文 |
+| **程式碼不寫註解** | 靠清楚的命名與結構讓程式碼自我說明；說明寫在計畫、commit 或 PR。僅保留工具運作必要的註解（如 shebang、lint 指令、授權標頭） |
 | **可更新** | 共用規則包在 `ai-workflow:core` 標記區塊中，重跑 bootstrap 就能更新，不會動到你寫的專案內容 |
 
 ### 各工具如何讀到同一份規則
@@ -128,4 +129,4 @@ cd ~/ai-workflow && git pull && ./scripts/bootstrap.sh /path/to/your-project
 
 - 想調整所有專案共用的規則 → 改 `template/AGENTS.md` 的 core 區塊與 `template/.agents/skills/`
 - 想調整個人全域預設 → 改 `global/global-rules.md`，再執行 `install-global.sh`
-- 給 AI 看的內容一律用英文撰寫；給人看的一律用台灣繁體中文
+- 給 AI 看的內容一律用英文撰寫；給人看的一律用台灣繁體中文；程式碼不寫註解

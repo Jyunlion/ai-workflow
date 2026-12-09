@@ -38,7 +38,7 @@ The owner is a Taiwanese engineer. Follow this split strictly:
 | Audience | Language | Examples |
 |----------|----------|----------|
 | Human-facing | Traditional Chinese, Taiwan usage (zh-TW) | chat replies, plans in `docs/plans/`, README, commit message bodies/subjects, PR titles/descriptions, review summaries |
-| AI-facing / machine | English | `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, prompts, config, code, identifiers, code comments, log messages, error strings |
+| AI-facing / machine | English | `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, prompts, config, code, identifiers, log messages, error strings |
 
 - zh-TW means Taiwan terminology: 資料 (not 数据), 記憶體 (not 内存), 專案 (not 项目), 程式碼 (not 代码), 執行, 封裝, 物件, 函式, 預設, 設定. Never use Simplified Chinese.
 - Keep technical terms, commands, file paths and identifiers in their original form inside zh-TW text.
@@ -61,6 +61,7 @@ matching `SKILL.md` and follow it when its step comes up.
 
 ## Engineering rules
 
+- No code comments. Make code self-explanatory through clear naming, small functions and types. Only exceptions: comments a tool requires to work (shebangs, lint/type-checker directives, license headers, doc comments a public API generator needs). Do not add explanatory or TODO comments; put explanations in the plan, commit message or PR instead. Leave existing comments alone unless the code they describe changes.
 - Tests: add or update tests for every behavior change. Bug fix = failing test first, then the fix.
 - Keep diffs minimal and reviewable. One logical change per commit.
 - Never commit secrets, `.env` files, credentials, or large generated artifacts.

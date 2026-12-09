@@ -15,7 +15,7 @@ Goal: catch what the author (you) missed. Review the diff as a skeptical senior 
    2. **Security** — injection, authz/authn gaps, secrets in code or logs, unsafe deserialization, path traversal, SSRF.
    3. **Data safety** — migrations are reversible, no accidental data loss, backward compatibility of APIs and stored data.
    4. **Tests** — behavior changes are covered; tests assert behavior, not implementation.
-   5. **Scope** — no unrelated changes, debug leftovers, commented-out code, or stray files.
+   5. **Scope** — no unrelated changes, debug leftovers, commented-out code, newly added code comments (see the no-comments rule in `AGENTS.md`), or stray files.
    6. **Consistency** — follows existing patterns and the rules in `AGENTS.md`.
    7. **Simplicity** — anything that could be deleted or simplified without losing behavior.
 3. **Fix** clear issues in your own diff directly, then re-run `verify` for the affected area.
