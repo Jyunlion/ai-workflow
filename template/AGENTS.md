@@ -59,13 +59,16 @@ Scale it to the task: a typo fix skips straight to Implement + Verify.
 Skills live in `.agents/skills/<name>/SKILL.md`. If your tool does not auto-load skills, read the
 matching `SKILL.md` and follow it when its step comes up.
 
-## Tech stack defaults
+## Tech stack
 
-Apply to new projects and new components. In an existing project, follow the stack it already uses and never rewrite code into another language unless the owner asks.
+Applies to new projects and new components. In an existing project, follow the stack it already uses and never rewrite code into another language unless the owner asks.
 
-- **Backend: Rust or Go only.** Default to Go for typical web services, APIs, CLIs and glue code; choose Rust for performance-critical, low-level, embedded or WASM work. If the choice is not obvious, state the pick and a one-line reason in the plan.
-- **Web frontend: React** with TypeScript, built with Vite unless the task needs a framework feature (e.g. SSR), in which case propose one in the plan.
-- **Dependencies:** installing packages and tools is allowed whenever they help (crates, Go modules, npm packages, CLI tools). No approval needed; prefer well-maintained, widely used packages, use the ecosystem's package manager (`cargo add`, `go get`, `npm install`), commit lockfiles, and list what you added and why in your summary.
+- **Languages: Rust or Go only** for all code: services, APIs, CLIs, workers, libraries, helper tools and scripts. Do not introduce Python, Node.js, Java or other languages. Default to Go; choose Rust for performance-critical, low-level, embedded or WASM work. If the choice is not obvious, state the pick and a one-line reason in the plan.
+- **Web apps: separate frontend and backend.**
+  - Frontend: React with TypeScript, built with Vite, in `frontend/`. This is the only place a non-Rust/Go language is allowed.
+  - Backend: Rust or Go, in `backend/`, exposing an HTTP/JSON API the frontend calls. No server-side rendering in the backend.
+  - Define the API contract (routes, request/response shapes) in the plan before implementing either side.
+- **Dependencies:** installing packages and tools is allowed whenever they help (crates, Go modules, npm packages for the frontend, CLI tools). No approval needed; prefer well-maintained, widely used packages, use the ecosystem's package manager (`cargo add`, `go get`, `npm install`), commit lockfiles, and list what you added and why in your summary.
 
 ## Engineering rules
 

@@ -10,7 +10,9 @@ These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GE
 
 ### Tech stack
 
-- New projects and components: backend in **Rust or Go** only (Go by default; Rust for performance-critical, low-level or WASM work); web frontend in **React** with TypeScript (Vite). Existing projects keep their current stack.
+- New projects and components: all code in **Rust or Go** only (Go by default; Rust for performance-critical, low-level or WASM work). No Python, Node.js or other languages.
+- Web apps use a separated frontend and backend: **React + TypeScript (Vite)** in `frontend/`, **Rust or Go** HTTP/JSON API in `backend/`.
+- Existing projects keep their current stack.
 - Installing packages and tools is allowed whenever needed, without asking. Use the ecosystem's package manager, commit lockfiles, and list what was added and why.
 
 ### Workflow
