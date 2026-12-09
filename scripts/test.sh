@@ -10,7 +10,7 @@ echo "==> 新專案"
 mkdir "$T/a"; git -C "$T/a" init -q
 "$KIT/scripts/bootstrap.sh" "$T/a" >/dev/null
 "$T/a/.agents/doctor.sh" "$T/a" >/dev/null && pass "doctor 通過" || fail "doctor 失敗"
-[ -L "$T/a/.claude/skills/plan" ] && pass "skills 以符號連結提供給 Claude" || fail "缺少 skills 連結"
+[ -L "$T/a/.claude/skills/wf-plan" ] && pass "skills 以符號連結提供給 Claude" || fail "缺少 skills 連結"
 
 echo "==> 重複執行不會產生變更"
 cp -R "$T/a" "$T/a0"; "$KIT/scripts/bootstrap.sh" "$T/a" >/dev/null
@@ -33,8 +33,8 @@ python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["theme"]==
 echo "==> 複製模式與不同步偵測"
 mkdir "$T/c"; git -C "$T/c" init -q
 "$KIT/scripts/bootstrap.sh" --copy "$T/c" >/dev/null
-[ -d "$T/c/.claude/skills/plan" ] && [ ! -L "$T/c/.claude/skills/plan" ] && pass "以複本提供" || fail "複製模式失敗"
-echo drift >> "$T/c/.claude/skills/plan/SKILL.md"
+[ -d "$T/c/.claude/skills/wf-plan" ] && [ ! -L "$T/c/.claude/skills/wf-plan" ] && pass "以複本提供" || fail "複製模式失敗"
+echo drift >> "$T/c/.claude/skills/wf-plan/SKILL.md"
 if "$T/c/.agents/doctor.sh" "$T/c" >/dev/null; then fail "doctor 沒抓到不同步"; else pass "doctor 抓到不同步"; fi
 
 echo "==> 全域設定"
@@ -47,5 +47,24 @@ grep -q '# Mine' "$H/.claude/CLAUDE.md" && pass "安裝並保留個人內容" ||
 HOME="$H" "$KIT/scripts/install-global.sh" | grep -q '已更新' && fail "重複安裝不應變更" || pass "冪等"
 HOME="$H" "$KIT/scripts/install-global.sh" --uninstall >/dev/null
 ! grep -q 'ai-workflow' "$H/.claude/CLAUDE.md" && [ ! -e "$H/.codex/AGENTS.md" ] && pass "解除安裝" || fail "解除安裝失敗"
+
+echo "==> 舊版 skill 名稱遷移"
+mkdir "$T/m"; git -C "$T/m" init -q
+"$KIT/scripts/bootstrap.sh" "$T/m" >/dev/null
+for s in plan verify review ship; do
+  mkdir -p "$T/m/.agents/skills/$s"
+  sed -e "s/^name: wf-$s$/name: $s/" "$KIT/template/.agents/skills/wf-$s/SKILL.md" > "$T/m/.agents/skills/$s/SKILL.md"
+  ln -s "../../.agents/skills/$s" "$T/m/.claude/skills/$s"
+done
+sed -e 's/^description: .*/description: My own plan skill./' "$T/m/.agents/skills/plan/SKILL.md" > "$T/m/own.md"
+"$KIT/scripts/bootstrap.sh" "$T/m" >/dev/null
+[ ! -e "$T/m/.agents/skills/verify" ] && [ ! -L "$T/m/.claude/skills/verify" ] && pass "移除舊版 skill 與連結" || fail "舊版 skill 未移除"
+mkdir -p "$T/m/.agents/skills/plan"; cp "$T/m/own.md" "$T/m/.agents/skills/plan/SKILL.md"
+"$KIT/scripts/bootstrap.sh" "$T/m" >/dev/null
+[ -f "$T/m/.agents/skills/plan/SKILL.md" ] && pass "保留使用者自己的同名 skill" || fail "誤刪使用者 skill"
+ln -s ../../.agents/skills/gone "$T/m/.claude/skills/gone"
+"$KIT/scripts/bootstrap.sh" "$T/m" >/dev/null
+[ ! -L "$T/m/.claude/skills/gone" ] && pass "清除失效連結" || fail "失效連結未清除"
+"$T/m/.agents/doctor.sh" "$T/m" >/dev/null && pass "doctor 通過" || fail "doctor 失敗"
 
 echo; echo "全部通過"

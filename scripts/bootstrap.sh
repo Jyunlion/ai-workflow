@@ -9,7 +9,13 @@ set -euo pipefail
 
 KIT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TEMPLATE="$KIT_DIR/template"
-MANAGED_SKILLS=(plan verify review ship)
+MANAGED_SKILLS=(wf-plan wf-verify wf-review wf-ship)
+LEGACY_SKILLS=(
+  "plan|Explore the codebase and write an implementation plan to docs/plans/"
+  "verify|Prove a change works by running the project's tests"
+  "review|Self-review the current diff for bugs"
+  "ship|Commit verified changes with a Conventional Commit message"
+)
 
 MODE="symlink"
 DRY_RUN=0
@@ -120,6 +126,28 @@ for s in "${MANAGED_SKILLS[@]}"; do
     run mkdir -p "$dst"; run cp -R "$src/." "$dst/"
   fi
 done
+
+for entry in "${LEGACY_SKILLS[@]}"; do
+  name="${entry%%|*}"; desc="${entry#*|}"
+  f="$TARGET/.agents/skills/$name/SKILL.md"
+  if [ -f "$f" ] && grep -qF "description: $desc" "$f"; then
+    act "移除舊版 skill：.agents/skills/$name（已改名為 wf-$name）"
+    run rm -rf "$TARGET/.agents/skills/$name"
+    if [ -L "$TARGET/.claude/skills/$name" ] || [ -d "$TARGET/.claude/skills/$name" ]; then
+      run rm -rf "$TARGET/.claude/skills/$name"
+    fi
+  fi
+done
+
+if [ -d "$TARGET/.claude/skills" ]; then
+  for link in "$TARGET"/.claude/skills/*; do
+    if [ -L "$link" ] && [ ! -e "$link" ]; then
+      case "$(readlink "$link")" in
+        ../../.agents/skills/*) act "移除失效連結：.claude/skills/$(basename "$link")"; run rm -f "$link" ;;
+      esac
+    fi
+  done
+fi
 
 if [ -d "$TARGET/.agents/skills" ] || [ "$DRY_RUN" = 1 ]; then
   run mkdir -p "$TARGET/.claude/skills"

@@ -32,14 +32,14 @@
 
 | 階段 | Skill | 說明 |
 |------|-------|------|
-| 計畫 | `plan` | 非瑣碎變更先寫計畫到 `docs/plans/YYYY-MM-DD-*.md`（繁中），**等你核准才開始寫程式** |
-| 驗證 | `verify` | 實際執行測試、lint、型別檢查、建置，用表格誠實回報結果 |
-| 審查 | `review` | 以資深工程師角度審查自己的 diff：正確性、資安、資料安全、測試、範圍 |
-| 交付 | `ship` | Conventional Commits（類型英文、摘要繁中），推送分支，你要求時才開 PR |
+| 計畫 | `wf-plan` | 非瑣碎變更先寫計畫到 `docs/plans/YYYY-MM-DD-*.md`（繁中），**等你核准才開始寫程式** |
+| 驗證 | `wf-verify` | 實際執行測試、lint、型別檢查、建置，用表格誠實回報結果 |
+| 審查 | `wf-review` | 以資深工程師角度審查自己的 diff：正確性、資安、資料安全、測試、範圍 |
+| 交付 | `wf-ship` | Conventional Commits（類型英文、摘要繁中），推送分支，你要求時才開 PR |
 
 小變更（例如修錯字）會自動縮短流程，直接實作 + 驗證。
 
-在 Claude Code 中可直接用 `/plan`、`/verify`、`/review`、`/ship` 呼叫；其他工具也可以直接說「用 plan skill 規劃這個功能」。
+AI 會依照流程自動使用這些 skill，你不需要特別指定。想手動呼叫時，Claude Code 可用 `/wf-plan` 等指令，其他工具直接說「用 wf-plan skill」即可。skill 名稱加上 `wf-` 前綴，是為了避免跟 Claude Code、Codex 內建的 `/plan`、`/review` 指令撞名。詳細操作方式見 [使用指南](docs/guide.md)。
 
 ## 使用方式
 
@@ -87,7 +87,7 @@ git add AGENTS.md CLAUDE.md .agents .claude .gemini docs/plans && git commit -m 
 AGENTS.md                 # 共用指令（Project 區塊由你填，core 區塊由套件管理）
 CLAUDE.md                 # @AGENTS.md
 .gemini/settings.json     # 讓 Gemini CLI 讀 AGENTS.md
-.agents/skills/           # plan / verify / review / ship（+ 你自己的 skills）
+.agents/skills/           # wf-plan / wf-verify / wf-review / wf-ship（+ 你自己的 skills）
 .agents/doctor.sh         # 設定檢查
 .claude/skills/           # 符號連結到 .agents/skills
 docs/plans/               # AI 寫的實作計畫（繁中）

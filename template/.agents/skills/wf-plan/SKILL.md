@@ -1,5 +1,5 @@
 ---
-name: plan
+name: wf-plan
 description: Explore the codebase and write an implementation plan to docs/plans/ before coding. Use for new features, changes touching more than ~3 files, schema or API changes, or any ambiguous request. Stops for owner approval.
 ---
 

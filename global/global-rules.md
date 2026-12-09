@@ -22,4 +22,4 @@ These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GE
 - Never claim something works without running the checks. Report failures and skipped steps honestly.
 - **No code comments.** Make code self-explanatory through clear naming, small functions and types. Only exceptions: comments a tool requires to work (shebangs, lint/type-checker directives, license headers, doc comments a public API generator needs). Do not add explanatory or TODO comments; put explanations in the plan, commit message or PR instead. Leave existing comments alone unless the code they describe changes.
 - No destructive git operations or force pushes without explicit approval.
-- If the repo has `.agents/skills/`, use those skills (plan, verify, review, ship). If it has no `AGENTS.md`, suggest running the ai-workflow bootstrap.
+- If the repo has `.agents/skills/`, use those skills (wf-plan, wf-verify, wf-review, wf-ship). If it has no `AGENTS.md`, suggest running the ai-workflow bootstrap.

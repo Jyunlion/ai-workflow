@@ -50,14 +50,15 @@ Default loop for any non-trivial change: **Explore → Plan → Implement → Ve
 Scale it to the task: a typo fix skips straight to Implement + Verify.
 
 1. **Explore** — Read the relevant code, tests and docs before changing anything. Do not guess at APIs; open the file.
-2. **Plan** — For changes touching more than ~3 files, a new feature, a schema/API change, or anything ambiguous: use the `plan` skill. Write the plan to `docs/plans/` and **stop for owner approval** before implementing.
+2. **Plan** — For changes touching more than ~3 files, a new feature, a schema/API change, or anything ambiguous: use the `wf-plan` skill. Write the plan to `docs/plans/` and **stop for owner approval** before implementing.
 3. **Implement** — Small, focused steps. Follow existing patterns in the codebase over personal preference. No unrelated refactors, no drive-by reformatting.
-4. **Verify** — Use the `verify` skill: run tests, lint, typecheck and build from the Commands table. Never claim something works without running it. If a check cannot run, say so explicitly.
-5. **Review** — Use the `review` skill on your own diff before handing off.
-6. **Ship** — Use the `ship` skill to commit (and open a PR only when asked).
+4. **Verify** — Use the `wf-verify` skill: run tests, lint, typecheck and build from the Commands table. Never claim something works without running it. If a check cannot run, say so explicitly.
+5. **Review** — Use the `wf-review` skill on your own diff before handing off.
+6. **Ship** — Use the `wf-ship` skill to commit (and open a PR only when asked).
 
 Skills live in `.agents/skills/<name>/SKILL.md`. If your tool does not auto-load skills, read the
-matching `SKILL.md` and follow it when its step comes up.
+matching `SKILL.md` and follow it when its step comes up. Run each step's skill on your own initiative;
+the owner does not need to name it.
 
 ## Tech stack
 

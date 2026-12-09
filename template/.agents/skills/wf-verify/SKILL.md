@@ -1,5 +1,5 @@
 ---
-name: verify
+name: wf-verify
 description: Prove a change works by running the project's tests, lint, typecheck and build, fixing failures, and reporting honestly. Use after implementing any change and before review or commit.
 ---
 

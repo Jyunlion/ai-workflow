@@ -1,5 +1,5 @@
 ---
-name: review
+name: wf-review
 description: Self-review the current diff for bugs, security issues, missing tests and scope creep before handing off or committing. Use after verify, or when the owner asks for a code review of a branch or PR.
 ---
 
@@ -18,7 +18,7 @@ Goal: catch what the author (you) missed. Review the diff as a skeptical senior 
    5. **Scope** — no unrelated changes, debug leftovers, commented-out code, newly added code comments (see the no-comments rule in `AGENTS.md`), or stray files.
    6. **Consistency** — follows existing patterns and the rules in `AGENTS.md`.
    7. **Simplicity** — anything that could be deleted or simplified without losing behavior.
-3. **Fix** clear issues in your own diff directly, then re-run `verify` for the affected area.
+3. **Fix** clear issues in your own diff directly, then re-run `wf-verify` for the affected area.
 4. **Report** remaining findings in zh-TW, most severe first:
 
 ```markdown

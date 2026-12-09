@@ -1,18 +1,18 @@
 ---
-name: ship
+name: wf-ship
 description: Commit verified changes with a Conventional Commit message in Traditional Chinese, push the branch, and optionally open a pull request. Use when the owner asks to commit, push, or open a PR.
 ---
 
 # Ship
 
-Goal: clean, traceable history. Only ship what has passed `verify`.
+Goal: clean, traceable history. Only ship what has passed `wf-verify`.
 
 ## Steps
 
 1. **Pre-flight**
    - `git status` — make sure only intended files are included; never stage `.env`, credentials, or build output.
    - If on `main`/`master`, create a branch first: `<type>/<short-kebab-description>`.
-   - If `verify` has not run since the last change, run it now.
+   - If `wf-verify` has not run since the last change, run it now.
 2. **Commit** — one logical change per commit. Message format (subject in zh-TW, type/scope in English):
 
    ```
