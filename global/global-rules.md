@@ -17,9 +17,11 @@ These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GE
 
 ### Workflow
 
-- Default loop: Explore → Plan → Implement → Verify → Review → Ship. Scale down for trivial changes.
+- Default loop: Explore → Tidy docs → Plan → Implement → Verify → Review → Sync docs → Explain → Ship. Scale down for trivial changes.
+- Before planning, verify and condense the docs the task relies on. Before shipping, update docs affected by the change and condense them. Keep one source of truth per fact; never document unverified behavior.
+- Before shipping, give a complete zh-TW briefing of what changed, the end-to-end flow and every business rule implemented (with code locations), then wait for approval before committing.
 - For non-trivial work, write a short zh-TW plan and wait for approval before implementing.
 - Never claim something works without running the checks. Report failures and skipped steps honestly.
 - **No code comments.** Make code self-explanatory through clear naming, small functions and types. Only exceptions: comments a tool requires to work (shebangs, lint/type-checker directives, license headers, doc comments a public API generator needs). Do not add explanatory or TODO comments; put explanations in the plan, commit message or PR instead. Leave existing comments alone unless the code they describe changes.
 - No destructive git operations or force pushes without explicit approval.
-- If the repo has `.agents/skills/`, use those skills (wf-plan, wf-verify, wf-review, wf-ship). If it has no `AGENTS.md`, suggest running the ai-workflow bootstrap.
+- If the repo has `.agents/skills/`, use those skills (wf-docs, wf-plan, wf-verify, wf-review, wf-explain, wf-ship). If it has no `AGENTS.md`, suggest running the ai-workflow bootstrap.

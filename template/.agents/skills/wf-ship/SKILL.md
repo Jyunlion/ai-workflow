@@ -1,6 +1,6 @@
 ---
 name: wf-ship
-description: Commit verified changes with a Conventional Commit message in Traditional Chinese, push the branch, and optionally open a pull request. Use when the owner asks to commit, push, or open a PR.
+description: Commit verified and owner-approved changes with a Conventional Commit message in Traditional Chinese, push the branch, and optionally open a pull request. Use when the owner asks to commit, push, or open a PR.
 ---
 
 # Ship
@@ -13,6 +13,8 @@ Goal: clean, traceable history. Only ship what has passed `wf-verify`.
    - `git status` — make sure only intended files are included; never stage `.env`, credentials, or build output.
    - If on `main`/`master`, create a branch first: `<type>/<short-kebab-description>`.
    - If `wf-verify` has not run since the last change, run it now.
+   - If `wf-docs` (mode B, before shipping) has not run for this change, run it now so docs ship in the same commit.
+   - If the owner has not approved a `wf-explain` briefing for this change, run `wf-explain` now and stop; continue only after approval.
 2. **Commit** — one logical change per commit. Message format (subject in zh-TW, type/scope in English):
 
    ```

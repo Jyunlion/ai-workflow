@@ -10,10 +10,11 @@ Goal: agree on *what* and *how* before writing code, so the owner reviews a shor
 ## Steps
 
 1. **Clarify** — Restate the request in one or two sentences. If a decision only the owner can make is unclear (scope, UX, trade-off), ask now — at most 3 concise questions. Otherwise pick sensible defaults and list them as assumptions.
-2. **Explore** — Read the code paths, tests and docs involved. Note existing patterns to follow. Do not modify files yet.
-3. **Write the plan** to `docs/plans/YYYY-MM-DD-<short-kebab-slug>.md` in **Traditional Chinese (zh-TW, Taiwan usage)** using the template below. Keep file paths, identifiers and commands in their original form.
-4. **Stop.** Summarize the plan in chat (zh-TW) and wait for explicit approval. Do not start implementing in the same turn.
-5. After approval, implement step by step. If reality diverges from the plan, update the plan file and tell the owner.
+2. **Explore** — Read the code paths, tests and docs involved. Note existing patterns to follow. Do not modify code yet.
+3. **Tidy docs** — Run the `wf-docs` skill in mode A (before planning). Docs-only edits are allowed here; record them in the plan's 「文件整理」 section.
+4. **Write the plan** to `docs/plans/YYYY-MM-DD-<short-kebab-slug>.md` in **Traditional Chinese (zh-TW, Taiwan usage)** using the template below. Keep file paths, identifiers and commands in their original form.
+5. **Stop.** Summarize the plan in chat (zh-TW) and wait for explicit approval. Do not start implementing in the same turn.
+6. After approval, implement step by step. If reality diverges from the plan, update the plan file and tell the owner.
 
 ## Plan template
 
@@ -29,6 +30,9 @@ Goal: agree on *what* and *how* before writing code, so the owner reviews a shor
 ## 範圍
 - 包含：...
 - 不包含：...
+
+## 文件整理
+- <wf-docs 模式 A 的結果，沒有就寫「無」>
 
 ## 假設
 - ...
@@ -53,4 +57,4 @@ Goal: agree on *what* and *how* before writing code, so the owner reviews a shor
 
 - Each step must be small enough to implement and verify on its own.
 - Prefer extending existing patterns over introducing new abstractions.
-- No code changes during planning, except throwaway exploration you revert.
+- No code changes during planning, except throwaway exploration you revert. Doc fixes from `wf-docs` are the only allowed edits.
