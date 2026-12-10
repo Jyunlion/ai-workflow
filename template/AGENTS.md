@@ -68,7 +68,7 @@ Skip the question when the mode is already known: the owner stated it in the req
 
 **Major decisions:**
 
-1. Irreversible or destructive actions: deleting data or files you did not create, data-dropping migrations, force push, rewriting history that is already pushed or shared, merging into `main`/release branches, deploying, publishing a release.
+1. Destructive actions: deleting data or files you did not create, data-dropping migrations, and every hard stop below.
 2. Security and money: creating or handling credentials, changing authentication/authorization models, anything that costs money or adds a paid service.
 3. Requirements: business rules with several valid interpretations that lead to materially different outcomes and no safe default; expanding scope beyond the request; breaking a public API or persisted data format others depend on.
 4. Rule conflicts: anything that would break the rules in this file (e.g. a language outside the Tech stack).
@@ -80,7 +80,7 @@ Skip the question when the mode is already known: the owner stated it in the req
 
 **Hard stops, in every mode.** Effects outside the branch cannot be undone by rejecting the PR, so never do these without explicit approval: changing or deleting real data or external systems (non-local databases, third-party services, sending emails/messages), running migrations against non-local environments, deploying or publishing, force pushing or rewriting pushed/shared history, merging into `main`/release branches, spending money or signing up for paid services, creating or rotating real credentials. In Autonomous and Autopilot modes, implement up to that point (code, migration files, config, mocks), skip the action itself, and list it under 「需要你執行或核准」 in the briefing and PR.
 
-**Blocked in Autonomous mode:** do not wait. Finish everything that does not depend on the blocker (use mocks or stubs where needed), open the PR as a draft, and list each blocker with what the owner needs to do. In Autopilot, leave the blocked item unmerged, record it in `docs/autopilot.md`, and move on to the next item.
+**Blocked in Autonomous or Autopilot mode:** do not wait. Finish everything that does not depend on the blocker (use mocks or stubs where needed), open the PR as a draft, and list each blocker with what the owner needs to do. In Autopilot, leave the blocked item unmerged, record it in `docs/autopilot.md`, and move on to the next item.
 
 ## Workflow
 
