@@ -14,8 +14,17 @@ Autopilot follows every Autonomous-mode rule in `AGENTS.md` (never ask, follow y
 1. Read `AGENTS.md`, `README.md`, `docs/` (including `docs/design.md` and `docs/autopilot.md` if present) and skim the code. Build and run the app if it can run locally.
 2. If nothing in the repo or the start message says what the product is for, ask that one question and nothing else. Otherwise never ask.
 3. Integration branch: `git fetch`; if `develop` does not exist, create it from the latest `main` and push it; otherwise merge the latest `main` into it (see Git in `AGENTS.md`).
-4. Create or update `docs/autopilot.md` from the template below. On 「繼續自主開發」 resume from its 「進行中」 item.
-5. Tell the owner in 2–3 zh-TW lines what you understood the product to be and the first items you will build, then start the first cycle without waiting.
+4. Create or update `docs/autopilot.md` from the template below and set 狀態 to 執行中.
+5. **Auto-resume.** If your environment can schedule recurring messages into this session (e.g. scheduled tasks in a Claude Code cloud session), make sure exactly one recurring scheduled task exists that sends 「繼續自主開發」 to this session every 2 hours: reuse the one recorded under 自動繼續 if it still exists, otherwise create it and record its name and id there. If your environment cannot, write 「無」 there and skip.
+6. Tell the owner in 2–3 zh-TW lines what you understood the product to be and the first items you will build, then start the first cycle without waiting.
+
+## Resume
+
+On 「繼續自主開發」 (from the owner or a scheduled task), read `docs/autopilot.md` first:
+
+- File missing, or 狀態 is 已結束: reply in one zh-TW line that no autopilot run is active, and do nothing else. A scheduled resume can arrive after a wrap-up; it must never restart a finished run.
+- 狀態 is 執行中: run Start steps 3 and 5, then continue from the 「進行中」 item (re-check its branch and PR state first), or the top waiting item.
+- A new 「開始自主開發」 after 已結束 starts a new run: set 狀態 back to 執行中.
 
 ## Ideate (whenever fewer than 3 items are waiting)
 
@@ -50,15 +59,21 @@ Owner messages during a run are input, not stops: a new request becomes the top 
   2. Finish the current item through merge into `develop`. If the remainder is large, cut it to the smallest subset that works and passes checks, and put the rest back as a new item. If no working subset exists, commit the work on its branch, push it, leave it unmerged and note it.
   3. Final wrap-up: `wf-docs` (B) across what this run touched; update `docs/autopilot.md`; write a full `wf-explain` briefing covering every cycle of this run (重大決策（已照建議處理）, 需要你執行或核准, 提案（未實作）, then each feature's flow and business logic).
   4. Sync and release: `git fetch`, merge the latest `origin/main` into `develop` if it has commits `develop` lacks, run `wf-verify` on `develop` and fix anything it breaks, push. Then open or update the release PR from `develop` into `main` with that briefing (`wf-ship` step 7).
-  5. Report in zh-TW and stop. Never merge into `main`.
-- **Immediate stop** — 「立刻停止」「馬上停」: commit work in progress on its branch (`wip:`), push it without merging, update `docs/autopilot.md`, report in 3 lines, stop.
+  5. End the run: set 狀態 to 已結束 in `docs/autopilot.md` (commit it with the wrap-up) and delete the auto-resume scheduled task; if you cannot delete it, tell the owner its name.
+  6. Report in zh-TW and stop. Never merge into `main`.
+- **Immediate stop** — 「立刻停止」「馬上停」: commit work in progress on its branch (`wip:`), push it without merging, set 狀態 to 已結束 in `docs/autopilot.md`, delete the auto-resume scheduled task (or tell the owner its name), report in 3 lines, stop.
 - **Stopping on your own** — only when completely blocked (the project cannot build or run and you cannot fix it) or no remaining idea is worth a cycle. Do the graceful wrap-up and say why.
-- If your tool stops the run (session or context limits), `docs/autopilot.md` must be enough for 「繼續自主開發」 to resume.
+- If your tool stops the run (usage or context limits), `docs/autopilot.md` must be enough for 「繼續自主開發」 to resume, by the owner or the auto-resume scheduled task.
 
 ## `docs/autopilot.md` template (zh-TW)
 
 ```markdown
 # 自主開發紀錄
+
+- 狀態：執行中／已結束
+
+## 自動繼續
+- 排程：<名稱與 ID；無法設定時寫「無」>
 
 ## 產品願景
 - 目標使用者：...

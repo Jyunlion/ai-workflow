@@ -409,7 +409,16 @@ AI 會一路做到**合併進 `develop` 並更新發布 PR**，計畫與交付�
 - 刪除或大幅改變既有功能、改變產品方向、更換核心技術。這些會寫在 `docs/autopilot.md` 的「提案（未實作）」
 - 下方「所有模式都不會自己做的事」
 
-**AI 中途停下來時**（例如工具的對話長度上限），說「繼續自主開發」，AI 會從 `docs/autopilot.md` 接著做。
+**AI 中途停下來時**：
+
+| 情況 | 會怎樣 |
+|------|--------|
+| 對話太長（context 滿了） | Claude Code、Codex 會自動壓縮對話並繼續，不用處理 |
+| 用量額度用完 | **Claude Code 雲端 session**：AI 開始時會自己設一個每 2 小時傳「繼續自主開發」的排程，額度重置後自動接著做。**其他環境**：額度重置後你說「繼續自主開發」 |
+
+接著做時，AI 會從 `docs/autopilot.md` 的「進行中」項目繼續，不會遺失進度。
+
+`docs/autopilot.md` 最上方有「狀態」：執行中或已結束。你說「結束」或「立刻停止」後，AI 會把狀態改成已結束，並刪除自動繼續的排程。之後就算還有排程訊息送到，AI 看到已結束也不會重新開始。要再跑一次，說「開始自主開發」即可。
 
 ### 所有模式都不會自己做的事
 
@@ -447,8 +456,9 @@ AI 會一路做到**合併進 `develop` 並更新發布 PR**，計畫與交付�
 | 手動呼叫 skill | `/wf-plan`、`/wf-review` 等 | 說「用 wf-plan skill」 | 說「用 wf-plan skill」 |
 | 確認規則有載入 | `/memory` | 問 AI「你目前載入了哪些指令檔和 skills？」 | `/memory show` |
 | 自主開發時免逐一核准 | auto mode（`Shift+Tab` 切換） | `codex --full-auto` | `gemini --yolo` |
+| 自主開發額度用完後自動繼續 | 雲端 session（claude.ai/code）會自動設排程 | 手動說「繼續自主開發」 | 手動說「繼續自主開發」 |
 
-> 自主開發會長時間執行大量指令。如果工具每個指令都要你按允許，就不算「不介入」，所以要開啟上表的自動核准模式，並建議在獨立的 clone 或容器中執行。開 PR 與合併需要 `gh` 已登入；沒有 `gh` 時，AI 會改在本機合併到 `develop` 後推送，發布 PR 則改由你在 GitHub 上開，說明內容 AI 會貼在對話裡。Codex 的沙盒預設不能連網，需要在 `~/.codex/config.toml` 加上 `[sandbox_workspace_write]` 與 `network_access = true` 才能推送。
+> 自主開發建議在 Claude Code 雲端 session（claude.ai/code）執行：額度用完後會自動繼續，也不需要你的電腦一直開著。自主開發會長時間執行大量指令。如果工具每個指令都要你按允許，就不算「不介入」，所以要開啟上表的自動核准模式，並建議在獨立的 clone 或容器中執行。開 PR 與合併需要 `gh` 已登入；沒有 `gh` 時，AI 會改在本機合併到 `develop` 後推送，發布 PR 則改由你在 GitHub 上開，說明內容 AI 會貼在對話裡。Codex 的沙盒預設不能連網，需要在 `~/.codex/config.toml` 加上 `[sandbox_workspace_write]` 與 `network_access = true` 才能推送。
 
 > skill 名稱加上 `wf-` 前綴，是為了避免跟工具內建的 `/plan`、`/review` 指令撞名。
 
