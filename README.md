@@ -54,6 +54,21 @@ Explore  Tidy docs  Plan  Implement  Verify  Review  Sync docs  Explain  Ship
 
 小變更（例如修錯字）會自動縮短流程：直接實作 + 驗證，再給你簡短說明確認。
 
+### 參與模式
+
+非瑣碎的任務開始前，AI 會先問你要不要參與：
+
+| | 參與 | 全授權 |
+|---|---|---|
+| 計畫完成後 | 停下來等你核准 | 繼續做 |
+| 小問題 | 問你 | AI 自行決定並記錄在計畫與交付說明 |
+| 交付說明 | 停下來等你確認 | 照樣給完整說明，但不等待 |
+| 交付 | 你說了才 commit／開 PR | 自動 commit、推送分支、開 PR，**不會合併** |
+
+**兩種模式都一定會停下來問你的重大事項**：刪除資料、合併進 `main`、部署、force push、金鑰或花錢的服務、有多種解讀且結果差很多的商業規則、擴大需求範圍、破壞對外的 API 或資料格式、違反規則、卡關。
+
+可以在需求裡直接說模式，就不會再問，例如「全授權：新增匯出 CSV 功能」。專案也可以在 `AGENTS.md` 的 `Involvement default` 設定預設模式。
+
 AI 會依照流程自動使用這些 skill，你不需要特別指定。想手動呼叫時，Claude Code 可用 `/wf-plan` 等指令，其他工具直接說「用 wf-plan skill」即可。skill 名稱加上 `wf-` 前綴，是為了避免跟 Claude Code、Codex 內建的 `/plan`、`/review` 指令撞名。詳細操作方式見 [使用指南](docs/guide.md)。
 
 ## 使用方式

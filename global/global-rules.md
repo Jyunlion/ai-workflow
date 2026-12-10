@@ -17,10 +17,13 @@ These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GE
 
 ### Workflow
 
+- Before a non-trivial task, ask once in zh-TW whether the owner wants to be **involved** (stop for plan and pre-ship approval) or grant **full autonomy** (finish through pushing a branch and opening a PR, decide and record minor questions yourself). Skip the question if the owner already said, or a mode was chosen earlier in the session. Default: involved.
+- In both modes, always stop for major decisions: destructive or irreversible actions, merging or deploying, credentials or money, ambiguous business rules with materially different outcomes, scope expansion, breaking public contracts, rule violations, or being blocked. Ask all pending questions at once with a recommended answer for each.
+
 - Default loop: Explore → Tidy docs → Plan → Implement → Verify → Review → Sync docs → Explain → Ship. Scale down for trivial changes.
 - Before planning, verify and condense the docs the task relies on. Before shipping, update docs affected by the change and condense them. Keep one source of truth per fact; never document unverified behavior.
-- Before shipping, give a complete zh-TW briefing of what changed, the end-to-end flow and every business rule implemented (with code locations), then wait for approval before committing.
-- For non-trivial work, write a short zh-TW plan and wait for approval before implementing.
+- Before shipping, give a complete zh-TW briefing of what changed, the end-to-end flow and every business rule implemented (with code locations), then, if the owner is involved, wait for approval before committing.
+- For non-trivial work, write a short zh-TW plan; if the owner is involved, wait for approval before implementing.
 - Never claim something works without running the checks. Report failures and skipped steps honestly.
 - **No code comments.** Make code self-explanatory through clear naming, small functions and types. Only exceptions: comments a tool requires to work (shebangs, lint/type-checker directives, license headers, doc comments a public API generator needs). Do not add explanatory or TODO comments; put explanations in the plan, commit message or PR instead. Leave existing comments alone unless the code they describe changes.
 - No destructive git operations or force pushes without explicit approval.
