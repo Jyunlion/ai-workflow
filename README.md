@@ -77,7 +77,7 @@ AI 會依流程自動使用這些 skill，不需要你指定。小變更（例�
 
 不論哪種模式，「不合併發布 PR 也無法復原」的動作（改動正式資料、部署、花錢、建立金鑰、force push、合併進 `main`）AI 都不會自己做，會做到前一步並列在交付說明裡。各模式的詳細運作與提示詞範例見[使用指南](docs/guide.md#四參與模式與決策點)。
 
-### 分支流程
+## 分支流程
 
 三種模式都一樣：
 
@@ -89,7 +89,7 @@ develop ──發布 PR──► main （你審查後合併）
 
 - `develop` 不存在時，AI 會從 `main` 建立
 - 發布 PR 只會有一個，AI 每次合併進 `develop` 後更新它的說明（包含所有變更、重大決策、需要你處理的事）
-- 合併發布 PR 時請選「Create a merge commit」，不要用 squash；合併後不要刪除 `develop`。如果被刪了，AI 下次會從 `main` 重新建立
+- 合併發布 PR 時請選「Create a merge commit」，不要用 squash；合併後不要按「Delete branch」刪除 `develop`，repo 設定的「Automatically delete head branches」也建議關閉。萬一被刪了，AI 下次會從 `main` 重新建立
 - 更新發布 PR 前，AI 會先把 `main` 的最新內容同步進 `develop` 並重新跑檢查，避免發布 PR 有衝突
 
 ## 使用方式

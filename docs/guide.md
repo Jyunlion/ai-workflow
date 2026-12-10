@@ -106,6 +106,7 @@ AI 會先讀 `AGENTS.md` 和現有程式碼，判斷：
 
 ### 階段 4：實作（Implement）— AI 自動進行
 
+- 開始前先從最新的 `develop` 開一個依內容命名的分支，例如 `feat/url-shortener`
 - 按計畫一步一步做，遵循既有程式碼風格
 - 需要的套件直接安裝（`go get`、`npm install`），**不會問你**，但最後會列出裝了什麼、為什麼
 - 不寫程式碼註解
@@ -163,7 +164,7 @@ AI 以資深工程師的角度審查自己的 diff，依序檢查正確性、資
 > | 2 | 同一 IP 每分鐘最多建立 10 個短網址 | `backend/middleware/ratelimit.go:20` | `TestRateLimit` |
 > | 3 | 點擊次數在轉址時累加，同一瀏覽器 1 小時內只算一次 | `backend/links/redirect.go:35` | 無 ⚠️ |
 
-**這是第二個把關點**：你可以在程式碼進 `main` 之前，抓出 AI 誤解的商業規則。有錯就直接說，AI 會修正、重新驗證，再說明一次。
+**這是第二個把關點**：你可以在程式碼合併進 `develop` 之前，抓出 AI 誤解的商業規則。有錯就直接說，AI 會修正、重新驗證，再說明一次。
 
 ### 階段 9：交付（Ship）— 使用 `wf-ship`，參與模式**你核准才做**
 
@@ -173,7 +174,7 @@ AI 在你核准前不會 commit。看完交付說明、確認沒問題後說：
 
 AI 會：
 1. 確認沒有誤加 `.env` 等檔案
-2. Commit：`feat(links): 新增短網址建立與點擊統計`（分支 `feat/url-shortener` 在實作前就已從 `develop` 開好）
+2. Commit：`feat(links): 新增短網址建立與點擊統計`
 3. 推送並開 PR 到 `develop`，等 CI 與所有檢查通過後**自己合併**，再刪除 `feat/url-shortener`（本機與遠端）。這一步不會再問你
 4. 把 `main` 的最新內容同步進 `develop` 並重跑檢查，然後開（或更新）`develop` → `main` 的**發布 PR**，說明列出這次發布包含的所有變更
 
