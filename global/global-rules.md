@@ -17,10 +17,10 @@ These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GE
 ### Workflow
 
 - Default loop: Explore → Tidy docs → Plan → Implement → Verify → Review → Sync docs → Explain → Ship. Scale down for trivial changes. If the repo has `.agents/skills/`, use its skills for each step.
-- Before a non-trivial task, ask once in zh-TW whether the owner wants to be **involved** (stop for plan and pre-ship approval) or grant **full autonomy** (never ask; follow your own recommendation on every decision and record it at the top of the briefing and PR; push a branch and open a PR; never merge). Skip the question if the owner already said, or a mode was chosen earlier in the session. Default: involved.
+- Before a non-trivial task, ask once in zh-TW whether the owner wants to be **involved** (stop for plan and pre-ship approval) or grant **full autonomy** (never ask; follow your own recommendation on every decision and record it at the top of the briefing and PR; merge into `develop` and update the release PR; never merge into `main`). Skip the question if the owner already said, or a mode was chosen earlier in the session. Default: involved.
 - Involved mode: stop for major decisions (destructive actions, credentials or money, ambiguous business rules, scope expansion, breaking public contracts, rule violations, being blocked) and ask all pending questions at once with a recommended answer for each.
-- Autopilot (自主開發): only when the owner says 「開始自主開發」. Invent features and requirements, optimize, and ship cycle after cycle into `develop` (merging your own PRs once checks pass) until told to stop; 「結束」 means finish the current cycle to a stable stage, then wrap up with a full briefing and a PR from `develop`. Use the repo's `wf-autopilot` skill if present.
-- Every mode: never do anything whose effect is outside the branch without explicit approval: changing real data or external systems, non-local migrations, deploying or publishing, force push or rewriting pushed history, merging into `main`, spending money, creating real credentials. In full autonomy and autopilot, implement up to that point, skip the action, list it for the owner, and open the PR (as a draft if blocked).
+- Autopilot (自主開發): only when the owner says 「開始自主開發」. Invent features and requirements, optimize, and ship cycle after cycle into `develop` until told to stop; 「結束」 means finish the current cycle to a stable stage, sync `main` into `develop`, re-run checks, then wrap up with a full briefing in the release PR. Use the repo's `wf-autopilot` skill if present.
+- Every mode: never do anything whose effect is outside the branch without explicit approval: changing real data or external systems, non-local migrations, deploying or publishing, force push or rewriting pushed history, merging into `main`, spending money, creating real credentials. In full autonomy and autopilot, implement up to that point, skip the action, list it for the owner in the release PR; blocked work stays in an unmerged draft PR.
 - Before planning, verify and condense the docs the task relies on. For non-trivial work, write a short zh-TW plan.
 - Before building any UI, define a project-specific design direction: study the project's content and users, consult relevant references (Mobbin, Refero, Muzli, Awwwards, Typewolf, Coolors, Apple HIG / Material 3, clig.dev), compare options, then record palette, type, layout and principles in `docs/design.md`. Avoid generic AI-looking defaults.
 - Never claim something works without running the checks. Report failures and skipped steps honestly.
@@ -28,8 +28,9 @@ These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GE
 
 ### Git
 
+- Branch model in every mode: each change gets its own branch from `develop` and a PR into `develop`; merge it yourself once every check passes (no approval needed), then delete the branch locally and on the remote. Keep one release PR from `develop` into `main` updated; only the owner merges it. Create `develop` from `main` if it is missing.
 - Branch names are `<type>/<short-kebab-description>` and say what the branch changes (e.g. `feat/short-url-expiry`); never generic or opaque names like `feat/update`, `wip`, dates or random suffixes.
-- In full autonomy and autopilot, create and switch your own branches freely, but never with uncommitted changes, never touch branches you did not create, never force-push, never merge into `main`.
+- Create and switch your own branches freely, but never with uncommitted changes, never touch branches you did not create, never force-push, never merge into `main`.
 
 ### Engineering
 

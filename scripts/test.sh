@@ -28,7 +28,7 @@ doctor_ok "$T/a"; pass "doctor 通過"
 [ -f "$T/a/.agents/skills/frontend-design/LICENSE.txt" ] && [ -L "$T/a/.claude/skills/wf-design" ] && pass "設計 skills 與授權檔已安裝" || fail "缺少設計 skills 或授權檔"
 [ -L "$T/a/.claude/skills/wf-autopilot" ] && [ -f "$T/a/.agents/skills/wf-autopilot/SKILL.md" ] && pass "自主開發 skill 已安裝" || fail "缺少 wf-autopilot"
 [ -L "$T/a/.claude/skills/wf-plan" ] && pass "skills 以符號連結提供給 Claude" || fail "缺少 skills 連結"
-grep -q 'Hard stops, in every mode' "$T/a/AGENTS.md" && grep -q 'Never use generic or opaque names' "$T/a/AGENTS.md" && pass "AGENTS.md 含硬性停止與分支命名規則" || fail "AGENTS.md 缺少硬性停止或分支命名規則"
+grep -q 'Hard stops, in every mode' "$T/a/AGENTS.md" && grep -q 'Never use generic or opaque names' "$T/a/AGENTS.md" && grep -q 'long-lived integration branch' "$T/a/AGENTS.md" && pass "AGENTS.md 含硬性停止、分支命名與 develop 分支流程" || fail "AGENTS.md 缺少硬性停止或分支命名規則"
 
 echo "==> 重複執行不會產生變更"
 cp -R "$T/a" "$T/a0"; bootstrap "$T/a"
