@@ -38,7 +38,7 @@ The owner is a Taiwanese engineer. Follow this split strictly:
 
 | Audience | Language | Examples |
 |----------|----------|----------|
-| Human-facing | Traditional Chinese, Taiwan usage (zh-TW) | chat replies, plans in `docs/plans/`, README, commit message bodies/subjects, PR titles/descriptions, review summaries |
+| Human-facing | Traditional Chinese, Taiwan usage (zh-TW) | chat replies, plans in `docs/plans/`, `docs/design.md`, README, commit message bodies/subjects, PR titles/descriptions, review summaries |
 | AI-facing / machine | English | `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, prompts, config, code, identifiers, log messages, error strings |
 
 - zh-TW means Taiwan terminology: 資料 (not 数据), 記憶體 (not 内存), 專案 (not 项目), 程式碼 (not 代码), 執行, 封裝, 物件, 函式, 預設, 設定. Never use Simplified Chinese.
@@ -112,7 +112,6 @@ Applies to new projects and new components. In an existing project, follow the s
 - Tests: add or update tests for every behavior change. Bug fix = failing test first, then the fix.
 - Keep diffs minimal and reviewable. One logical change per commit.
 - Never commit secrets, `.env` files, credentials, or large generated artifacts.
-- Never use destructive git (`push --force`, `reset --hard`, history rewrites) or delete data without explicit approval.
 - When unsure about intent: in Involved mode ask one concise question; in Autonomous mode pick the most reasonable interpretation and record it, unless it is a major decision. When unsure about code, read it.
 - Report results honestly: failed checks, skipped steps and known gaps go in the summary.
 
