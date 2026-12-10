@@ -59,12 +59,13 @@ Skip the question when the mode is already known: the owner stated it in the req
 |---|---|---|
 | Plan | Write it, **stop for approval** | Write it, continue without stopping |
 | Open questions | Ask | Decide the most reasonable option, record it under 「自行決定的事項」, continue |
+| Branches | Create a branch only when shipping, or when the owner asks | Create, switch and commit to your own feature branches freely from the start (see Git) |
 | Explain | Brief, **stop for approval** | Brief (same completeness), continue |
 | Ship | Commit/push/PR only when asked | Commit, push the feature branch and open a PR on your own; **never merge** |
 
 **Major decisions always stop work, in both modes.** Ask, and meanwhile continue any independent work:
 
-1. Irreversible or destructive actions: deleting data or files you did not create, data-dropping migrations, force push, history rewrite, merging into `main`/release branches, deploying, publishing a release.
+1. Irreversible or destructive actions: deleting data or files you did not create, data-dropping migrations, force push, rewriting history that is already pushed or shared, merging into `main`/release branches, deploying, publishing a release.
 2. Security and money: creating or handling credentials, changing authentication/authorization models, anything that costs money or adds a paid service.
 3. Requirements: business rules with several valid interpretations that lead to materially different outcomes and no safe default; expanding scope beyond the request; breaking a public API or persisted data format others depend on.
 4. Rule conflicts: anything that would break the rules in this file (e.g. a language outside the Tech stack).
@@ -118,6 +119,11 @@ Applies to new projects and new components. In an existing project, follow the s
 ## Git
 
 - Branch: `<type>/<short-kebab-description>` (e.g. `feat/user-login`, `fix/null-avatar`). Never commit directly to `main` unless the owner says so.
+- **Autonomous mode branching.** Before implementing, create a feature branch from the latest default branch (`git fetch`, then branch from `origin/<default>`). You may create several branches to split independent work into separate PRs, switch between them, commit on them at any time, rebase your own unpushed branches, and merge or rebase the default branch into your own branches to stay current. Limits:
+  - Never switch branches with uncommitted changes: commit them (a `wip:` commit is fine on your own branch) or stash them first; never discard work.
+  - Only rewrite or delete branches you created in this task. Never touch branches you did not create, and never force-push (major decision).
+  - Merging into `main`/release branches remains a major decision.
+  - List every branch you created, with its purpose and PR link, in the briefing.
 - Commits: Conventional Commits, subject in zh-TW, ≤ 72 chars: `fix(auth): 修正 token 過期未重新整理`.
 - PR description (zh-TW): 摘要 / 變更內容 / 測試方式 / 風險與注意事項.
 

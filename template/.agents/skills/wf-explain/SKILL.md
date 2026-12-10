@@ -45,6 +45,7 @@ Goal: the owner fully understands what will be shipped, how it flows and which b
 - 修改：`path` — 改了什麼
 - 刪除：`path` — 原因
 - 新增套件：`name` — 用途與理由
+- 分支（全授權模式）：`branch` — 用途、PR 連結
 
 ### 五、驗證與審查
 <wf-verify 的結果表格，以及 wf-review 的剩餘發現；沒跑的項目與原因>

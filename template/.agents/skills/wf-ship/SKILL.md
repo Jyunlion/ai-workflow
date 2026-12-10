@@ -11,7 +11,8 @@ Goal: clean, traceable history. Only ship what has passed `wf-verify`.
 
 1. **Pre-flight**
    - `git status` — make sure only intended files are included; never stage `.env`, credentials, or build output.
-   - If on `main`/`master`, create a branch first: `<type>/<short-kebab-description>`.
+   - If on `main`/`master`, create a branch first: `<type>/<short-kebab-description>`. In Autonomous mode you should already be on your own feature branch (see Git in `AGENTS.md`).
+   - If the work spans several of your branches, ship each one separately (one PR per branch) and note dependencies between PRs.
    - If `wf-verify` has not run since the last change, run it now.
    - If `wf-docs` (mode B, before shipping) has not run for this change, run it now so docs ship in the same commit.
    - If no `wf-explain` briefing exists for this change, run `wf-explain` now. In Involved mode, stop until the owner approves it.
