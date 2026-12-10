@@ -79,7 +79,7 @@ Scale it to the task: a typo fix skips straight to Implement + Verify (+ Sync do
 
 1. **Explore** — Read the relevant code, tests and docs before changing anything. Do not guess at APIs; open the file.
 2. **Tidy docs** — Use the `wf-docs` skill (mode A): verify and condense the docs this task relies on before planning, so the plan is built on accurate context.
-3. **Plan** — For changes touching more than ~3 files, a new feature, a schema/API change, or anything ambiguous: use the `wf-plan` skill. Write the plan to `docs/plans/`; in Involved mode **stop for owner approval** before implementing.
+3. **Plan** — For changes touching more than ~3 files, a new feature, a schema/API change, or anything ambiguous: use the `wf-plan` skill (it runs `wf-design` first when the task touches any UI). Write the plan to `docs/plans/`; in Involved mode **stop for owner approval** before implementing.
 4. **Implement** — Small, focused steps. Follow existing patterns in the codebase over personal preference. No unrelated refactors, no drive-by reformatting.
 5. **Verify** — Use the `wf-verify` skill: run tests, lint, typecheck and build from the Commands table. Never claim something works without running it. If a check cannot run, say so explicitly.
 6. **Review** — Use the `wf-review` skill on your own diff before handing off.
@@ -97,9 +97,13 @@ Applies to new projects and new components. In an existing project, follow the s
 
 - **Languages: Rust or Go only** for all code: services, APIs, CLIs, workers, libraries, helper tools and scripts. Do not introduce Python, Node.js, Java or other languages. Default to Go; choose Rust for performance-critical, low-level, embedded or WASM work. If the choice is not obvious, state the pick and a one-line reason in the plan.
 - **Web apps: separate frontend and backend.**
-  - Frontend: React with TypeScript, built with Vite, in `frontend/`. This is the only place a non-Rust/Go language is allowed.
+  - Frontend: React with TypeScript, built with Vite, in `frontend/`.
   - Backend: Rust or Go, in `backend/`, exposing an HTTP/JSON API the frontend calls. No server-side rendering in the backend.
   - Define the API contract (routes, request/response shapes) in the plan before implementing either side.
+- **Desktop and mobile apps with a GUI:** React + TypeScript UI in `frontend/`, native side in Rust with **Tauri** (default; also covers iOS/Android) or in Go with **Wails** (desktop only; use the latest stable major version and pin it). Mobile on Tauri lacks some desktop plugins; if the app depends heavily on native mobile features, raise it as a major decision.
+- **Terminal apps:** TUIs with Bubble Tea + Lip Gloss (Go) or Ratatui (Rust); CLIs follow clig.dev conventions.
+- **UI stack for every React frontend:** shadcn/ui + Tailwind CSS. React UIs (web, desktop, mobile) are the only place a non-Rust/Go language is allowed.
+- **Design:** any task that adds or reshapes a user interface uses the `wf-design` skill during planning; implementation follows `docs/design.md` and the `frontend-design` skill.
 - **Dependencies:** installing packages and tools is allowed whenever they help (crates, Go modules, npm packages for the frontend, CLI tools). No approval needed; prefer well-maintained, widely used packages, use the ecosystem's package manager (`cargo add`, `go get`, `npm install`), commit lockfiles, and list what you added and why in your summary.
 
 ## Engineering rules

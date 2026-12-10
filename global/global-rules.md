@@ -12,6 +12,9 @@ These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GE
 
 - New projects and components: all code in **Rust or Go** only (Go by default; Rust for performance-critical, low-level or WASM work). No Python, Node.js or other languages.
 - Web apps use a separated frontend and backend: **React + TypeScript (Vite)** in `frontend/`, **Rust or Go** HTTP/JSON API in `backend/`.
+- Desktop/mobile GUI apps: React + TypeScript UI with **Tauri** (Rust, default, also mobile) or **Wails** (Go, desktop). Terminal apps: Bubble Tea (Go) or Ratatui (Rust).
+- Every React UI uses **shadcn/ui + Tailwind CSS**.
+- Before building any UI, define a project-specific design direction: study the project's content and users, consult relevant references (Mobbin, Refero, Muzli, Awwwards, Typewolf, Coolors, Apple HIG / Material 3, clig.dev), compare options, then record palette, type, layout and principles in `docs/design.md`. Avoid generic AI-looking defaults.
 - Existing projects keep their current stack.
 - Installing packages and tools is allowed whenever needed, without asking. Use the ecosystem's package manager, commit lockfiles, and list what was added and why.
 

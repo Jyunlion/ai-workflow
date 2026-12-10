@@ -25,6 +25,7 @@ echo "==> 新專案"
 mkdir "$T/a"; git -C "$T/a" init -q
 bootstrap "$T/a"
 doctor_ok "$T/a"; pass "doctor 通過"
+[ -f "$T/a/.agents/skills/frontend-design/LICENSE.txt" ] && [ -L "$T/a/.claude/skills/wf-design" ] && pass "設計 skills 與授權檔已安裝" || fail "缺少設計 skills 或授權檔"
 [ -L "$T/a/.claude/skills/wf-plan" ] && pass "skills 以符號連結提供給 Claude" || fail "缺少 skills 連結"
 
 echo "==> 重複執行不會產生變更"
