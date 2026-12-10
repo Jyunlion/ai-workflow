@@ -51,19 +51,19 @@ Before starting any non-trivial task, settle how much the owner wants to be invo
 
 > 這個任務你要怎麼參與？
 > 1. **參與**：計畫完成後與交付前，停下來讓你確認
-> 2. **全授權**：AI 自行完成到推送分支並開 PR，只有重大事項才停下來問你
+> 2. **全授權**：AI 照自己的建議處理所有決策，完成後推送分支並開 PR，你只需要審查並合併
 
 Skip the question when the mode is already known: the owner stated it in the request (e.g. 「全授權」「不用問我」「我要看計畫」), a mode was chosen earlier in this session, or the Project section sets `Involvement default`. Trivial tasks (typo, copy text, config value) never need the question. If the owner gives no clear answer, use **Involved**.
 
 | | Involved (參與) | Autonomous (全授權) |
 |---|---|---|
 | Plan | Write it, **stop for approval** | Write it, continue without stopping |
-| Open questions | Ask | Decide the most reasonable option, record it under 「自行決定的事項」, continue |
+| Questions and decisions | Ask | Never ask; follow your own recommendation, record it (see below), continue |
 | Branches | Create a branch only when shipping, or when the owner asks | Create, switch and commit to your own feature branches freely from the start (see Git) |
 | Explain | Brief, **stop for approval** | Brief (same completeness), continue |
 | Ship | Commit/push/PR only when asked | Commit, push the feature branch and open a PR on your own; **never merge** |
 
-**Major decisions always stop work, in both modes.** Ask, and meanwhile continue any independent work:
+**Major decisions:**
 
 1. Irreversible or destructive actions: deleting data or files you did not create, data-dropping migrations, force push, rewriting history that is already pushed or shared, merging into `main`/release branches, deploying, publishing a release.
 2. Security and money: creating or handling credentials, changing authentication/authorization models, anything that costs money or adds a paid service.
@@ -71,7 +71,13 @@ Skip the question when the mode is already known: the owner stated it in the req
 4. Rule conflicts: anything that would break the rules in this file (e.g. a language outside the Tech stack).
 5. Blocked: missing access, or the same failure persists after reasonable attempts.
 
-When you stop, list all pending questions at once, each with your recommended answer, so the owner can reply 「照建議」.
+**Involved mode:** major decisions stop work. List all pending questions at once, each with your recommended answer, so the owner can reply 「照建議」; meanwhile continue any independent work.
+
+**Autonomous mode:** the owner's only job is to review and merge the PR, so do not stop for decisions. Everything you do stays inside your branch and PR, where the owner can reject it at review time. For each major decision, apply your recommended option within the branch and record it under 「重大決策（已照建議處理）」 at the top of the briefing and the PR description, with the alternatives and why you chose. Rule conflicts: prefer a compliant alternative; if none exists, proceed and flag it there.
+
+**Hard stops, in both modes.** Effects outside the branch cannot be undone by rejecting the PR, so never do these without explicit approval: changing or deleting real data or external systems (non-local databases, third-party services, sending emails/messages), running migrations against non-local environments, deploying or publishing, force pushing or rewriting pushed/shared history, merging into `main`/release branches, spending money or signing up for paid services, creating or rotating real credentials. In Autonomous mode, implement up to that point (code, migration files, config, mocks), skip the action itself, and list it under 「需要你執行或核准」 in the briefing and PR.
+
+**Blocked in Autonomous mode:** do not wait. Finish everything that does not depend on the blocker (use mocks or stubs where needed), open the PR as a draft, and list each blocker with what the owner needs to do.
 
 ## Workflow
 
@@ -113,16 +119,16 @@ Applies to new projects and new components. In an existing project, follow the s
 - Tests: add or update tests for every behavior change. Bug fix = failing test first, then the fix.
 - Keep diffs minimal and reviewable. One logical change per commit.
 - Never commit secrets, `.env` files, credentials, or large generated artifacts.
-- When unsure about intent: in Involved mode ask one concise question; in Autonomous mode pick the most reasonable interpretation and record it, unless it is a major decision. When unsure about code, read it.
+- When unsure about intent: in Involved mode ask one concise question; in Autonomous mode follow your recommendation and record it. When unsure about code, read it.
 - Report results honestly: failed checks, skipped steps and known gaps go in the summary.
 
 ## Git
 
-- Branch: `<type>/<short-kebab-description>` (e.g. `feat/user-login`, `fix/null-avatar`). Never commit directly to `main` unless the owner says so.
+- Branch: `<type>/<short-kebab-description>` (e.g. `feat/user-login`, `fix/null-avatar`). The description must say what the branch changes, in 2–5 lowercase English words a reviewer understands without opening it. Never use generic or opaque names (`feat/update`, `fix/bug`, `wip`, `task-1`, dates, ticket-less numbers, random or session suffixes, tool prefixes like `claude/`). When splitting work, name each branch after its own part. Never commit directly to `main` unless the owner says so.
 - **Autonomous mode branching.** Before implementing, create a feature branch from the latest default branch (`git fetch`, then branch from `origin/<default>`). You may create several branches to split independent work into separate PRs, switch between them, commit on them at any time, rebase your own unpushed branches, and merge or rebase the default branch into your own branches to stay current. Limits:
   - Never switch branches with uncommitted changes: commit them (a `wip:` commit is fine on your own branch) or stash them first; never discard work.
-  - Only rewrite or delete branches you created in this task. Never touch branches you did not create, and never force-push (major decision).
-  - Merging into `main`/release branches remains a major decision.
+  - Only rewrite or delete branches you created in this task. Never touch branches you did not create, and never force-push (hard stop).
+  - Merging into `main`/release branches is a hard stop; the owner merges.
   - List every branch you created, with its purpose and PR link, in the briefing.
 - Commits: Conventional Commits, subject in zh-TW, ≤ 72 chars: `fix(auth): 修正 token 過期未重新整理`.
 - PR description (zh-TW): 摘要 / 變更內容 / 測試方式 / 風險與注意事項.
