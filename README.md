@@ -89,7 +89,16 @@ develop ──發布 PR──► main （你審查後合併）
 
 - `develop` 不存在時，AI 會從 `main` 建立
 - 發布 PR 只會有一個，AI 每次合併進 `develop` 後更新它的說明（包含所有變更、重大決策、需要你處理的事）
-- 合併發布 PR 時請選「Create a merge commit」，不要用 squash；合併後不要按「Delete branch」刪除 `develop`，repo 設定的「Automatically delete head branches」也建議關閉。萬一被刪了，AI 下次會從 `main` 重新建立
+- 合併發布 PR 時請選「Create a merge commit」，不要用 squash；合併後不要按「Delete branch」刪除 `develop`。萬一被刪了，AI 下次會從 `main` 重新建立
+
+建議的 GitHub 分支保護設定（Settings → Branches）：
+
+| 分支 | 建議開啟 | 不要開啟 |
+|------|---------|---------|
+| `main` | Require a pull request、禁止 force push、禁止刪除 | 必要核准人數設 1 以上（你一個人開發時無法核准自己的 PR，除非允許管理員略過） |
+| `develop` | Require a pull request、Require status checks（CI）、禁止 force push、禁止刪除 | 必要核准人數（AI 用你的帳號合併，無法核准自己的 PR，會卡住自動合併） |
+
+`develop` 設好保護（禁止刪除）後，「Automatically delete head branches」可以放心開啟：功能分支合併後會自動刪除，`develop` 則會被保護規則擋下不刪。若沒設保護，請關閉這個選項。
 - 更新發布 PR 前，AI 會先把 `main` 的最新內容同步進 `develop` 並重新跑檢查，避免發布 PR 有衝突
 
 ## 使用方式
