@@ -27,7 +27,7 @@ Goal: clean, traceable history. Only ship what has passed `wf-verify`.
    Types: `feat` `fix` `refactor` `perf` `test` `docs` `build` `ci` `chore` `style` `revert`.
    Append any attribution trailer your tool or the owner requires.
 3. **Push** — `git push -u origin <branch>`. Never force-push without explicit approval.
-4. **Pull request** — Involved mode: only when the owner asks. Autonomous mode: always open one; open it as a draft if anything is blocked. Put 「重大決策（已照建議處理）」 and 「需要你執行或核准」 at the top of the description. Never merge it yourself; merging is a hard stop. Use the repo's PR template if one exists; otherwise (zh-TW):
+4. **Pull request** — Involved mode: only when the owner asks. Autopilot mode: target `develop` and merge it yourself once checks pass (see `wf-autopilot`); the wrap-up PR from `develop` is never merged by you. Autonomous mode: always open one; open it as a draft if anything is blocked. Put 「重大決策（已照建議處理）」 and 「需要你執行或核准」 at the top of the description. Never merge it yourself; merging is a hard stop. Use the repo's PR template if one exists; otherwise (zh-TW):
 
    ```markdown
    ## 摘要
