@@ -36,6 +36,15 @@ echo "==> 重複執行不會產生變更"
 cp -R "$T/a" "$T/a0"; bootstrap "$T/a"
 diff -r "$T/a0" "$T/a" >/dev/null && pass "冪等" || fail "第二次執行產生了變更"
 
+echo "==> 舊版 Involvement default 自動更新"
+mkdir "$T/inv"; git -C "$T/inv" init -q
+printf '# P\n\n- Involvement default: ask <!-- ask | involved | autonomous -->\n' > "$T/inv/AGENTS.md"
+bootstrap "$T/inv"
+grep -qxF -- '- Involvement default: autonomous <!-- autonomous | involved -->' "$T/inv/AGENTS.md" && pass "ask 改為 autonomous" || fail "未更新 Involvement default"
+printf '# Q\n\n- Involvement default: involved\n' > "$T/inv/AGENTS.md"
+bootstrap "$T/inv"
+grep -qxF -- '- Involvement default: involved' "$T/inv/AGENTS.md" && pass "保留使用者自訂的值" || fail "不應改動使用者自訂的值"
+
 echo "==> 既有專案"
 mkdir -p "$T/b/.gemini" "$T/b/.agents/skills/deploy"; git -C "$T/b" init -q
 printf '# Existing\n\nUse pnpm.\n' > "$T/b/AGENTS.md"

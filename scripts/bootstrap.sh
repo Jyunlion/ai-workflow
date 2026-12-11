@@ -173,6 +173,16 @@ fi
 
 copy_if_missing docs/plans/README.md
 copy_if_missing docs/README.md
+
+OLD_INVOLVEMENT='- Involvement default: ask <!-- ask | involved | autonomous -->'
+NEW_INVOLVEMENT='- Involvement default: autonomous <!-- autonomous | involved -->'
+if [ -f "$TARGET/AGENTS.md" ] && grep -qxF -- "$OLD_INVOLVEMENT" "$TARGET/AGENTS.md"; then
+  act "更新：AGENTS.md 的 Involvement default（ask → autonomous）"
+  if [ "$DRY_RUN" = 0 ]; then
+    OLD="$OLD_INVOLVEMENT" NEW="$NEW_INVOLVEMENT" awk '$0 == ENVIRON["OLD"] { print ENVIRON["NEW"]; next } { print }' "$TARGET/AGENTS.md" > "$TARGET/AGENTS.md.tmp"
+    mv "$TARGET/AGENTS.md.tmp" "$TARGET/AGENTS.md"
+  fi
+fi
 if ! cmp -s "$KIT_DIR/scripts/doctor.sh" "$TARGET/.agents/doctor.sh"; then
   act "$([ -e "$TARGET/.agents/doctor.sh" ] && echo 更新 || echo 新增)：.agents/doctor.sh"
   run mkdir -p "$TARGET/.agents"

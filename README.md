@@ -175,7 +175,7 @@ AI 之後會視需要建立其他文件，見[專案文件](#專案文件)。
 
 ### 3. 更新已導入的專案
 
-範本只在建立 repo 時複製一次，**修改共用規則後，舊專案不會自動更新**。在專案中對 AI 說「請用 ai-workflow 的 bootstrap.sh 更新這個專案的規則」，或自己執行（沒有變更就不會動任何檔案）：
+範本只在建立 repo 時複製一次，**修改共用規則後，舊專案不會自動更新**。之前導入的專案若 `AGENTS.md` 還是舊預設 `Involvement default: ask`，重跑時會自動改成 `autonomous`；你自己改過的值不會動。在專案中對 AI 說「請用 ai-workflow 的 bootstrap.sh 更新這個專案的規則」，或自己執行（沒有變更就不會動任何檔案）：
 
 ```bash
 cd ~/ai-workflow && git pull && ./scripts/bootstrap.sh /path/to/your-project
