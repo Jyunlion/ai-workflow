@@ -42,64 +42,84 @@
 | **套件** | 需要的套件與工具可直接安裝，最後列出裝了什麼、為什麼 |
 | **設計方向** | 有介面的任務，先依專案內容參考設計網站、比較方案，再把配色、字體、版面與原則寫進 `docs/design.md`，之後的功能都沿用 |
 | **程式碼不寫註解** | 靠命名與結構自我說明，說明寫在計畫、commit 或 PR；只保留工具運作必要的註解 |
-| **Git** | 見下方[分支流程](#分支流程)；分支名稱 `<類型>/<英文描述>`，看名字就知道改了什麼（例如 `feat/short-url-expiry`）；commit 採 Conventional Commits，類型英文、摘要繁中 |
+| **Git** | 見下方[分支與發布](#分支與發布)；分支名稱 `<類型>/<英文描述>`，看名字就知道改了什麼（例如 `feat/short-url-expiry`）；commit 採 Conventional Commits，類型英文、摘要繁中 |
 
 ## 工作流程
 
 ```
-探索 → 文件整理 → 計畫（有介面時先定設計方向）→ 實作 → 驗證 → 審查 → 文件同步 → 交付說明 → 交付
+探索 → 文件整理 → 計畫（有介面時先定設計方向）→ 實作 → 驗證 → 審查 → 文件同步 → 交付說明 → 交付（進 develop）
+                                                                          你說「上線」時 → 發布（進 main）
 ```
 
 | 階段 | Skill | 說明 |
 |------|-------|------|
-| 文件整理 | `wf-docs`（模式 A） | 寫計畫前，對照程式碼修正過時內容、移除重複、精簡文件 |
+| 文件整理 | `wf-docs`（模式 A） | 寫計畫前，對照程式碼修正過時內容、移除重複、精簡文件，維護 `docs/README.md` 索引 |
 | 設計 | `wf-design` + `frontend-design` | 有介面時：分析需求 → 參考設計網站 → 比較方案 → 寫入 `docs/design.md`；實作時避免「AI 味」 |
-| 計畫 | `wf-plan` | 非瑣碎變更先寫繁中計畫到 `docs/plans/YYYY-MM-DD-*.md` |
-| 驗證 | `wf-verify` | 實際執行測試、lint、型別檢查、建置，誠實回報結果 |
+| 計畫 | `wf-plan` | 較大的變更先寫繁中計畫到 `docs/plans/`，標註狀態與對應 PR |
+| 驗證 | `wf-verify` | 實際執行測試、lint、型別檢查、建置與套件稽核，誠實回報結果 |
 | 審查 | `wf-review` | 以資深工程師角度審查自己的 diff：正確性、資安、資料安全、測試、範圍 |
 | 文件同步 | `wf-docs`（模式 B） | 更新受變更影響的文件、結案計畫檔 |
 | 交付說明 | `wf-explain` | 用繁中完整說明流程與商業邏輯，附程式碼位置與測試 |
-| 交付 | `wf-ship` | 開 PR 到 `develop`，檢查通過後自己合併並刪除分支，再更新 `develop` → `main` 的發布 PR |
+| 交付 | `wf-ship` | 本機跑完整檢查 → 開 PR 到 `develop`（附檢查結果）→ AI 自己合併並刪除分支 → 測試站自動更新 |
+| 發布 | `wf-release` | 你說「上線」時：從 `develop` 切 `release/YYYY-MM-DD` → 開 PR 到 `main` → 你確認後合併 |
+| 研究 | `wf-research` | 每週排程上網研究競品、使用者回饋與技術趨勢，把建議寫進 `docs/research-updates.md` |
+| 自主開發 | `wf-autopilot` | 你說開始，AI 自己發想需求、依類別平行開發，一直做到你說結束 |
 
 AI 會依流程自動使用這些 skill，不需要你指定。小變更（例如修錯字）會自動縮短流程。
 
-## 參與模式
+## 參與模式與必問事項
 
-| | 參與 | 全授權 | 自主開發（`wf-autopilot`） |
+**預設是全授權**：開發、開 PR、合併進 `develop` 都由 AI 依評估直接執行，不會先問你要用哪種模式。
+
+| | 全授權（預設） | 參與 | 自主開發 |
 |---|---|---|---|
-| 怎麼開始 | 任務開始前 AI 會問，沒回答就是參與 | 回答「全授權」，或需求開頭寫「全授權：」 | 說「開始自主開發」；建議在 Claude Code 雲端 session，額度用完後會自動繼續 |
-| 需求從哪來 | 你 | 你 | AI 自己發想，寫進 `docs/autopilot.md` |
-| 計畫、交付說明 | 停下來等你核准 | 照寫，不等待 | 每輪照寫，不等待 |
-| 問題與決策 | 問你（附建議答案） | 不問，照 AI 建議處理並列在發布 PR 最上方 | 同全授權 |
-| 合併進 `develop` | 你核准交付說明後，AI 自己合併 | AI 自己合併 | 每輪 AI 自己合併 |
-| 發布 PR（`develop` → `main`） | 每次交付後更新 | 每次交付後更新 | 結束時更新 |
-| 你要做的事 | 核准計畫與交付說明，審查並合併發布 PR | 審查並合併發布 PR | 說開始和結束，審查並合併發布 PR |
+| 怎麼開始 | 直接說需求 | 說「我要看計畫」或「參與模式」 | 說「開始自主開發」，可以附上優先方向 |
+| 需求從哪來 | 你 | 你 | AI 自己發想 |
+| 計畫、交付說明 | 照寫，不等待 | 停下來等你核准 | 照寫，不等待 |
+| 問題與決策 | 不問，照 AI 建議處理並記在 PR | 問你（附建議答案） | 同全授權，另記在 `docs/autopilot.md` |
+| 合併進 `develop` | AI 自己合併 | 你核准交付說明後，AI 自己合併 | AI 自己合併 |
 
-不論哪種模式，「不合併發布 PR 也無法復原」的動作（改動正式資料、部署、花錢、建立金鑰、force push、合併進 `main`）AI 都不會自己做，會做到前一步並列在交付說明裡。各模式的詳細運作與提示詞範例見[使用指南](docs/guide.md#四參與模式與決策點)。
+**不論哪種模式，這三件事一定先問你：**
 
-## 分支流程
+1. 上線到 `main`（正式站）
+2. 會花錢的事
+3. 動到正式資料或金鑰
 
-三種模式都一樣：
+全授權與自主開發遇到這些時，AI 會做到執行前一步，跳過該動作，列在交付說明與 PR 的「需要你執行或核准」，然後繼續做其他事。各模式的詳細運作與提示詞範例見[使用指南](docs/guide.md#四參與模式與必問事項)。
+
+## 分支與發布
 
 ```
-main ──► develop ──► feat/xxx ──PR──► develop （檢查通過後 AI 合併，並刪除 feat/xxx）
-                 ──► fix/yyy  ──PR──► develop （同上）
-develop ──發布 PR──► main （你審查後合併）
+main（正式站）──► develop（測試站）──► feat/xxx ──PR──► develop （AI 本機檢查通過後合併，並刪除 feat/xxx）
+你說「上線」：develop ──► release/YYYY-MM-DD ──PR──► main （完整 CI 通過，你確認後合併）
 ```
 
-- `develop` 不存在時，AI 會從 `main` 建立
-- 發布 PR 只會有一個，AI 每次合併進 `develop` 後更新它的說明（包含所有變更、重大決策、需要你處理的事）
-- 合併發布 PR 時請選「Create a merge commit」，不要用 squash；合併後不要按「Delete branch」刪除 `develop`。萬一被刪了，AI 下次會從 `main` 重新建立
+- `develop` 每次更新都會自動部署測試站；`develop` 不存在時，AI 會從 `main` 建立
+- 發布 PR 用暫時的 `release/YYYY-MM-DD` 分支，合併後被刪除的是 release 分支，`develop` 會保留
+- 發布 PR 合併後，AI 會把 `main` 同步回 `develop`
+- 合併發布 PR 時請選「Create a merge commit」，不要用 squash
+- GitHub 免費方案的私人 repo 不會強制執行 Rulesets 與分支保護，不能靠保護規則防止 `develop` 被刪。用 release 分支發布就不會刪到 `develop`，所以「Automatically delete head branches」可以放心開啟
 
-建議的 GitHub 分支保護設定（Settings → Branches）：
+## CI（節省 Actions 額度）
 
-| 分支 | 建議開啟 | 不要開啟 |
-|------|---------|---------|
-| `main` | Require a pull request、禁止 force push、禁止刪除 | 必要核准人數設 1 以上（你一個人開發時無法核准自己的 PR，除非允許管理員略過） |
-| `develop` | Require a pull request、Require status checks（CI）、禁止 force push、禁止刪除 | 必要核准人數（AI 用你的帳號合併，無法核准自己的 PR，會卡住自動合併） |
+AI 建立或修改 GitHub Actions 時會照以下規則：
 
-`develop` 設好保護（禁止刪除）後，「Automatically delete head branches」可以放心開啟：功能分支合併後會自動刪除，`develop` 則會被保護規則擋下不刪。若沒設保護，請關閉這個選項。
-- 更新發布 PR 前，AI 會先把 `main` 的最新內容同步進 `develop` 並重新跑檢查，避免發布 PR 有衝突
+| 情況 | CI |
+|------|----|
+| 功能 PR（→ `develop`） | 不在 GitHub 跑。AI 合併前在本機跑完整的測試、lint、typecheck、build 和套件稽核，結果寫在 PR 裡 |
+| 發布 PR（→ `main`） | 跑完整 CI，包含漏洞掃描（`govulncheck` 等）和 Docker 建置 |
+| 只改文件 | 不跑 CI，也不部署 |
+| 同一分支有新的 push | 用 `concurrency` 取消舊的 run |
+
+## 專案文件
+
+| 文件 | 用途 |
+|------|------|
+| `docs/README.md` | 文件索引，說明每份文件的用途 |
+| `docs/plans/` | 較大變更的計畫，每份都標狀態和對應的 PR |
+| `docs/design.md` | 介面設計規範 |
+| `docs/autopilot.md` | 自主開發的需求清單、重大決策與紀錄 |
+| `docs/research-updates.md` | 每週排程上網研究後提出的產品建議 |
 
 ## 使用方式
 
@@ -128,7 +148,7 @@ git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
 最後提交：
 
 ```bash
-git add AGENTS.md CLAUDE.md .agents .claude .gemini docs/plans && git commit -m "chore: 導入 ai-workflow"
+git add AGENTS.md CLAUDE.md .agents .claude .gemini docs && git commit -m "chore: 導入 ai-workflow"
 ```
 
 導入後專案會多出：
@@ -140,10 +160,11 @@ CLAUDE.md                 # @AGENTS.md
 .agents/skills/           # wf-* 工作流程 skills 與 frontend-design（+ 你自己的 skills）
 .agents/doctor.sh         # 設定檢查
 .claude/skills/           # 符號連結到 .agents/skills
+docs/README.md            # 文件索引
 docs/plans/               # AI 寫的實作計畫（繁中）
 ```
 
-AI 之後會視需要建立 `docs/design.md`（設計方向）與 `docs/autopilot.md`（自主開發的需求清單與紀錄）。
+AI 之後會視需要建立其他文件，見[專案文件](#專案文件)。
 
 既有檔案的處理方式：
 

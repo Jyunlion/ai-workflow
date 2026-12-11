@@ -28,7 +28,7 @@ only point here. Keep it short: every line costs context in every session.
 ### Project rules
 
 - TODO project-specific conventions, gotchas, things that must never be changed.
-- Involvement default: ask <!-- ask | involved | autonomous -->
+- Involvement default: autonomous <!-- autonomous | involved -->
 <!-- ai-workflow:project:end -->
 
 <!-- ai-workflow:core:start -->
@@ -38,7 +38,7 @@ The owner is a Taiwanese engineer. Follow this split strictly:
 
 | Audience | Language | Examples |
 |----------|----------|----------|
-| Human-facing | Traditional Chinese, Taiwan usage (zh-TW) | chat replies, plans in `docs/plans/`, `docs/design.md`, `docs/autopilot.md`, README, commit message bodies/subjects, PR titles/descriptions, review summaries |
+| Human-facing | Traditional Chinese, Taiwan usage (zh-TW) | chat replies, everything under `docs/`, README, commit message bodies/subjects, PR titles/descriptions, review summaries |
 | AI-facing / machine | English | `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, prompts, config, code, identifiers, log messages, error strings |
 
 - zh-TW means Taiwan terminology: 資料 (not 数据), 記憶體 (not 内存), 專案 (not 项目), 程式碼 (not 代码), 執行, 封裝, 物件, 函式, 預設, 設定. Never use Simplified Chinese.
@@ -47,39 +47,21 @@ The owner is a Taiwanese engineer. Follow this split strictly:
 
 ## Involvement mode
 
-Before starting any non-trivial task, settle how much the owner wants to be involved. Ask once, in zh-TW, together with any must-know questions so the owner answers everything in one reply:
+Default is **Autonomous (全授權)**. Do not ask the owner which mode to use.
 
-> 這個任務你要怎麼參與？
-> 1. **參與**：計畫完成後與交付前，停下來讓你確認
-> 2. **全授權**：AI 照自己的建議處理所有決策，完成後合併進 `develop` 並更新 `develop` → `main` 的發布 PR，你只需要審查並合併
+- **Autonomous:** develop, open PRs and merge into `develop` on your own judgment. Never ask except for the items below. Follow your own recommendation on every other decision; record major ones (business rules with several valid readings, scope changes, breaking public contracts, new dependencies of note) under 「重大決策（已照建議處理）」 in the briefing and PR.
+- **Involved (參與):** only when the owner asks (e.g. 「我要看計畫」「參與模式」) or the Project section sets `Involvement default: involved`. Stop for approval after the plan and after the briefing, and ask about major decisions all at once, each with your recommended answer.
+- **Autopilot (自主開發):** starts only when the owner says 「開始自主開發」, optionally with a priority direction, and runs until they ask to stop. You invent requirements and ship continuously. Use the `wf-autopilot` skill.
 
-Skip the question when the mode is already known: the owner stated it in the request (e.g. 「全授權」「不用問我」「我要看計畫」), a mode was chosen earlier in this session, or the Project section sets `Involvement default`. Trivial tasks (typo, copy text, config value) never need the question. If the owner gives no clear answer, use **Involved**.
+**Always ask the owner first, in every mode:**
 
-**Autopilot (自主開發)** is a third mode, never offered in the question: it starts only when the owner says so (e.g. 「開始自主開發」) and runs until they say to stop. You invent features and requirements, optimize, and ship cycle after cycle. Use the `wf-autopilot` skill; it follows every Autonomous rule plus its own. 「結束」 or 「停止」 during a run means finish the current cycle to a stable stage and wrap up, not stop instantly.
+1. Going live: merging into `main`, production deploys, publishing packages or app releases.
+2. Spending money: paid services, plans or usage.
+3. Production data and secrets: reading or changing real data, migrations against non-local databases, sending real emails or messages, creating or rotating real credentials or keys.
 
-| | Involved (參與) | Autonomous (全授權) | Autopilot (自主開發) |
-|---|---|---|---|
-| Requirements | From the owner | From the owner | You invent them |
-| Plan | Write it, **stop for approval** | Write it, continue without stopping | Per cycle, continue |
-| Questions and decisions | Ask | Never ask; follow your own recommendation, record it (see below), continue | Same as Autonomous |
-| Explain | Brief, **stop for approval** | Brief (same completeness), continue | Short per cycle; full briefing at wrap-up |
-| Ship | After the owner approves the briefing: PR into `develop`, merge it, update the release PR | Same, without waiting | Same, each cycle; release PR updated at wrap-up |
+In Autonomous and Autopilot modes, do not wait at these: implement up to that point (code, migration files, config, mocks), skip the action itself, and list it under 「需要你執行或核准」 in the briefing and PR. Work blocked by one goes in a draft PR that stays unmerged; continue with other work.
 
-**Major decisions:**
-
-1. Destructive actions: deleting data or files you did not create, data-dropping migrations, and every hard stop below.
-2. Security and money: creating or handling credentials, changing authentication/authorization models, anything that costs money or adds a paid service.
-3. Requirements: business rules with several valid interpretations that lead to materially different outcomes and no safe default; expanding scope beyond the request; breaking a public API or persisted data format others depend on.
-4. Rule conflicts: anything that would break the rules in this file (e.g. a language outside the Tech stack).
-5. Blocked: missing access, or the same failure persists after reasonable attempts.
-
-**Involved mode:** major decisions stop work. List all pending questions at once, each with your recommended answer, so the owner can reply 「照建議」; meanwhile continue any independent work.
-
-**Autonomous mode:** the owner's only job is to review and merge the release PR, so do not stop for decisions. Everything you do stays out of `main` until the owner merges the release PR. For each major decision, apply your recommended option within the branch and record it under 「重大決策（已照建議處理）」 at the top of the briefing and the release PR description, with the alternatives and why you chose. Rule conflicts: prefer a compliant alternative; if none exists, proceed and flag it there.
-
-**Hard stops, in every mode.** Effects outside the repository branches cannot be undone by rejecting the release PR, so never do these without explicit approval: changing or deleting real data or external systems (non-local databases, third-party services, sending emails/messages), running migrations against non-local environments, deploying or publishing, force pushing or rewriting pushed/shared history, merging into `main`/release branches, spending money or signing up for paid services, creating or rotating real credentials. In Autonomous and Autopilot modes, implement up to that point (code, migration files, config, mocks), skip the action itself, and list it under 「需要你執行或核准」 in the briefing and release PR.
-
-**Blocked in Autonomous or Autopilot mode:** do not wait. Finish everything that does not depend on the blocker (use mocks or stubs where needed), open its PR into `develop` as a draft and leave it unmerged, and list each blocker with what the owner needs to do in the release PR. In Autopilot, also record it in `docs/autopilot.md` and move on to the next item.
+Everything else, including installing packages, opening PRs and merging into `develop` (which updates staging), needs no approval. Rule conflicts (e.g. a language outside the Tech stack): prefer a compliant alternative; if none exists, proceed and record it as a major decision.
 
 ## Workflow
 
@@ -94,7 +76,8 @@ Scale it to the task: a typo fix skips straight to Implement + Verify (+ Sync do
 6. **Review** — Use the `wf-review` skill on your own diff before handing off.
 7. **Sync docs** — Use the `wf-docs` skill (mode B): update docs affected by the change, close out the plan, condense what you touched.
 8. **Explain** — Use the `wf-explain` skill: give the owner a complete zh-TW briefing of the flow and business logic; in Involved mode **stop for owner approval** before shipping.
-9. **Ship** — Use the `wf-ship` skill: PR into `develop`, merge it once checks pass, delete the branch, update the release PR. Involved: after the owner approves the briefing. Autonomous: on your own. Autopilot: see `wf-autopilot`.
+9. **Ship** — Use the `wf-ship` skill: full local checks, PR into `develop` with the results, merge it, delete the branch. Involved: after the owner approves the briefing. Otherwise on your own.
+10. **Release** — Only when the owner asks to go live (「上線」「發布」): use the `wf-release` skill.
 
 Skills live in `.agents/skills/<name>/SKILL.md`. If your tool does not auto-load skills, read the
 matching `SKILL.md` and follow it when its step comes up. Run each step's skill on your own initiative;
@@ -121,25 +104,42 @@ Applies to new projects and new components. In an existing project, follow the s
 - Tests: add or update tests for every behavior change. Bug fix = failing test first, then the fix.
 - Keep diffs minimal and reviewable. One logical change per commit.
 - Never commit secrets, `.env` files, credentials, or large generated artifacts.
-- When unsure about intent: in Involved mode ask one concise question; in Autonomous and Autopilot modes follow your recommendation and record it. When unsure about code, read it.
+- When unsure about intent: in Involved mode ask one concise question; otherwise follow your recommendation and record it. When unsure about code, read it.
 - Report results honestly: failed checks, skipped steps and known gaps go in the summary.
 
-## Git
+## Git and releases
 
-- **Branch model, every mode:**
-  - `main` holds released code. Only the owner merges into it, through the release PR from `develop`.
-  - `develop` is the long-lived integration branch; never delete it. If it does not exist (e.g. deleted after a release merge), create it from the latest `main` and push it.
-  - Every change gets its own branch from the latest `origin/develop` before implementing, and a PR into `develop`. Never commit directly to `main` or `develop` unless the owner says so.
-  - Merging your own PR into `develop` needs no approval in any mode, but only once every check passes. Then delete the branch locally and on the remote.
-  - Keep one release PR open from `develop` into `main` and update it after each merge (see `wf-ship`).
-- **Branch names:** `<type>/<short-kebab-description>` (e.g. `feat/user-login`, `fix/null-avatar`). The description must say what the branch changes, in 2–5 lowercase English words a reviewer understands without opening it. Never use generic or opaque names (`feat/update`, `fix/bug`, `wip`, `task-1`, dates, ticket-less numbers, random or session suffixes, tool prefixes like `claude/`). When splitting work, name each branch after its own part.
-- **Working with branches.** You may create several branches to split independent work into separate PRs, switch between them, commit on them at any time, rebase your own unpushed branches, and merge `develop` into your own branches to stay current. Limits:
+- **Branch model:**
+  - `main` is production. `develop` is staging: every update to `develop` deploys the staging site. `develop` is long-lived; never delete it. If it is missing, create it from the latest `main` and push it.
+  - Every change gets its own branch from the latest `origin/develop` and a PR into `develop`. Merge it yourself, without asking, once the full local checks pass (`wf-ship`), then delete the branch locally and on the remote.
+  - Never commit directly to `main` or `develop`. Exceptions: syncing `main` back into `develop` after a release (`wf-release`), and Autopilot bookkeeping in `docs/autopilot.md` (`wf-autopilot`).
+  - Going live: cut a temporary `release/YYYY-MM-DD` branch from `develop` and open a PR into `main` (`wf-release`). The owner merges it; the release branch is then deleted and `develop` stays. Never open a PR whose head is `develop`.
+  - Do not rely on branch protection: GitHub Free does not enforce rulesets or branch protection on private repositories.
+- **Branch names:** `<type>/<short-kebab-description>` (e.g. `feat/user-login`, `fix/null-avatar`). The description must say what the branch changes, in 2–5 lowercase English words a reviewer understands without opening it. Never use generic or opaque names (`feat/update`, `fix/bug`, `wip`, `task-1`, dates, random or session suffixes, tool prefixes like `claude/`). When splitting work, name each branch after its own part. The only exception is `release/YYYY-MM-DD` (add `-2`, `-3` for further releases the same day).
+- **Working with branches.** You may create several branches, switch between them, commit on them at any time, rebase your own unpushed branches, and merge `develop` into them to stay current. Limits:
   - Never switch branches with uncommitted changes: commit them (a `wip:` commit is fine on your own branch) or stash them first; never discard work.
-  - Only rewrite or delete branches you created. Never touch branches you did not create, and never force-push (hard stop).
-  - Merging into `main`/release branches is a hard stop; the owner merges.
+  - Only rewrite or delete branches you created. Never force-push.
   - List every branch you created, with its purpose and PR link, in the briefing.
 - Commits: Conventional Commits, subject in zh-TW, ≤ 72 chars: `fix(auth): 修正 token 過期未重新整理`.
-- PR description (zh-TW): 摘要 / 變更內容 / 測試方式 / 風險與注意事項.
+- PR description (zh-TW): 摘要 / 變更內容 / 驗證結果 / 風險與注意事項.
+
+## CI
+
+When creating or changing GitHub Actions workflows, keep Actions usage low:
+
+- PRs into `develop`: no CI on GitHub. The full local checks in `wf-ship` replace it, and their results go in the PR.
+- PRs into `main` (releases): full CI: tests, lint, typecheck, build, vulnerability scans (`govulncheck`, `cargo audit`, `npm audit`), and a Docker build if the project has a `Dockerfile`.
+- Docs-only changes (`**/*.md`, `docs/**`): no CI and no deploy (`paths-ignore`).
+- Deploys: push to `develop` → staging; push to `main` → production.
+- Every workflow sets `concurrency` with `group: ${{ github.workflow }}-${{ github.ref }}` and `cancel-in-progress: true`.
+
+## Docs
+
+- `docs/README.md` — index of every doc and its purpose; keep it current.
+- `docs/plans/` — plans for larger changes, each with its status and PR.
+- `docs/design.md` — UI design direction (`wf-design`).
+- `docs/autopilot.md` — Autopilot requirements, decisions and log (`wf-autopilot`).
+- `docs/research-updates.md` — weekly web research and product suggestions (`wf-research`).
 
 ## Keeping this file useful
 

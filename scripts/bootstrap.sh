@@ -9,7 +9,7 @@ set -euo pipefail
 
 KIT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TEMPLATE="$KIT_DIR/template"
-MANAGED_SKILLS=(wf-autopilot wf-docs wf-design wf-plan wf-verify wf-review wf-explain wf-ship frontend-design)
+MANAGED_SKILLS=(wf-autopilot wf-research wf-release wf-docs wf-design wf-plan wf-verify wf-review wf-explain wf-ship frontend-design)
 LEGACY_SKILLS=(
   "plan|Explore the codebase and write an implementation plan to docs/plans/"
   "verify|Prove a change works by running the project's tests"
@@ -172,6 +172,7 @@ if [ -d "$TARGET/.agents/skills" ] || [ "$DRY_RUN" = 1 ]; then
 fi
 
 copy_if_missing docs/plans/README.md
+copy_if_missing docs/README.md
 if ! cmp -s "$KIT_DIR/scripts/doctor.sh" "$TARGET/.agents/doctor.sh"; then
   act "$([ -e "$TARGET/.agents/doctor.sh" ] && echo 更新 || echo 新增)：.agents/doctor.sh"
   run mkdir -p "$TARGET/.agents"
@@ -186,4 +187,4 @@ echo
 echo "==> 完成。下一步："
 echo "  1. 編輯 AGENTS.md 的「Project」區塊（或請 AI 幫你填：「請依照專案內容補完 AGENTS.md 的 Project 區塊」）"
 echo "  2. 執行 .agents/doctor.sh 檢查設定"
-echo "  3. git add AGENTS.md CLAUDE.md .agents .claude .gemini docs/plans && git commit -m 'chore: 導入 ai-workflow'"
+echo "  3. git add AGENTS.md CLAUDE.md .agents .claude .gemini docs && git commit -m 'chore: 導入 ai-workflow'"

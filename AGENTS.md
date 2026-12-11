@@ -5,7 +5,7 @@ it is not an application.
 
 ## Layout
 
-- `template/` — files copied into target projects (`AGENTS.md`, `CLAUDE.md`, `.gemini/settings.json`, `.agents/skills/*`, `docs/plans/`).
+- `template/` — files copied into target projects (`AGENTS.md`, `CLAUDE.md`, `.gemini/settings.json`, `.agents/skills/*`, `docs/README.md`, `docs/plans/`).
 - `global/global-rules.md` — user-level defaults installed into `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`.
 - `scripts/bootstrap.sh` — apply/update the kit in a project (idempotent).
 - `scripts/doctor.sh` — validate a project's setup; also copied into projects as `.agents/doctor.sh`.
