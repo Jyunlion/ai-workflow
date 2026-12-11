@@ -33,9 +33,9 @@ On 「繼續自主開發」 (from the owner or a scheduled task), read `docs/aut
 
 ## Ideate (whenever fewer than 3 items are waiting, or a category has none waiting)
 
-1. **Users** — run a `wf-usertest` round: an independent simulated user tries the running app and discusses its findings with you; accepted findings become requirements. If the app cannot run yet, write down who uses the product and their key journeys, and walk them through the code and tests instead.
+1. **Users** — findings you accept in `wf-usertest` rounds (Work loop step 6) become requirements. Until the app can run, write down who uses the product and their key journeys, and walk them through the code and tests instead.
 2. **Gather ideas** from:
-   - accepted findings and open items in `docs/user-feedback.md`;
+   - open findings in `docs/user-feedback.md`;
    - `docs/research-updates.md` suggestions and other research docs; run `wf-research` if it has nothing recent;
    - competitor comparison: features users of comparable products expect;
    - code gaps: bugs, failing or missing tests, TODO/FIXME markers, open issues (`gh issue list`), missing error/empty/loading states;
@@ -58,7 +58,7 @@ Never pause between items or batches to wait for instructions.
 4. **Merge in completion order.** An item that finishes later must merge the latest `develop` into its branch and re-run the full local checks before merging (`wf-ship` steps 3–6).
 5. If `develop` is ever broken, fixing or reverting that comes before anything else.
 6. **User testing.** After every 3 merged items, and whenever fewer than 3 items are waiting, run a `wf-usertest` round against the latest `develop`. Run it as its own agent alongside the category items; it is not a category and does not block them. Rotate personas, and let the User re-check shipped findings.
-7. **Bookkeeping.** Only you, the coordinating session, edit `docs/autopilot.md` and `docs/user-feedback.md`; item branches never touch them. After each merge, update it (item done, PR link, major decisions, new ideas), commit it directly to `develop` (docs-only: no CI, no deploy), and push. If the push is rejected, pull and retry. Then post one zh-TW line on what was merged and what is next.
+7. **Bookkeeping.** Only you, the coordinating session, edit `docs/autopilot.md` and `docs/user-feedback.md`; item branches never touch them. After each merge, update them (item done, PR link, major decisions, new ideas), commit it directly to `develop` (docs-only: no CI, no deploy), and push. If the push is rejected, pull and retry. Then post one zh-TW line on what was merged and what is next.
 
 Owner messages during a run are input, not stops: a new request or direction becomes a top item or changes priorities.
 
