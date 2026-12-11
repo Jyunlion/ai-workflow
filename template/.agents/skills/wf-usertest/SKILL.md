@@ -33,6 +33,7 @@ Two roles:
    - 採納 — becomes a requirement (Autopilot: add it to the requirement list with a category; otherwise list it for the owner or plan it). Anything that blocks a core goal is always accepted.
    - 不採納 — with the reason (outside the vision, conflicts with another persona, cost too high).
    - 需要釐清 — ask the User a follow-up question.
+   If `develop` has moved since the tested commit, re-check a finding on the latest `develop` before deciding; drop it if it is already fixed.
    The User may answer each reply once: agree, or push back with a concrete scenario. The product owner then decides. At most two exchanges per finding. The User may also propose ideas; the product owner treats them like any other finding.
 6. **Record** a new round at the top of `docs/user-feedback.md` (template below). Ship it: in Autopilot, the coordinating session commits it directly to `develop` with its bookkeeping; otherwise `wf-ship` on branch `docs/user-test-feedback`. Do not commit screenshots.
 7. **Report** in 3–5 zh-TW lines: persona, the most important findings, and what was accepted.

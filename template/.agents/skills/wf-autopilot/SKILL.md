@@ -31,7 +31,7 @@ On 「繼續自主開發」 (from the owner or a scheduled task), read `docs/aut
 - 狀態 is 執行中: run Start steps 3 and 5, check the branch and PR of every 「進行中」 item, and continue the work loop.
 - A new 「開始自主開發」 after 已結束 starts a new run: set 狀態 back to 執行中.
 
-## Ideate (whenever fewer than 3 items are waiting)
+## Ideate (whenever fewer than 3 items are waiting, or a category has none waiting)
 
 1. **Users** — run a `wf-usertest` round: an independent simulated user tries the running app and discusses its findings with you; accepted findings become requirements. If the app cannot run yet, write down who uses the product and their key journeys, and walk them through the code and tests instead.
 2. **Gather ideas** from:
@@ -46,7 +46,7 @@ On 「繼續自主開發」 (from the owner or a scheduled task), read `docs/aut
 4. **Prioritize** within each category: broken build or data-loss bugs > security > the owner's priority direction > core-journey features > other features > UX/performance > maintainability. Alternate features with optimizations; never spend more than two items in a row on refactoring or docs alone.
 5. **Stay within the product vision.** Removing or substantially changing existing user-facing behavior, changing the product direction, or switching core technology goes under 「提案（未實作）」 instead of being built.
 
-Ideation runs alongside development: keep building while you refill the list.
+Ideation runs alongside development: keep building while you refill the list. Never leave a category idle while a user-testing round or research is still running: fill it right away from the faster sources (code gaps, measured performance, security, UX polish), and re-prioritize when that feedback arrives.
 
 ## Work loop
 
