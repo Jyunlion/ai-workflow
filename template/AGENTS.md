@@ -79,7 +79,7 @@ Default loop for any non-trivial change: **Explore → Tidy docs → Plan → Im
 9. **Ship** — `wf-ship`: full local checks, PR into `develop`, merge, delete the branch.
 10. **Release** — `wf-release`, only when the owner asks to go live (「上線」「發布」).
 
-Other skills: `wf-init` (new project setup), `wf-ci` (any CI/CD change), `wf-research` (weekly research), `wf-autopilot` (自主開發).
+Other skills: `wf-init` (new project setup), `wf-ci` (any CI/CD change), `wf-research` (weekly research), `wf-usertest` (simulated user testing), `wf-autopilot` (自主開發).
 
 ## Tech stack
 
@@ -107,7 +107,7 @@ Applies to new projects and components. An existing project keeps its stack; nev
 - **`main` is production; `develop` is staging** (every update deploys staging). `develop` is long-lived: never delete it, never use it as a PR head; if missing, create it from `main`. Do not rely on branch protection: GitHub Free does not enforce it on private repositories.
 - **Every change:** its own branch from the latest `origin/develop` → full local checks → PR into `develop` → merge it yourself, without asking → delete the branch locally and on the remote (`wf-ship`).
 - **Going live:** only via `wf-release`: a temporary `release/YYYY-MM-DD` branch from `develop`, a PR into `main`, merged by the owner.
-- **Never commit directly to `main` or `develop`**, except syncing `main` back into `develop` after a release and Autopilot bookkeeping in `docs/autopilot.md`.
+- **Never commit directly to `main` or `develop`**, except syncing `main` back into `develop` after a release and Autopilot bookkeeping in `docs/autopilot.md` and `docs/user-feedback.md`.
 - **Branch names:** `<type>/<short-kebab-description>`, 2–5 lowercase English words that say what the branch changes (e.g. `feat/user-login`, `fix/null-avatar`). Never generic or opaque names (`feat/update`, `fix/bug`, `wip`, `task-1`, dates, random or session suffixes, tool prefixes like `claude/`). Only exception: `release/YYYY-MM-DD` (add `-2`, `-3` for further releases the same day).
 - **Working with branches:** create, split, switch and commit on your own branches freely, and merge `develop` into them to stay current. Never switch with uncommitted changes (commit or stash; never discard work), only rewrite or delete branches you created, never force-push. List the branches you created in the briefing.
 - **Commits:** Conventional Commits, subject in zh-TW, ≤ 72 chars: `fix(auth): 修正 token 過期未重新整理`.
@@ -115,7 +115,7 @@ Applies to new projects and components. An existing project keeps its stack; nev
 
 ## Docs
 
-`docs/README.md` indexes every doc and its purpose; keep it current. AI-maintained docs: `docs/plans/` (`wf-plan`), `docs/design.md` (`wf-design`), `docs/autopilot.md` (`wf-autopilot`), `docs/research-updates.md` (`wf-research`).
+`docs/README.md` indexes every doc and its purpose; keep it current. AI-maintained docs: `docs/plans/` (`wf-plan`), `docs/design.md` (`wf-design`), `docs/autopilot.md` (`wf-autopilot`), `docs/research-updates.md` (`wf-research`), `docs/user-feedback.md` (`wf-usertest`).
 
 ## Keeping this file useful
 

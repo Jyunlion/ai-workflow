@@ -62,6 +62,7 @@ AI 會依流程自動使用，不需要你指定。
 | `wf-release` | 你說「上線」時，開 `release/YYYY-MM-DD` → `main` 的 PR |
 | `wf-ci` | 建立或修改 GitHub Actions（附範本），節省 Actions 額度 |
 | `wf-research` | 每週上網研究，把產品建議寫進 `docs/research-updates.md` |
+| `wf-usertest` | 模擬使用者：不看程式碼、實際試用，回饋後和產品負責人討論，結論寫進 `docs/user-feedback.md` |
 | `wf-autopilot` | 自主開發：AI 自己發想需求、依類別平行開發，直到你說結束 |
 
 ## 使用方式

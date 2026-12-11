@@ -8,3 +8,4 @@
 | `docs/design.md` | 介面設計規範（第一次做介面時由 AI 建立） |
 | `docs/autopilot.md` | 自主開發的需求清單、重大決策與執行紀錄 |
 | `docs/research-updates.md` | 每週排程上網研究後提出的產品建議 |
+| `docs/user-feedback.md` | 模擬使用者實際試用後的回饋，以及和產品負責人討論的結論 |

@@ -9,7 +9,7 @@ set -euo pipefail
 
 KIT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TEMPLATE="$KIT_DIR/template"
-MANAGED_SKILLS=(wf-init wf-ci wf-autopilot wf-research wf-release wf-docs wf-design wf-plan wf-verify wf-review wf-explain wf-ship frontend-design)
+MANAGED_SKILLS=(wf-init wf-ci wf-autopilot wf-research wf-usertest wf-release wf-docs wf-design wf-plan wf-verify wf-review wf-explain wf-ship frontend-design)
 LEGACY_SKILLS=(
   "plan|Explore the codebase and write an implementation plan to docs/plans/"
   "verify|Prove a change works by running the project's tests"
