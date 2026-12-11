@@ -19,7 +19,8 @@ Autopilot follows every Autonomous rule in `AGENTS.md` (never ask; follow your r
    - auto-resume: sends 「繼續自主開發」 to this session every 2 hours;
    - weekly research: see `wf-research`.
    Reuse recorded ones that still exist. If your environment cannot schedule, write 「無」.
-6. Tell the owner in 2–3 zh-TW lines what you understood the product to be and the first items per category, then start without waiting.
+6. If the project has no application code yet (the Project section of `AGENTS.md` is still TODO), the first item is `wf-init`: run it alone and merge it before any parallel work.
+7. Tell the owner in 2–3 zh-TW lines what you understood the product to be and the first items per category, then start without waiting.
 
 ## Resume
 
