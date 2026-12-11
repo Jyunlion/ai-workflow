@@ -61,6 +61,8 @@ Goal: agree on *what* and *how* before writing code, so the owner reviews a shor
 
 ## Rules
 
+- For web apps, define the API contract (routes, request and response shapes) in the plan before implementing either side.
+
 - Each step must be small enough to implement and verify on its own.
 - Prefer extending existing patterns over introducing new abstractions.
 - No code changes during planning, except throwaway exploration you revert. Doc fixes from `wf-docs` are the only allowed edits.

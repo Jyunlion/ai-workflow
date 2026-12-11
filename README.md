@@ -1,24 +1,24 @@
 # ai-workflow
 
-讓所有專案不論用 **Claude Code、Codex 或 Gemini CLI**（以及 Cursor、Copilot 等支援 `AGENTS.md` 的工具）開發，都遵循同一套 AI 工作流程。日常操作方式見[使用指南](docs/guide.md)。
+讓所有專案不論用 **Claude Code、Codex 或 Gemini CLI**（以及 Cursor、Copilot 等支援 `AGENTS.md` 的工具）開發，都遵循同一套 AI 工作流程。這份 README 說明安裝與維護；日常怎麼下指令、AI 怎麼運作，見[使用指南](docs/guide.md)。
 
 ## 快速開始
 
 | 情境 | 做法 | 電腦要安裝東西嗎？ |
 |------|------|------------------|
-| **開新專案**（最常用） | GitHub「New repository」→「Repository template」選 `project-template`，clone 下來就能開始 | 不用 |
+| **開新專案**（最常用） | GitHub「New repository」→「Repository template」選 `project-template` | 不用 |
 | 既有專案導入 | 執行 `bootstrap.sh`，見[導入既有專案](#2-既有專案導入工作流程) | 要 clone 本 repo |
 | 共用規則改了，同步到舊專案 | 重跑 `bootstrap.sh`，見[更新](#3-更新已導入的專案) | 要 clone 本 repo |
 | 在**沒導入**的專案也想套用規則 | 安裝全域預設，見[選用：全域預設](#4-選用電腦全域預設) | 要（每台電腦一次） |
 
-> 規則存在專案自己的 `AGENTS.md` 和 `.agents/skills/` 裡，任何電腦或雲端環境打開專案都會讀到，所以用範本建立的專案不需要在電腦上安裝任何東西。
+規則存在專案自己的 `AGENTS.md` 和 `.agents/skills/` 裡，任何電腦或雲端環境打開專案都會讀到。
 
 ## 運作原理
 
 | 原則 | 做法 |
 |------|------|
 | **單一事實來源** | 所有 AI 共用規則只寫在 `AGENTS.md`（跨工具標準），各工具的專屬檔案只「指向」它 |
-| **共用技能** | 工作流程每個步驟封裝成 [Agent Skills](https://agentskills.io)（`SKILL.md` 開放標準），放在 `.agents/skills/` |
+| **共用技能** | 只在特定時候需要的流程封裝成 [Agent Skills](https://agentskills.io)（`SKILL.md` 開放標準），放在 `.agents/skills/`，平常只載入名稱與描述 |
 | **可更新** | 共用規則包在 `ai-workflow:core` 標記區塊中，重跑 bootstrap 就能更新，不會動到你寫的專案內容 |
 
 | 工具 | 專案指令 | Skills |
@@ -28,106 +28,51 @@
 | Gemini CLI | `.gemini/settings.json` 設定 `context.fileName` 包含 `AGENTS.md` | 讀 `.agents/skills/`（`AGENTS.md` 也有指示 AI 去讀） |
 | Cursor / Copilot 等 | 原生讀 `AGENTS.md` | 依工具支援程度 |
 
-> 新版 Claude Code 在沒有 `CLAUDE.md` 時也會直接讀 `AGENTS.md`，但保留 `CLAUDE.md` + `@AGENTS.md` 是官方建議、相容舊版，也方便放 Claude 專屬設定。
-
 ## 共用規則摘要
 
 完整內容在 [`template/AGENTS.md`](template/AGENTS.md)（給 AI 看，英文）。
 
 | 規則 | 內容 |
 |------|------|
-| **語言** | 給人看的（對話、計畫、設計文件、README、commit、PR）用台灣繁體中文；給 AI 看的（指令檔、skill、程式碼）用英文 |
-| **程式語言** | 只用 Rust 或 Go（預設 Go；效能關鍵、底層或 WASM 用 Rust）。既有專案沿用原本的技術 |
-| **介面** | 一律 React + TypeScript + shadcn/ui + Tailwind。網頁採前後端分離（`frontend/` + `backend/`）；桌面／手機 App 用 Tauri（Rust，預設，也支援手機）或 Wails（Go，桌面）；終端機程式用 Bubble Tea（Go）或 Ratatui（Rust） |
-| **套件** | 需要的套件與工具可直接安裝，最後列出裝了什麼、為什麼 |
-| **設計方向** | 有介面的任務，先依專案內容參考設計網站、比較方案，再把配色、字體、版面與原則寫進 `docs/design.md`，之後的功能都沿用 |
-| **程式碼不寫註解** | 靠命名與結構自我說明，說明寫在計畫、commit 或 PR；只保留工具運作必要的註解 |
-| **Git** | 見下方[分支與發布](#分支與發布)；分支名稱 `<類型>/<英文描述>`，看名字就知道改了什麼（例如 `feat/short-url-expiry`）；commit 採 Conventional Commits，類型英文、摘要繁中 |
+| **語言** | 給人看的（對話、`docs/`、README、commit、PR）用台灣繁體中文；給 AI 看的（指令檔、skill、程式碼）用英文 |
+| **參與模式** | 預設全授權：開發、開 PR、合併進 `develop` 都由 AI 依評估執行。說「我要看計畫」改用參與模式；說「開始自主開發」由 AI 自己發想並持續開發 |
+| **必問事項** | 上線到 `main`、會花錢的事、動到正式資料或金鑰，一定先問你 |
+| **分支** | `main` 正式站、`develop` 測試站。功能分支 → 本機完整檢查 → PR 到 `develop` → AI 合併；你說「上線」才從 `develop` 切 `release/YYYY-MM-DD` 開 PR 到 `main`，由你合併 |
+| **CI** | 功能 PR 不跑 CI；發布 PR 跑完整 CI（含漏洞掃描、Docker 建置）；只改文件不跑也不部署 |
+| **程式語言** | 只用 Rust 或 Go（預設 Go）；介面一律 React + TypeScript + shadcn/ui + Tailwind。既有專案沿用原本的技術 |
+| **程式碼** | 不寫註解，靠命名與結構自我說明；每個行為變更都要有測試；需要的套件直接安裝 |
+| **設計** | 有介面時先依專案內容參考設計網站、比較方案，寫進 `docs/design.md` |
 
-## 工作流程
+細節見使用指南的[參與模式與必問事項](docs/guide.md#四參與模式與必問事項)與[分支、發布與 CI](docs/guide.md#五分支發布與-ci)。
 
-```
-探索 → 文件整理 → 計畫（有介面時先定設計方向）→ 實作 → 驗證 → 審查 → 文件同步 → 交付說明 → 交付（進 develop）
-                                                                          你說「上線」時 → 發布（進 main）
-```
+## Skills
 
-| 階段 | Skill | 說明 |
-|------|-------|------|
-| 文件整理 | `wf-docs`（模式 A） | 寫計畫前，對照程式碼修正過時內容、移除重複、精簡文件，維護 `docs/README.md` 索引 |
-| 設計 | `wf-design` + `frontend-design` | 有介面時：分析需求 → 參考設計網站 → 比較方案 → 寫入 `docs/design.md`；實作時避免「AI 味」 |
-| 計畫 | `wf-plan` | 較大的變更先寫繁中計畫到 `docs/plans/`，標註狀態與對應 PR |
-| 驗證 | `wf-verify` | 實際執行測試、lint、型別檢查、建置與套件稽核，誠實回報結果 |
-| 審查 | `wf-review` | 以資深工程師角度審查自己的 diff：正確性、資安、資料安全、測試、範圍 |
-| 文件同步 | `wf-docs`（模式 B） | 更新受變更影響的文件、結案計畫檔 |
-| 交付說明 | `wf-explain` | 用繁中完整說明流程與商業邏輯，附程式碼位置與測試 |
-| 交付 | `wf-ship` | 本機跑完整檢查 → 開 PR 到 `develop`（附檢查結果）→ AI 自己合併並刪除分支 → 測試站自動更新 |
-| 發布 | `wf-release` | 你說「上線」時：從 `develop` 切 `release/YYYY-MM-DD` → 開 PR 到 `main` → 你確認後合併 |
-| 研究 | `wf-research` | 每週排程上網研究競品、使用者回饋與技術趨勢，把建議寫進 `docs/research-updates.md` |
-| 自主開發 | `wf-autopilot` | 你說開始，AI 自己發想需求、依類別平行開發，一直做到你說結束 |
+AI 會依流程自動使用，不需要你指定。
 
-AI 會依流程自動使用這些 skill，不需要你指定。小變更（例如修錯字）會自動縮短流程。
-
-## 參與模式與必問事項
-
-**預設是全授權**：開發、開 PR、合併進 `develop` 都由 AI 依評估直接執行，不會先問你要用哪種模式。
-
-| | 全授權（預設） | 參與 | 自主開發 |
-|---|---|---|---|
-| 怎麼開始 | 直接說需求 | 說「我要看計畫」或「參與模式」 | 說「開始自主開發」，可以附上優先方向 |
-| 需求從哪來 | 你 | 你 | AI 自己發想 |
-| 計畫、交付說明 | 照寫，不等待 | 停下來等你核准 | 照寫，不等待 |
-| 問題與決策 | 不問，照 AI 建議處理並記在 PR | 問你（附建議答案） | 同全授權，另記在 `docs/autopilot.md` |
-| 合併進 `develop` | AI 自己合併 | 你核准交付說明後，AI 自己合併 | AI 自己合併 |
-
-**不論哪種模式，這三件事一定先問你：**
-
-1. 上線到 `main`（正式站）
-2. 會花錢的事
-3. 動到正式資料或金鑰
-
-全授權與自主開發遇到這些時，AI 會做到執行前一步，跳過該動作，列在交付說明與 PR 的「需要你執行或核准」，然後繼續做其他事。各模式的詳細運作與提示詞範例見[使用指南](docs/guide.md#四參與模式與必問事項)。
-
-## 分支與發布
-
-```
-main（正式站）──► develop（測試站）──► feat/xxx ──PR──► develop （AI 本機檢查通過後合併，並刪除 feat/xxx）
-你說「上線」：develop ──► release/YYYY-MM-DD ──PR──► main （完整 CI 通過，你確認後合併）
-```
-
-- `develop` 每次更新都會自動部署測試站；`develop` 不存在時，AI 會從 `main` 建立
-- 發布 PR 用暫時的 `release/YYYY-MM-DD` 分支，合併後被刪除的是 release 分支，`develop` 會保留
-- 發布 PR 合併後，AI 會把 `main` 同步回 `develop`
-- 合併發布 PR 時請選「Create a merge commit」，不要用 squash
-- GitHub 免費方案的私人 repo 不會強制執行 Rulesets 與分支保護，不能靠保護規則防止 `develop` 被刪。用 release 分支發布就不會刪到 `develop`，所以「Automatically delete head branches」可以放心開啟
-
-## CI（節省 Actions 額度）
-
-AI 建立或修改 GitHub Actions 時會照以下規則：
-
-| 情況 | CI |
-|------|----|
-| 功能 PR（→ `develop`） | 不在 GitHub 跑。AI 合併前在本機跑完整的測試、lint、typecheck、build 和套件稽核，結果寫在 PR 裡 |
-| 發布 PR（→ `main`） | 跑完整 CI，包含漏洞掃描（`govulncheck` 等）和 Docker 建置 |
-| 只改文件 | 不跑 CI，也不部署 |
-| 同一分支有新的 push | 用 `concurrency` 取消舊的 run |
-
-## 專案文件
-
-| 文件 | 用途 |
-|------|------|
-| `docs/README.md` | 文件索引，說明每份文件的用途 |
-| `docs/plans/` | 較大變更的計畫，每份都標狀態和對應的 PR |
-| `docs/design.md` | 介面設計規範 |
-| `docs/autopilot.md` | 自主開發的需求清單、重大決策與紀錄 |
-| `docs/research-updates.md` | 每週排程上網研究後提出的產品建議 |
+| Skill | 用途 |
+|-------|------|
+| `wf-init` | 新專案初始化：選定技術、建立骨架、補完 Project 區塊、建立 `develop` 與 CI |
+| `wf-docs` | 計畫前整理精簡文件（模式 A），交付前同步文件（模式 B），維護 `docs/README.md` 索引 |
+| `wf-design` + `frontend-design` | 有介面時定設計方向、實作時避免「AI 味」 |
+| `wf-plan` | 較大的變更先寫繁中計畫到 `docs/plans/` |
+| `wf-verify` | 實際執行測試、lint、型別檢查、建置與套件稽核 |
+| `wf-review` | 以資深工程師角度審查自己的 diff |
+| `wf-explain` | 用繁中完整說明流程與商業邏輯 |
+| `wf-ship` | 本機完整檢查 → PR 到 `develop` → 合併並刪除分支 |
+| `wf-release` | 你說「上線」時，開 `release/YYYY-MM-DD` → `main` 的 PR |
+| `wf-ci` | 建立或修改 GitHub Actions（附範本），節省 Actions 額度 |
+| `wf-research` | 每週上網研究，把產品建議寫進 `docs/research-updates.md` |
+| `wf-autopilot` | 自主開發：AI 自己發想需求、依類別平行開發，直到你說結束 |
 
 ## 使用方式
 
 ### 1. 開新專案
 
-GitHub「New repository」→「Repository template」選 `project-template` → clone → 開始開發。第一次可以對 AI 說：
+GitHub「New repository」→「Repository template」選 `project-template` → clone → 開始開發。第一次對 AI 說：
 
-> 這是一個 ___ 的專案，請補完 AGENTS.md 的 Project 區塊
+> 這是一個 ___ 的專案，請幫我初始化
+
+AI 會用 `wf-init` 選定技術、建立專案骨架、補完 `AGENTS.md` 的 Project 區塊、建立 `develop` 與 CI。
 
 ### 2. 既有專案：導入工作流程
 
@@ -164,7 +109,7 @@ docs/README.md            # 文件索引
 docs/plans/               # AI 寫的實作計畫（繁中）
 ```
 
-AI 之後會視需要建立其他文件，見[專案文件](#專案文件)。
+AI 之後會視需要建立其他文件，見[使用指南的專案文件](docs/guide.md#七專案文件)。
 
 既有檔案的處理方式：
 
@@ -175,11 +120,13 @@ AI 之後會視需要建立其他文件，見[專案文件](#專案文件)。
 
 ### 3. 更新已導入的專案
 
-範本只在建立 repo 時複製一次，**修改共用規則後，舊專案不會自動更新**。之前導入的專案若 `AGENTS.md` 還是舊預設 `Involvement default: ask`，重跑時會自動改成 `autonomous`；你自己改過的值不會動。在專案中對 AI 說「請用 ai-workflow 的 bootstrap.sh 更新這個專案的規則」，或自己執行（沒有變更就不會動任何檔案）：
+範本只在建立 repo 時複製一次，**修改共用規則後，舊專案不會自動更新**。在專案中對 AI 說「請用 ai-workflow 的 bootstrap.sh 更新這個專案的規則」，或自己執行（沒有變更就不會動任何檔案）：
 
 ```bash
 cd ~/ai-workflow && git pull && ./scripts/bootstrap.sh /path/to/your-project
 ```
+
+舊專案 `AGENTS.md` 的 `Involvement default: ask` 會自動改成新預設 `autonomous`；你自己改過的值不會動。
 
 ### 4. 選用：電腦全域預設
 

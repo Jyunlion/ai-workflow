@@ -24,6 +24,7 @@ only point here. Keep it short: every line costs context in every session.
 | Lint      | `TODO`         |
 | Typecheck | `TODO`         |
 | Build     | `TODO`         |
+| Audit     | `TODO`         |
 
 ### Project rules
 
@@ -65,42 +66,36 @@ Everything else, including installing packages, opening PRs and merging into `de
 
 ## Workflow
 
-Default loop for any non-trivial change: **Explore → Tidy docs → Plan → Implement → Verify → Review → Sync docs → Explain → Ship**.
-Scale it to the task: a typo fix skips straight to Implement + Verify (+ Sync docs if it changes documented behavior).
+Default loop for any non-trivial change: **Explore → Tidy docs → Plan → Implement → Verify → Review → Sync docs → Explain → Ship**. A typo-sized fix goes straight to Implement + Verify. Run each step's skill on your own initiative; the owner does not need to name it. Skills live in `.agents/skills/<name>/SKILL.md`; if your tool does not auto-load them, read the matching file when its step comes up.
 
-1. **Explore** — Read the relevant code, tests and docs before changing anything. Do not guess at APIs; open the file.
-2. **Tidy docs** — Use the `wf-docs` skill (mode A): verify and condense the docs this task relies on before planning, so the plan is built on accurate context.
-3. **Plan** — For changes touching more than ~3 files, a new feature, a schema/API change, or anything ambiguous: use the `wf-plan` skill (it runs `wf-design` first when the task touches any UI). Write the plan to `docs/plans/`; in Involved mode **stop for owner approval** before implementing.
-4. **Implement** — Small, focused steps. Follow existing patterns in the codebase over personal preference. No unrelated refactors, no drive-by reformatting.
-5. **Verify** — Use the `wf-verify` skill: run tests, lint, typecheck and build from the Commands table. Never claim something works without running it. If a check cannot run, say so explicitly.
-6. **Review** — Use the `wf-review` skill on your own diff before handing off.
-7. **Sync docs** — Use the `wf-docs` skill (mode B): update docs affected by the change, close out the plan, condense what you touched.
-8. **Explain** — Use the `wf-explain` skill: give the owner a complete zh-TW briefing of the flow and business logic; in Involved mode **stop for owner approval** before shipping.
-9. **Ship** — Use the `wf-ship` skill: full local checks, PR into `develop` with the results, merge it, delete the branch. Involved: after the owner approves the briefing. Otherwise on your own.
-10. **Release** — Only when the owner asks to go live (「上線」「發布」): use the `wf-release` skill.
+1. **Explore** — read the relevant code, tests and docs first. Do not guess at APIs; open the file.
+2. **Tidy docs** — `wf-docs` mode A: verify and condense the docs the task relies on.
+3. **Plan** — `wf-plan` for new features, changes touching more than ~3 files, schema/API changes or anything ambiguous; it runs `wf-design` when the task touches any UI. Involved mode stops here for approval.
+4. **Implement** — small, focused steps following existing patterns. No unrelated refactors or drive-by reformatting.
+5. **Verify** — `wf-verify`. Never claim something works without running it.
+6. **Review** — `wf-review` on your own diff.
+7. **Sync docs** — `wf-docs` mode B.
+8. **Explain** — `wf-explain`: complete zh-TW briefing of flow and business logic. Involved mode stops here for approval.
+9. **Ship** — `wf-ship`: full local checks, PR into `develop`, merge, delete the branch.
+10. **Release** — `wf-release`, only when the owner asks to go live (「上線」「發布」).
 
-Skills live in `.agents/skills/<name>/SKILL.md`. If your tool does not auto-load skills, read the
-matching `SKILL.md` and follow it when its step comes up. Run each step's skill on your own initiative;
-the owner does not need to name it.
+Other skills: `wf-init` (new project setup), `wf-ci` (any CI/CD change), `wf-research` (weekly research), `wf-autopilot` (自主開發).
 
 ## Tech stack
 
-Applies to new projects and new components. In an existing project, follow the stack it already uses and never rewrite code into another language unless the owner asks.
+Applies to new projects and components. An existing project keeps its stack; never rewrite code into another language unless the owner asks. Setup details are in `wf-init`.
 
-- **Languages: Rust or Go only** for all code: services, APIs, CLIs, workers, libraries, helper tools and scripts. Do not introduce Python, Node.js, Java or other languages. Default to Go; choose Rust for performance-critical, low-level, embedded or WASM work. If the choice is not obvious, state the pick and a one-line reason in the plan.
-- **Web apps: separate frontend and backend.**
-  - Frontend: React with TypeScript, built with Vite, in `frontend/`.
-  - Backend: Rust or Go, in `backend/`, exposing an HTTP/JSON API the frontend calls. No server-side rendering in the backend.
-  - Define the API contract (routes, request/response shapes) in the plan before implementing either side.
-- **Desktop and mobile apps with a GUI:** React + TypeScript UI in `frontend/`, native side in Rust with **Tauri** (default; also covers iOS/Android) or in Go with **Wails** (desktop only; use the latest stable major version and pin it). Mobile on Tauri lacks some desktop plugins; if the app depends heavily on native mobile features, raise it as a major decision.
-- **Terminal apps:** TUIs with Bubble Tea + Lip Gloss (Go) or Ratatui (Rust); CLIs follow clig.dev conventions.
-- **UI stack for every React frontend:** shadcn/ui + Tailwind CSS. React UIs (web, desktop, mobile) are the only place a non-Rust/Go language is allowed.
-- **Design:** any task that adds or reshapes a user interface uses the `wf-design` skill during planning; implementation follows `docs/design.md` and the `frontend-design` skill.
-- **Dependencies:** installing packages and tools is allowed whenever they help (crates, Go modules, npm packages for the frontend, CLI tools). No approval needed; prefer well-maintained, widely used packages, use the ecosystem's package manager (`cargo add`, `go get`, `npm install`), commit lockfiles, and list what you added and why in your summary.
+- **Rust or Go only** for all code (services, APIs, CLIs, workers, libraries, tools, scripts). Go by default; Rust for performance-critical, low-level, embedded or WASM work.
+- **Every UI is React + TypeScript + shadcn/ui + Tailwind CSS**, the only place a non-Rust/Go language is allowed.
+  - Web: separate `frontend/` (Vite) and `backend/` (Rust/Go HTTP/JSON API, no server-side rendering).
+  - Desktop/mobile: Tauri (Rust, default) or Wails (Go, desktop only).
+  - Terminal: Bubble Tea + Lip Gloss (Go) or Ratatui (Rust); CLIs follow clig.dev.
+- **Design:** UI work follows `docs/design.md` (`wf-design`) and the `frontend-design` skill.
+- **Dependencies:** install packages and tools whenever they help, without asking. Prefer well-maintained ones, use the ecosystem's package manager, commit lockfiles, and list what you added and why.
 
 ## Engineering rules
 
-- No code comments. Make code self-explanatory through clear naming, small functions and types. Only exceptions: comments a tool requires to work (shebangs, lint/type-checker directives, license headers, doc comments a public API generator needs). Do not add explanatory or TODO comments; put explanations in the plan, commit message or PR instead. Leave existing comments alone unless the code they describe changes.
+- No code comments. Make code self-explanatory through clear naming, small functions and types. Only exceptions: comments a tool requires to work (shebangs, lint/type-checker directives, license headers, doc comments a public API generator needs). Put explanations in the plan, commit message or PR. Leave existing comments alone unless the code they describe changes.
 - Tests: add or update tests for every behavior change. Bug fix = failing test first, then the fix.
 - Keep diffs minimal and reviewable. One logical change per commit.
 - Never commit secrets, `.env` files, credentials, or large generated artifacts.
@@ -109,37 +104,18 @@ Applies to new projects and new components. In an existing project, follow the s
 
 ## Git and releases
 
-- **Branch model:**
-  - `main` is production. `develop` is staging: every update to `develop` deploys the staging site. `develop` is long-lived; never delete it. If it is missing, create it from the latest `main` and push it.
-  - Every change gets its own branch from the latest `origin/develop` and a PR into `develop`. Merge it yourself, without asking, once the full local checks pass (`wf-ship`), then delete the branch locally and on the remote.
-  - Never commit directly to `main` or `develop`. Exceptions: syncing `main` back into `develop` after a release (`wf-release`), and Autopilot bookkeeping in `docs/autopilot.md` (`wf-autopilot`).
-  - Going live: cut a temporary `release/YYYY-MM-DD` branch from `develop` and open a PR into `main` (`wf-release`). The owner merges it; the release branch is then deleted and `develop` stays. Never open a PR whose head is `develop`.
-  - Do not rely on branch protection: GitHub Free does not enforce rulesets or branch protection on private repositories.
-- **Branch names:** `<type>/<short-kebab-description>` (e.g. `feat/user-login`, `fix/null-avatar`). The description must say what the branch changes, in 2–5 lowercase English words a reviewer understands without opening it. Never use generic or opaque names (`feat/update`, `fix/bug`, `wip`, `task-1`, dates, random or session suffixes, tool prefixes like `claude/`). When splitting work, name each branch after its own part. The only exception is `release/YYYY-MM-DD` (add `-2`, `-3` for further releases the same day).
-- **Working with branches.** You may create several branches, switch between them, commit on them at any time, rebase your own unpushed branches, and merge `develop` into them to stay current. Limits:
-  - Never switch branches with uncommitted changes: commit them (a `wip:` commit is fine on your own branch) or stash them first; never discard work.
-  - Only rewrite or delete branches you created. Never force-push.
-  - List every branch you created, with its purpose and PR link, in the briefing.
-- Commits: Conventional Commits, subject in zh-TW, ≤ 72 chars: `fix(auth): 修正 token 過期未重新整理`.
-- PR description (zh-TW): 摘要 / 變更內容 / 驗證結果 / 風險與注意事項.
-
-## CI
-
-When creating or changing GitHub Actions workflows, keep Actions usage low:
-
-- PRs into `develop`: no CI on GitHub. The full local checks in `wf-ship` replace it, and their results go in the PR.
-- PRs into `main` (releases): full CI: tests, lint, typecheck, build, vulnerability scans (`govulncheck`, `cargo audit`, `npm audit`), and a Docker build if the project has a `Dockerfile`.
-- Docs-only changes (`**/*.md`, `docs/**`): no CI and no deploy (`paths-ignore`).
-- Deploys: push to `develop` → staging; push to `main` → production.
-- Every workflow sets `concurrency` with `group: ${{ github.workflow }}-${{ github.ref }}` and `cancel-in-progress: true`.
+- **`main` is production; `develop` is staging** (every update deploys staging). `develop` is long-lived: never delete it, never use it as a PR head; if missing, create it from `main`. Do not rely on branch protection: GitHub Free does not enforce it on private repositories.
+- **Every change:** its own branch from the latest `origin/develop` → full local checks → PR into `develop` → merge it yourself, without asking → delete the branch locally and on the remote (`wf-ship`).
+- **Going live:** only via `wf-release`: a temporary `release/YYYY-MM-DD` branch from `develop`, a PR into `main`, merged by the owner.
+- **Never commit directly to `main` or `develop`**, except syncing `main` back into `develop` after a release and Autopilot bookkeeping in `docs/autopilot.md`.
+- **Branch names:** `<type>/<short-kebab-description>`, 2–5 lowercase English words that say what the branch changes (e.g. `feat/user-login`, `fix/null-avatar`). Never generic or opaque names (`feat/update`, `fix/bug`, `wip`, `task-1`, dates, random or session suffixes, tool prefixes like `claude/`). Only exception: `release/YYYY-MM-DD` (add `-2`, `-3` for further releases the same day).
+- **Working with branches:** create, split, switch and commit on your own branches freely, and merge `develop` into them to stay current. Never switch with uncommitted changes (commit or stash; never discard work), only rewrite or delete branches you created, never force-push. List the branches you created in the briefing.
+- **Commits:** Conventional Commits, subject in zh-TW, ≤ 72 chars: `fix(auth): 修正 token 過期未重新整理`.
+- **CI/CD:** use `wf-ci` for any workflow change. In short: no CI on PRs into `develop`, full CI on PRs into `main`, nothing for docs-only changes.
 
 ## Docs
 
-- `docs/README.md` — index of every doc and its purpose; keep it current.
-- `docs/plans/` — plans for larger changes, each with its status and PR.
-- `docs/design.md` — UI design direction (`wf-design`).
-- `docs/autopilot.md` — Autopilot requirements, decisions and log (`wf-autopilot`).
-- `docs/research-updates.md` — weekly web research and product suggestions (`wf-research`).
+`docs/README.md` indexes every doc and its purpose; keep it current. AI-maintained docs: `docs/plans/` (`wf-plan`), `docs/design.md` (`wf-design`), `docs/autopilot.md` (`wf-autopilot`), `docs/research-updates.md` (`wf-research`).
 
 ## Keeping this file useful
 
