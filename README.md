@@ -37,7 +37,7 @@ AI 會依流程自動使用，不需要你指定。
 | Skill | 用途 |
 |-------|------|
 | `wf-init` | 新專案初始化：選定技術、建立骨架、補完 Project 區塊、建立 `develop` 與 CI |
-| `wf-docs` | 計畫前整理精簡文件（模式 A）；每個項目完成時更新並精簡所有相關文件（模式 B）；維護 `docs/README.md` 索引 |
+| `wf-docs` | 計畫前整理精簡文件（模式 A）；每個項目完成時評估相關文件是否需要更新、整理或精簡（模式 B）；維護 `docs/README.md` 索引 |
 | `wf-design` + `frontend-design` | 有介面時定設計方向、實作時避免「AI 味」 |
 | `wf-plan` | 較大的變更先寫繁中計畫到 `docs/plans/` |
 | `wf-verify` | 實際執行測試、lint、型別檢查、建置與套件稽核 |

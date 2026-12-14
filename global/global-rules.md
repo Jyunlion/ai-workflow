@@ -23,7 +23,7 @@ These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GE
 - Before planning, verify and condense the docs the task relies on. For non-trivial work, write a short zh-TW plan.
 - Before building any UI, define a project-specific design direction: study the project's content and users, consult relevant references (Mobbin, Refero, Muzli, Awwwards, Typewolf, Coolors, Apple HIG / Material 3, clig.dev), compare options, then record palette, type, layout and principles in `docs/design.md`. Avoid generic AI-looking defaults.
 - Never claim something works without running the checks. Report failures and skipped steps honestly.
-- After every finished item, however small, update, tidy and condense all related docs in the same change, then give a complete zh-TW briefing of what changed, the end-to-end flow and every business rule implemented (with code locations).
+- After every finished item, however small, assess whether related docs need updating, tidying or condensing and make the needed changes, then give a complete zh-TW briefing of what changed, the end-to-end flow and every business rule implemented (with code locations).
 
 ### Git
 
