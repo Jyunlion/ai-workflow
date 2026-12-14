@@ -68,6 +68,6 @@ Goal: the owner fully understands what will be shipped, how it flows and which b
 ## Rules
 
 - **Complete over brief** for flow and business rules: every rule the code enforces must appear in section 三, including validations, limits, defaults, calculations, permissions and state transitions. Other sections stay concise.
-- Scale to the change: for a trivial change (typo, copy text, config value), a 2–4 line briefing without the template is enough; in Involved mode still wait for approval.
+- Scale to the change: typo-sized fixes skip this skill (see Workflow in `AGENTS.md`). For other small changes (copy text, a config value), a 2–4 line briefing without the template is enough; in Involved mode still wait for approval.
 - Never claim a rule is tested unless a test actually covers it.
 - Use business language first and code references second, so the owner can judge correctness without reading code.
