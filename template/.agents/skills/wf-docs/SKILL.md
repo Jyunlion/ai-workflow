@@ -1,6 +1,6 @@
 ---
 name: wf-docs
-description: Tidy and condense project documentation (AGENTS.md, README, docs/, plans) so it is accurate, non-duplicated and short. Use in two places of the workflow - before writing a plan (tidy the docs the task relies on) and before shipping (sync docs with the change, then condense). Also use when the owner asks to clean up docs.
+description: Tidy and condense project documentation (AGENTS.md, README, docs/, plans) so it is accurate, non-duplicated and short. Use in two places of the workflow - before writing a plan (tidy the docs the task relies on) and after every finished item, before shipping (update, tidy and condense every related doc). Also use when the owner asks to clean up docs.
 ---
 
 # Docs
@@ -36,13 +36,14 @@ If nothing needs changing, say so in one line and move on.
 
 ## Mode B: before shipping
 
-Run after `wf-review`, before `wf-ship`.
+Run after `wf-review`, before `wf-ship`, for every finished item, however small. Never skip it.
 
 1. List what the change affects: new or changed commands, config, env vars, API routes, directories, dependencies, user-visible behavior.
-2. Update the docs that describe those things. Add docs only where a reader would otherwise be stuck; prefer editing existing sections over new files.
-3. Update the plan in `docs/plans/`: set 狀態 to 完成, add the PR link, tick finished steps, and record deviations from the original plan in one or two lines. Remove exploratory notes that no longer matter; keep decisions and their reasons.
-4. Condense the docs you touched (see Rules). Leave untouched docs alone unless they are now wrong because of this change.
-5. Include the doc changes in the same commit as the code they describe, and mention them in the summary.
+2. Find every related doc: go through `docs/README.md` and check each doc it lists, plus `README.md` and the `AGENTS.md` Project section (commands, layout, rules), `docs/design.md` (new screens or components) and API docs.
+3. Update each related doc. Add docs only where a reader would otherwise be stuck; prefer editing existing sections over new files. Keep `docs/README.md` in sync with any doc added, renamed or removed.
+4. Update the plan in `docs/plans/`: set 狀態 to 完成, add the PR link, tick finished steps, and record deviations from the original plan in one or two lines. Remove exploratory notes that no longer matter; keep decisions and their reasons.
+5. Tidy and condense every related doc, not only the lines you changed (see Rules): merge duplicates, remove what is now stale, shorten wording. Leave unrelated docs alone.
+6. Include the doc changes in the same commit as the code they describe, and list them in the briefing.
 
 ## Rules
 

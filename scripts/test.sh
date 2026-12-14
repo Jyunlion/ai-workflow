@@ -30,7 +30,7 @@ doctor_ok "$T/a"; pass "doctor 通過"
 for s in wf-release wf-research wf-init wf-ci wf-usertest; do [ -L "$T/a/.claude/skills/$s" ] || fail "缺少 ${s}"; done; pass "發布、研究、初始化、CI 與使用者測試 skills 已安裝"
 [ -f "$T/a/docs/README.md" ] && pass "文件索引已建立" || fail "缺少 docs/README.md"
 [ -L "$T/a/.claude/skills/wf-plan" ] && pass "skills 以符號連結提供給 Claude" || fail "缺少 skills 連結"
-grep -q 'Never generic or opaque names' "$T/a/AGENTS.md" && grep -q 'release/YYYY-MM-DD' "$T/a/AGENTS.md" && grep -q 'Always ask the owner first' "$T/a/AGENTS.md" && pass "AGENTS.md 含必問事項、分支命名與 release 流程" || fail "AGENTS.md 缺少必問事項、分支命名或 release 流程"
+grep -q 'Never generic or opaque names' "$T/a/AGENTS.md" && grep -q 'release/YYYY-MM-DD' "$T/a/AGENTS.md" && grep -q 'Always ask the owner first' "$T/a/AGENTS.md" && grep -q 'never Sync docs' "$T/a/AGENTS.md" && pass "AGENTS.md 含必問事項、分支命名、release 流程與文件同步" || fail "AGENTS.md 缺少必問事項、分支命名、release 流程或文件同步"
 
 echo "==> 重複執行不會產生變更"
 cp -R "$T/a" "$T/a0"; bootstrap "$T/a"

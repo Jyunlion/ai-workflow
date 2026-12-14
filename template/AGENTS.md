@@ -59,7 +59,7 @@ Everything else, including installing packages, opening PRs and merging into `de
 
 ## Workflow
 
-Default loop for any non-trivial change: **Explore → Tidy docs → Plan → Implement → Verify → Review → Sync docs → Explain → Ship**. A typo-sized fix goes straight to Implement + Verify. Run each step's skill on your own initiative; the owner does not need to name it. Skills live in `.agents/skills/<name>/SKILL.md`; if your tool does not auto-load them, read the matching file when its step comes up.
+Default loop for any non-trivial change: **Explore → Tidy docs → Plan → Implement → Verify → Review → Sync docs → Explain → Ship**. A typo-sized fix skips Tidy docs, Plan, Review and Explain, but never Sync docs. Run each step's skill on your own initiative; the owner does not need to name it. Skills live in `.agents/skills/<name>/SKILL.md`; if your tool does not auto-load them, read the matching file when its step comes up.
 
 1. **Explore** — read the relevant code, tests and docs first. Do not guess at APIs; open the file.
 2. **Tidy docs** — `wf-docs` mode A: verify and condense the docs the task relies on.
@@ -67,7 +67,7 @@ Default loop for any non-trivial change: **Explore → Tidy docs → Plan → Im
 4. **Implement** — small, focused steps following existing patterns. No unrelated refactors or drive-by reformatting.
 5. **Verify** — `wf-verify`. Never claim something works without running it.
 6. **Review** — `wf-review` on your own diff.
-7. **Sync docs** — `wf-docs` mode B.
+7. **Sync docs** — `wf-docs` mode B, after every finished item, however small: update and condense every related doc in the same PR.
 8. **Explain** — `wf-explain`: complete zh-TW briefing of flow and business logic. Involved mode stops here for approval.
 9. **Ship** — `wf-ship`: full local checks, PR into `develop`, merge, delete the branch.
 10. **Release** — `wf-release`, only when the owner asks to go live (「上線」「發布」).
@@ -108,7 +108,7 @@ Applies to new projects and components. An existing project keeps its stack; nev
 
 ## Docs
 
-`docs/README.md` indexes every doc and its purpose; keep it current. AI-maintained docs: `docs/plans/` (`wf-plan`), `docs/design.md` (`wf-design`), `docs/autopilot.md` (`wf-autopilot`), `docs/research-updates.md` (`wf-research`), `docs/user-feedback.md` (`wf-usertest`).
+`docs/README.md` indexes every doc and its purpose; keep it current. Every finished item updates, tidies and condenses all docs related to it (`wf-docs` mode B); never leave a doc stale or bloated after a merge. AI-maintained docs: `docs/plans/` (`wf-plan`), `docs/design.md` (`wf-design`), `docs/autopilot.md` (`wf-autopilot`), `docs/research-updates.md` (`wf-research`), `docs/user-feedback.md` (`wf-usertest`).
 
 ## Keeping this file useful
 
