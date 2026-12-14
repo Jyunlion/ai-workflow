@@ -28,22 +28,7 @@
 | Gemini CLI | `.gemini/settings.json` 設定 `context.fileName` 包含 `AGENTS.md` | 讀 `.agents/skills/`（`AGENTS.md` 也有指示 AI 去讀） |
 | Cursor / Copilot 等 | 原生讀 `AGENTS.md` | 依工具支援程度 |
 
-## 共用規則摘要
-
-完整內容在 [`template/AGENTS.md`](template/AGENTS.md)（給 AI 看，英文）。
-
-| 規則 | 內容 |
-|------|------|
-| **語言** | 給人看的（對話、`docs/`、README、commit、PR）用台灣繁體中文；給 AI 看的（指令檔、skill、程式碼）用英文 |
-| **參與模式** | 預設全授權：開發、開 PR、合併進 `develop` 都由 AI 依評估執行。說「我要看計畫」改用參與模式；說「開始自主開發」由 AI 自己發想並持續開發 |
-| **必問事項** | 上線到 `main`、會花錢的事、動到正式資料或金鑰，一定先問你 |
-| **分支** | `main` 正式站、`develop` 測試站。功能分支 → 本機完整檢查 → PR 到 `develop` → AI 合併；你說「上線」才從 `develop` 切 `release/YYYY-MM-DD` 開 PR 到 `main`，由你合併 |
-| **CI** | 功能 PR 不跑 CI；發布 PR 跑完整 CI（含漏洞掃描、Docker 建置）；只改文件不跑也不部署 |
-| **程式語言** | 只用 Rust 或 Go（預設 Go）；介面一律 React + TypeScript + shadcn/ui + Tailwind。既有專案沿用原本的技術 |
-| **程式碼** | 不寫註解，靠命名與結構自我說明；每個行為變更都要有測試；需要的套件直接安裝 |
-| **設計** | 有介面時先依專案內容參考設計網站、比較方案，寫進 `docs/design.md` |
-
-細節見使用指南的[參與模式與必問事項](docs/guide.md#四參與模式與必問事項)與[分支、發布與 CI](docs/guide.md#五分支發布與-ci)。
+AI 每次啟動會自動載入：專案的 `AGENTS.md`（Project 區塊由你或 AI 填寫，core 區塊由套件管理）、skills 的名稱與描述（用到才讀全文），以及選用的個人全域預設（與專案規則衝突時以專案為準）。規則內容摘要見[使用指南](docs/guide.md#一共用規則摘要)。
 
 ## Skills
 

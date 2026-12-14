@@ -11,7 +11,7 @@ Autopilot follows every Autonomous rule in `AGENTS.md` (never ask; follow your r
 
 ## Start
 
-1. Read `AGENTS.md`, `docs/README.md` and the docs it lists (including `docs/design.md`, `docs/autopilot.md`, `docs/research-updates.md`, `docs/user-feedback.md`), and skim the code. Build and run the app if it can run locally.
+1. Read `AGENTS.md`, `docs/README.md` and every doc it lists, and skim the code. Build and run the app if it can run locally.
 2. If nothing in the repo or the start message says what the product is for, ask that one question and nothing else. Otherwise never ask.
 3. `git fetch`; make sure `develop` exists and contains the latest `main` (see Git in `AGENTS.md`).
 4. Create or update `docs/autopilot.md` from the template below. Set 狀態 to 執行中. Record any priority direction from the start message under 優先方向. Define 3–6 categories that fit this project (e.g. 使用者端、合作方端、金流、日常操作、後台與基礎設施) unless the file already has them; the owner may edit them.
@@ -127,6 +127,5 @@ Owner messages during a run are input, not stops: a new request or direction bec
 ## Rules
 
 - Never ask the owner anything except the single product-purpose question at start.
-- `develop` must build and pass every check after each merge.
 - Never merge into `main`; going live is always the owner's merge of a `wf-release` PR.
-- Keep `docs/autopilot.md` current after every merge; it is the only memory that survives a restart.
+- `docs/autopilot.md` is the only memory that survives a restart: keep it current after every merge.
