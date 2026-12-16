@@ -150,7 +150,7 @@ main（正式站）──► develop（測試站）──► feat/xxx ──PR�
 3. 由你合併（建議選「Create a merge commit」）。被刪除的是 release 分支，`develop` 保留
 4. AI 把 `main` 同步回 `develop`
 
-**GitHub 設定**：免費方案的私人 repo 不會強制執行 Rulesets 與分支保護，不能靠它防止 `develop` 被刪。用 release 分支發布就不會刪到 `develop`，所以「Automatically delete head branches」可以放心開啟，建議每個專案都開：AI 在雲端環境可能刪不了遠端分支，開了之後 PR 合併時 GitHub 會自動刪掉。
+**GitHub 設定**：免費方案的私人 repo 不會強制執行 Rulesets 與分支保護，不能靠它防止 `develop` 被刪。用 release 分支發布就不會刪到 `develop`，所以「Automatically delete head branches」可以放心開啟。
 
 **CI（由 `wf-ci` 建立與調整，較重的檢查只在發布時跑）**
 
