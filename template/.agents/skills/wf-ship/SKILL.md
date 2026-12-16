@@ -43,7 +43,7 @@ Goal: clean, traceable history and a `develop` branch (staging) that always work
    - With `gh`: `gh pr merge --squash --delete-branch`.
    - If `gh pr` commands fail but the GitHub REST API works (e.g. GraphQL is blocked), do every PR step through `gh api`: create `repos/{owner}/{repo}/pulls` (`-f title= -f head= -f base= -F body=@file`), check `repos/{owner}/{repo}/commits/{sha}/check-runs`, merge with `-X PUT repos/{owner}/{repo}/pulls/{number}/merge -f merge_method=squash`.
    - Without any PR access: `git switch develop && git pull`, `git merge --squash <branch>`, commit with the same message, `git push`.
-7. **Delete the branch** — after confirming the merge landed on `develop`, delete it locally (`git branch -D <branch>`) and on the remote (`git push origin --delete <branch>`) if it still exists, then `git fetch --prune`. Only delete branches you created.
+7. **Delete the branch** — after confirming the merge landed on `develop`, delete it locally (`git branch -D <branch>`) and on the remote (`git push origin --delete <branch>`) if it still exists, then `git fetch --prune`. Only delete branches you created. If deleting the remote branch is refused, do not retry: tell the owner to turn on GitHub's 「Automatically delete head branches」 setting, which deletes merged PR branches for you.
 8. **Report** to the owner in zh-TW: the merged PR link, that staging updates automatically (docs-only changes do not deploy), and that saying 「上線」 starts a release.
 
 ## Rules
