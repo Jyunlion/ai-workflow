@@ -41,7 +41,8 @@ Goal: clean, traceable history and a `develop` branch (staging) that always work
    Omit the first two sections when empty. Link the plan in `docs/plans/` and add this PR's link to the plan. If the work is blocked by an item the owner must handle first, open the PR as a draft, leave it unmerged, and stop here. An Autopilot item agent also stops here: the coordinator merges at the batch close.
 6. **Merge into `develop` once CI passes** — no approval needed in any mode. Wait with one blocking command (`gh pr checks <number> --watch`), never by repeated polling. If CI fails, fix, push and wait again. If the PR conflicts with `develop`, repeat step 3 and push. Docs-only PRs have no CI: merge right away.
    - With `gh`: `gh pr merge --squash --delete-branch`.
-   - Without PR tooling: `git switch develop && git pull`, `git merge --squash <branch>`, commit with the same message, `git push`.
+   - If `gh pr` commands fail but the GitHub REST API works (e.g. GraphQL is blocked), do every PR step through `gh api`: create `repos/{owner}/{repo}/pulls` (`-f title= -f head= -f base= -F body=@file`), check `repos/{owner}/{repo}/commits/{sha}/check-runs`, merge with `-X PUT repos/{owner}/{repo}/pulls/{number}/merge -f merge_method=squash`.
+   - Without any PR access: `git switch develop && git pull`, `git merge --squash <branch>`, commit with the same message, `git push`.
 7. **Delete the branch** — after confirming the merge landed on `develop`, delete it locally (`git branch -D <branch>`) and on the remote (`git push origin --delete <branch>`) if it still exists, then `git fetch --prune`. Only delete branches you created.
 8. **Report** to the owner in zh-TW: the merged PR link, that staging updates automatically (docs-only changes do not deploy), and that saying 「上線」 starts a release.
 

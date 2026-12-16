@@ -273,7 +273,7 @@ main（正式站）──► develop（測試站）──► feat/xxx ──PR�
 | 子代理依工作挑模型 | 可指定子代理的模型 | 依工具支援 | 依工具支援 |
 
 - 自主開發會長時間執行大量指令，要開自動核准模式，並建議在獨立的 clone 或容器中執行
-- 開 PR 與合併需要 `gh` 已登入；沒有 `gh` 時 AI 會先在本機跑完整檢查，再合併到 `develop` 後推送，發布 PR 改由你在 GitHub 開，說明內容 AI 會貼在對話裡
+- 開 PR 與合併用 `gh`；`gh pr` 指令不能用時（例如 Claude Code 雲端環境），AI 會改用 GitHub REST API 開 PR、看 CI、合併。完全沒有 PR 權限時，AI 會先在本機跑完整檢查，再合併到 `develop` 後推送，發布 PR 改由你在 GitHub 開，說明內容 AI 會貼在對話裡
 - Codex 的沙盒預設不能連網，要在 `~/.codex/config.toml` 加上 `[sandbox_workspace_write]` 與 `network_access = true` 才能推送與研究
 - skill 名稱加上 `wf-` 前綴，是為了避免跟工具內建的 `/plan`、`/review` 撞名
 
