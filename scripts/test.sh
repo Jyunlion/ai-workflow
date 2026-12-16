@@ -26,7 +26,7 @@ mkdir "$T/a"; git -C "$T/a" init -q
 bootstrap "$T/a"
 doctor_ok "$T/a"; pass "doctor 通過"
 [ -f "$T/a/.agents/skills/frontend-design/LICENSE.txt" ] && [ -L "$T/a/.claude/skills/wf-design" ] && pass "設計 skills 與授權檔已安裝" || fail "缺少設計 skills 或授權檔"
-[ -L "$T/a/.claude/skills/wf-autopilot" ] && [ -f "$T/a/.agents/skills/wf-autopilot/SKILL.md" ] && grep -q '狀態：執行中／等待上線／已結束' "$T/a/.agents/skills/wf-autopilot/SKILL.md" && grep -q 'wf-usertest' "$T/a/.agents/skills/wf-autopilot/SKILL.md" && pass "自主開發 skill 已安裝（含狀態與自動繼續）" || fail "缺少 wf-autopilot"
+[ -L "$T/a/.claude/skills/wf-autopilot" ] && [ -f "$T/a/.agents/skills/wf-autopilot/SKILL.md" ] && grep -q '狀態：執行中／等待上線／已結束' "$T/a/.agents/skills/wf-autopilot/SKILL.md" && grep -q 'wf-usertest' "$T/a/.agents/skills/wf-autopilot/SKILL.md" && grep -q 'Agents never poll CI' "$T/a/.agents/skills/wf-autopilot/SKILL.md" && pass "自主開發 skill 已安裝（含狀態與自動繼續）" || fail "缺少 wf-autopilot"
 for s in wf-release wf-research wf-init wf-ci wf-usertest; do [ -L "$T/a/.claude/skills/$s" ] || fail "缺少 ${s}"; done; pass "發布、研究、初始化、CI 與使用者測試 skills 已安裝"
 [ -f "$T/a/docs/README.md" ] && pass "文件索引已建立" || fail "缺少 docs/README.md"
 [ -L "$T/a/.claude/skills/wf-plan" ] && pass "skills 以符號連結提供給 Claude" || fail "缺少 skills 連結"
@@ -82,7 +82,7 @@ mkdir "$T/m"; git -C "$T/m" init -q
 bootstrap "$T/m"
 for s in plan verify review ship; do
   mkdir -p "$T/m/.agents/skills/$s"
-  sed -e "s/^name: wf-$s$/name: $s/" "$KIT/template/.agents/skills/wf-$s/SKILL.md" > "$T/m/.agents/skills/$s/SKILL.md"
+  sed -e "s/^name: wf-$s$/name: $s/" -e "s/^description: Prove a change works.*/description: Prove a change works by running the project's tests, lint, typecheck and build./" "$KIT/template/.agents/skills/wf-$s/SKILL.md" > "$T/m/.agents/skills/$s/SKILL.md"
   ln -s "../../.agents/skills/$s" "$T/m/.claude/skills/$s"
 done
 sed -e 's/^description: .*/description: My own plan skill./' "$T/m/.agents/skills/plan/SKILL.md" > "$T/m/own.md"
