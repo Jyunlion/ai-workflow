@@ -65,11 +65,11 @@ Default loop for any non-trivial change: **Explore → Tidy docs → Plan → Im
 2. **Tidy docs** — `wf-docs` mode A: verify and condense the docs the task relies on.
 3. **Plan** — `wf-plan` for new features, changes touching more than ~3 files, schema/API changes or anything ambiguous; it runs `wf-design` when the task touches any UI. Involved mode stops here for approval.
 4. **Implement** — small, focused steps following existing patterns. No unrelated refactors or drive-by reformatting.
-5. **Verify** — `wf-verify`. Never claim something works without running it.
+5. **Verify** — `wf-verify`: the checks related to the change; CI on the PR runs the full suite. Never claim something works without running it.
 6. **Review** — `wf-review` on your own diff.
 7. **Sync docs** — `wf-docs` mode B, after every finished item, however small: assess whether related docs need updating, tidying or condensing, and make the needed changes in the same PR.
 8. **Explain** — `wf-explain`: complete zh-TW briefing of flow and business logic. Involved mode stops here for approval.
-9. **Ship** — `wf-ship`: full local checks, PR into `develop`, merge, delete the branch.
+9. **Ship** — `wf-ship`: PR into `develop`, merge once CI passes, delete the branch.
 10. **Release** — `wf-release`, only when the owner asks to go live (「上線」「發布」).
 
 Other skills: `wf-init` (new project setup), `wf-ci` (any CI/CD change), `wf-research` (weekly research), `wf-usertest` (simulated user testing), `wf-autopilot` (自主開發).
@@ -98,13 +98,13 @@ Applies to new projects and components. An existing project keeps its stack; nev
 ## Git and releases
 
 - **`main` is production; `develop` is staging** (every update deploys staging). `develop` is long-lived: never delete it, never use it as a PR head; if missing, create it from `main`. Do not rely on branch protection: GitHub Free does not enforce it on private repositories.
-- **Every change:** its own branch from the latest `origin/develop` → full local checks → PR into `develop` → merge it yourself, without asking → delete the branch locally and on the remote (`wf-ship`).
+- **Every change:** its own branch from the latest `origin/develop` → related local checks → PR into `develop` → merge it yourself once CI passes, without asking → delete the branch locally and on the remote (`wf-ship`).
 - **Going live:** only via `wf-release`: a temporary `release/YYYY-MM-DD` branch from `develop`, a PR into `main`, merged by the owner.
 - **Never commit directly to `main` or `develop`**, except syncing `main` back into `develop` after a release and Autopilot bookkeeping in `docs/autopilot.md` and `docs/user-feedback.md`.
 - **Branch names:** `<type>/<short-kebab-description>`, 2–5 lowercase English words that say what the branch changes (e.g. `feat/user-login`, `fix/null-avatar`). Never generic or opaque names (`feat/update`, `fix/bug`, `wip`, `task-1`, dates, random or session suffixes, tool prefixes like `claude/`). Only exception: `release/YYYY-MM-DD` (add `-2`, `-3` for further releases the same day).
 - **Working with branches:** create, split, switch and commit on your own branches freely, and merge `develop` into them to stay current. Never switch with uncommitted changes (commit or stash; never discard work), only rewrite or delete branches you created, never force-push. List the branches you created in the briefing.
 - **Commits:** Conventional Commits, subject in zh-TW, ≤ 72 chars: `fix(auth): 修正 token 過期未重新整理`.
-- **CI/CD:** use `wf-ci` for any workflow change. In short: no CI on PRs into `develop`, full CI on PRs into `main`, nothing for docs-only changes.
+- **CI/CD:** use `wf-ci` for any workflow change. In short: tests, lint, typecheck and build on every PR; vulnerability scans and Docker build only on PRs into `main`; nothing for docs-only changes.
 
 ## Docs
 

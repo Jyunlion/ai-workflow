@@ -27,11 +27,12 @@ These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GE
 
 ### Git
 
-- `main` is production; `develop` is staging. Each change gets its own branch from `develop` and a PR into `develop`; run the full local checks (tests, lint, typecheck, build, dependency audit), put the results in the PR, merge it yourself, then delete the branch locally and on the remote.
+- `main` is production; `develop` is staging. Each change gets its own branch from `develop` and a PR into `develop`; run the checks related to the change locally, merge it yourself once CI passes, then delete the branch locally and on the remote.
 - Going live only when the owner asks: cut a temporary `release/YYYY-MM-DD` branch from `develop` and open a PR into `main` for the owner to merge; afterwards sync `main` back into `develop`. Never use `develop` as a PR head and never delete it.
 - Branch names are `<type>/<short-kebab-description>` and say what the branch changes (e.g. `feat/short-url-expiry`); never generic or opaque names like `feat/update`, `wip`, dates or random suffixes (release branches excepted).
 - Never switch branches with uncommitted changes, never touch branches you did not create, never force-push.
-- CI: none on PRs into `develop`; full CI (including vulnerability scans and Docker build) on PRs into `main`; skip CI and deploys for docs-only changes; cancel superseded runs with `concurrency`.
+- CI: tests, lint, typecheck and build on every PR; vulnerability scans and Docker build only on PRs into `main`; skip CI and deploys for docs-only changes; cancel superseded runs with `concurrency`.
+- Autopilot parallel work saves tokens: agents run only related checks, push their PR and end without polling CI; the coordinator checks all PRs' CI once per batch, then merges. Keep agent briefs short (the task and its pitfalls, no pasted docs), group small items into one agent, use a smaller model for docs, bookkeeping and user testing, and run user testing every 3–4 batches or before a release.
 
 ### Engineering
 

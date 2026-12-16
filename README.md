@@ -40,15 +40,15 @@ AI 會依流程自動使用，不需要你指定。
 | `wf-docs` | 計畫前整理精簡文件（模式 A）；每個項目完成時評估相關文件是否需要更新、整理或精簡（模式 B）；維護 `docs/README.md` 索引 |
 | `wf-design` + `frontend-design` | 有介面時定設計方向、實作時避免「AI 味」 |
 | `wf-plan` | 較大的變更先寫繁中計畫到 `docs/plans/` |
-| `wf-verify` | 實際執行測試、lint、型別檢查、建置與套件稽核 |
+| `wf-verify` | 實際執行和改動相關的測試、lint、型別檢查、建置（完整檢查交給 CI） |
 | `wf-review` | 以資深工程師角度審查自己的 diff |
 | `wf-explain` | 用繁中完整說明流程與商業邏輯 |
-| `wf-ship` | 本機完整檢查 → PR 到 `develop` → 合併並刪除分支 |
+| `wf-ship` | 相關檢查 → PR 到 `develop` → CI 通過後合併並刪除分支 |
 | `wf-release` | 你說「上線」時，開 `release/YYYY-MM-DD` → `main` 的 PR |
-| `wf-ci` | 建立或修改 GitHub Actions（附範本），節省 Actions 額度 |
+| `wf-ci` | 建立或修改 GitHub Actions（附範本），較重的檢查只在發布時跑 |
 | `wf-research` | 每週上網研究，把產品建議寫進 `docs/research-updates.md` |
 | `wf-usertest` | 模擬使用者：不看程式碼、實際試用，回饋後和產品負責人討論，結論寫進 `docs/user-feedback.md` |
-| `wf-autopilot` | 自主開發：AI 自己發想需求、依類別平行開發，直到你說結束 |
+| `wf-autopilot` | 自主開發：AI 自己發想需求、依類別分批平行開發（省 token），直到你說結束 |
 
 ## 使用方式
 
