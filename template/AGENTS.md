@@ -83,7 +83,7 @@ Applies to new projects and components. An existing project keeps its stack; nev
   - Web: separate `frontend/` (Vite) and `backend/` (Rust/Go HTTP/JSON API, no server-side rendering).
   - Desktop/mobile: Tauri (Rust, default) or Wails (Go, desktop only).
   - Terminal: Bubble Tea + Lip Gloss (Go) or Ratatui (Rust); CLIs follow clig.dev.
-- **Design:** UI work follows `docs/design.md` (`wf-design`) and the `frontend-design` skill.
+- **Design:** UI work follows the UX and visual direction in `docs/design.md` (`wf-design`) and the `frontend-design` skill.
 - **Dependencies:** install packages and tools whenever they help, without asking. Prefer well-maintained ones, use the ecosystem's package manager, commit lockfiles, and list what you added and why.
 
 ## Engineering rules
