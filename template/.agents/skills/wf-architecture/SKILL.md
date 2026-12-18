@@ -63,7 +63,7 @@ Goal: code that stays easy to find, change and run in parallel by several agents
 
 ### API
 
-- Contract first: routes and request and response shapes are in the plan before either side is built; OpenAPI for public or multi-client APIs.
+- Contract first (the plan defines routes and shapes, see `wf-plan`); OpenAPI for public or multi-client APIs.
 - Resource-oriented URLs with plural nouns, standard methods and status codes, one JSON field casing everywhere.
 - One error format for every endpoint: RFC 9457 Problem Details (`type`, `title`, `status`, `detail`, plus field errors).
 - Pagination, filtering and sorting designed into every list from the start; adding pagination later breaks clients.

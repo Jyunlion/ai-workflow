@@ -10,7 +10,7 @@ Goal: documentation that is correct, has one source of truth per fact, and is as
 ## Scope
 
 - `AGENTS.md` (Project section only; never edit between `ai-workflow:core` markers), `CLAUDE.md`, `GEMINI.md`
-- `README.md` and other human-facing docs (`docs/**` including `docs/design.md` and `docs/autopilot.md`, `CONTRIBUTING.md`, API docs)
+- `README.md` and other human-facing docs (`docs/**`, `CONTRIBUTING.md`, API docs)
 - `docs/plans/*.md`
 - `docs/README.md`, the index: one line per doc with its purpose. Add, rename or remove entries whenever docs change.
 - Not code, not code comments, not generated files, not `CHANGELOG` history entries.
