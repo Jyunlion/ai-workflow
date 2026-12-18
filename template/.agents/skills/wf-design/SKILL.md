@@ -27,7 +27,7 @@ Goal: every interface starts from a deliberate, project-specific direction for h
    Write project-specific rules where the domain needs them (e.g. checkout, booking, data entry under time pressure). Where the project deliberately departs from a baseline rule, write why.
 6. **Think before writing.** Draft two contrasting directions in one or two lines each, covering both UX (e.g. guided steps vs. one dense screen) and visuals, compare them against the users and content from step 2, and pick one. Then check the visuals against the generic traits listed in the `frontend-design` skill; revise anything that would look the same for any similar product, and say what changed.
 7. **Write the direction** (zh-TW, Taiwan usage) to `docs/design.md` using the template below, and put a 3–6 line summary plus a link in the plan's 「設計方向」 section, naming the flows and screen states this task touches.
-8. **Build with it.** While implementing, follow `docs/design.md` and the `frontend-design` skill. During `wf-verify`, walk the task's flows in the running app and check each screen's states, keyboard use and phone-width layout (screenshots if your environment allows).
+8. **Build with it.** While implementing, follow `docs/design.md` and the `frontend-design` skill; `wf-verify` and `wf-review` check the result against it.
 
 ## Baseline UX rules
 

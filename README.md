@@ -40,8 +40,8 @@ AI 會依流程自動使用，不需要你指定。
 | `wf-docs` | 計畫前整理精簡文件（模式 A）；每個項目完成時評估相關文件是否需要更新、整理或精簡（模式 B）；維護 `docs/README.md` 索引 |
 | `wf-design` + `frontend-design` | 有介面時先大量參考外部資源，定出專案自己的使用體驗與視覺設計；實作時避免「AI 味」 |
 | `wf-plan` | 較大的變更先寫繁中計畫到 `docs/plans/` |
-| `wf-verify` | 實際執行和改動相關的測試、lint、型別檢查、建置（完整檢查交給 CI） |
-| `wf-review` | 以資深工程師角度審查自己的 diff |
+| `wf-verify` | 實際執行和改動相關的測試、lint、型別檢查、建置，有介面時實際走一遍流程（完整檢查交給 CI） |
+| `wf-review` | 以資深工程師角度審查自己的 diff，有介面時也檢查使用體驗 |
 | `wf-explain` | 用繁中完整說明流程與商業邏輯 |
 | `wf-ship` | 相關檢查 → PR 到 `develop` → CI 通過後合併並刪除分支 |
 | `wf-release` | 你說「上線」時，開 `release/YYYY-MM-DD` → `main` 的 PR |

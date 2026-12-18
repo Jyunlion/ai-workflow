@@ -1,6 +1,6 @@
 ---
 name: wf-review
-description: Self-review the current diff for bugs, security issues, missing tests and scope creep before handing off or committing. Use after verify, or when the owner asks for a code review of a branch or PR.
+description: Self-review the current diff for bugs, security issues, missing tests, UX gaps and scope creep before handing off or committing. Use after verify, or when the owner asks for a code review of a branch or PR.
 ---
 
 # Review
