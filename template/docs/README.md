@@ -6,6 +6,7 @@
 |------|------|
 | `docs/plans/` | 較大變更的實作計畫，每份標註狀態與對應的 PR |
 | `docs/design.md` | 使用體驗與視覺設計規範（第一次做介面時由 AI 建立） |
+| `docs/architecture.md` | 資料夾結構、模組依賴、資料庫與 API 規範，以及架構決策紀錄（第一次需要時由 AI 建立） |
 | `docs/autopilot.md` | 自主開發的需求清單、重大決策與執行紀錄 |
 | `docs/research-updates.md` | 每週排程上網研究後提出的產品建議 |
 | `docs/user-feedback.md` | 模擬使用者實際試用後的回饋，以及和產品負責人討論的結論 |
