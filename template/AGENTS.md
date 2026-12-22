@@ -71,7 +71,7 @@ Default loop for any non-trivial change: **Explore → Tidy docs → Plan → Im
 9. **Ship** — `wf-ship`: PR into `develop`, merge once CI passes, delete the branch.
 10. **Release** — `wf-release`, only when the owner asks to go live (「上線」「發布」).
 
-Other skills: `wf-init` (new project setup), `wf-ci` (any CI/CD change), `wf-research` (weekly research), `wf-usertest` (simulated user testing), `wf-autopilot` (自主開發).
+Other skills: `wf-init` (new project setup), `wf-ci` (any CI/CD change), `wf-research` (weekly research), `wf-usertest` (simulated user testing), `wf-autopilot` (自主開發), `wf-update` (update these shared rules and skills from the kit).
 
 ## Tech stack
 

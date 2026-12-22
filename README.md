@@ -7,8 +7,8 @@
 | 情境 | 做法 | 電腦要安裝東西嗎？ |
 |------|------|------------------|
 | **開新專案**（最常用） | GitHub「New repository」→「Repository template」選 `project-template` | 不用 |
-| 既有專案導入 | 執行 `bootstrap.sh`，見[導入既有專案](#2-既有專案導入工作流程) | 要 clone 本 repo |
-| 共用規則改了，同步到舊專案 | 重跑 `bootstrap.sh`，見[更新](#3-更新已導入的專案) | 要 clone 本 repo |
+| 既有專案導入 | 對 AI 說一句話，見[導入既有專案](#2-既有專案導入工作流程) | 不用 |
+| 共用規則改了，同步到舊專案 | 對 AI 說「更新 AI 工作流程」，見[更新](#3-更新已導入的專案) | 不用 |
 | 在**沒導入**的專案也想套用規則 | 安裝全域預設，見[選用：全域預設](#4-選用電腦全域預設) | 要（每台電腦一次） |
 
 規則存在專案自己的 `AGENTS.md` 和 `.agents/skills/` 裡，任何電腦或雲端環境打開專案都會讀到。
@@ -50,6 +50,7 @@ AI 會依流程自動使用，不需要你指定。
 | `wf-research` | 每週上網研究，把產品建議寫進 `docs/research-updates.md` |
 | `wf-usertest` | 模擬使用者：不看程式碼、實際試用，回饋後和產品負責人討論，結論寫進 `docs/user-feedback.md` |
 | `wf-autopilot` | 自主開發：AI 自己發想需求、依類別分批平行開發（省 token），直到你說結束 |
+| `wf-update` | 你說「更新 AI 工作流程」時，把共用規則與 skills 更新到最新版，保留專案自己的內容 |
 
 ## 使用方式
 
@@ -63,7 +64,13 @@ AI 會用 `wf-init` 選定技術、建立專案骨架、補完 `AGENTS.md` 的 P
 
 ### 2. 既有專案：導入工作流程
 
-先 clone 本 repo（只需一次），再對專案執行：
+在專案中對 AI 說：
+
+> 請把 https://github.com/Jyunlion/ai-workflow clone 到暫存目錄，照裡面的 template/.agents/skills/wf-update/SKILL.md 更新這個專案
+
+AI 會套用規則、補完 `AGENTS.md` 的 Project 區塊，並開 PR 合併進 `develop`。
+
+想自己執行的話，先 clone 本 repo（只需一次），再對專案執行：
 
 ```bash
 git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
@@ -107,7 +114,13 @@ AI 之後會視需要建立其他文件，見[使用指南的專案文件](docs/
 
 ### 3. 更新已導入的專案
 
-範本只在建立 repo 時複製一次，**修改共用規則後，舊專案不會自動更新**。在專案中對 AI 說「請用 ai-workflow 的 bootstrap.sh 更新這個專案的規則」，或自己執行（沒有變更就不會動任何檔案）：
+範本只在建立 repo 時複製一次，**修改共用規則後，舊專案不會自動更新**。在專案中對 AI 說：
+
+> 更新 AI 工作流程
+
+AI 會用 `wf-update` 抓最新版、保留專案自己改過的內容、開 PR 合併進 `develop`，再告訴你改了哪些規則。專案裡還沒有 `wf-update` 的話，第一次改用[導入既有專案](#2-既有專案導入工作流程)的那句話。
+
+也可以自己執行（沒有變更就不會動任何檔案；既有的 `CLAUDE.md`、Project 區塊與 `docs/` 不會更新，要自己對照）：
 
 ```bash
 cd ~/ai-workflow && git pull && ./scripts/bootstrap.sh /path/to/your-project
@@ -141,7 +154,7 @@ git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
 
 | 想做的事 | 做法 |
 |---------|------|
-| 修改所有專案共用的規則 | 改 `template/AGENTS.md` 的 core 區塊或 `template/.agents/skills/`，推上去後在各專案重跑 `bootstrap.sh` |
+| 修改所有專案共用的規則 | 改 `template/AGENTS.md` 的 core 區塊或 `template/.agents/skills/`，推上去後在各專案對 AI 說「更新 AI 工作流程」 |
 | 修改個人全域預設 | 改 `global/global-rules.md`，再執行 `install-global.sh` |
 | 只改某個專案的規則 | 直接改該專案 `AGENTS.md` 的 Project 區塊 |
 | 新增專案專屬 skill | 建立 `.agents/skills/<名稱>/SKILL.md`（名稱只能用小寫英數與 `-`，不要用 `wf-` 開頭或 `frontend-design`，更新時會被覆蓋；內容用英文），重跑 `bootstrap.sh` 自動連結給 Claude Code |
