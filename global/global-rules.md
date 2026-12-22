@@ -1,11 +1,11 @@
 ## Personal defaults (ai-workflow)
 
-These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` takes precedence on conflicts. If the repo has no `AGENTS.md`, suggest running the ai-workflow bootstrap.
+These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GEMINI.md` takes precedence on conflicts. If the repo has no `AGENTS.md`, suggest installing the kit: clone https://github.com/Jyunlion/ai-workflow to a temporary directory and follow its `template/.agents/skills/wf-update/SKILL.md`.
 
 ### Language
 
 - Human-facing output in **Traditional Chinese, Taiwan usage (zh-TW)**: chat replies, plans, design docs, README, commit messages, PR titles/descriptions, review summaries, and what users read in the product, error messages included (unless the project targets other locales). Use Taiwan terms (資料, 記憶體, 專案, 程式碼, 執行, 封裝, 函式, 預設, 設定). Never Simplified Chinese.
-- AI-facing and machine content in **English**: agent instruction files, skills, prompts, config, code, identifiers, log and error messages.
+- AI-facing and machine content in **English**: agent instruction files, skills, prompts, config, code, identifiers, log messages, internal error strings.
 - Keep commands, paths and identifiers unchanged inside zh-TW text. Conventional Commit types stay English: `feat: 新增登入 API`.
 
 ### Tech stack

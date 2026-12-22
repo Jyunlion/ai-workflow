@@ -76,9 +76,8 @@ Owner messages during a run are input, not stops: a new request or direction bec
 - **Ending the run** — set 狀態 to 已結束 and push `docs/autopilot.md`; delete the auto-resume scheduled task (keep weekly research); if you cannot delete it, tell the owner its name. Report in zh-TW and stop.
 - **Immediate stop** — 「立刻停止」「馬上停」: commit work in progress on each branch (`wip:`), push without merging, then end the run as above with a 3-line report.
 - **Stopping on your own** — only when completely blocked (the project cannot build or run and you cannot fix it) or no remaining idea is worth building. Do the graceful stop without a release and say why.
-- If your tool stops the run (usage or context limits), `docs/autopilot.md` must be enough to resume.
 
 ## Rules
 
 - Never merge into `main`; going live is always the owner's merge of a `wf-release` PR.
-- `docs/autopilot.md` is the only memory that survives a restart: keep it current at every batch start and close.
+- `docs/autopilot.md` is the only memory that survives a restart or a usage or context limit: keep it current at every batch start and close, and complete enough to resume from.

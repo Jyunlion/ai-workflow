@@ -19,7 +19,7 @@
 |------|------|
 | **單一事實來源** | 所有 AI 共用規則只寫在 `AGENTS.md`（跨工具標準），各工具的專屬檔案只「指向」它 |
 | **共用技能** | 只在特定時候需要的流程封裝成 [Agent Skills](https://agentskills.io)（`SKILL.md` 開放標準），放在 `.agents/skills/`，平常只載入名稱與描述；只有第一次建立文件才用得到的範本與來源清單放在 `references/`，需要時才讀 |
-| **可更新** | 共用規則包在 `ai-workflow:core` 標記區塊中，重跑 bootstrap 就能更新，不會動到你寫的專案內容 |
+| **可更新** | 共用規則包在 `ai-workflow:core` 標記區塊中，說「更新 AI 工作流程」就能更新，不會動到你寫的專案內容 |
 
 | 工具 | 專案指令 | Skills |
 |------|----------|--------|
@@ -70,7 +70,7 @@ AI 會用 `wf-init` 選定技術、建立專案骨架、補完 `AGENTS.md` 的 P
 
 AI 會套用規則、補完 `AGENTS.md` 的 Project 區塊，並開 PR 合併進 `develop`。
 
-想自己執行的話，先 clone 本 repo（只需一次），再對專案執行：
+想自己執行的話，先 clone 本 repo（只需一次），再對專案執行 `bootstrap.sh`，後續步驟會印在最後（加 `--dry-run` 可以先預覽，不寫入檔案）：
 
 ```bash
 git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
@@ -80,20 +80,10 @@ git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
 ~/ai-workflow/scripts/bootstrap.sh /path/to/your-project
 ```
 
-接著在專案中對 AI 說：
-
-> 請依照專案內容補完 AGENTS.md 的 Project 區塊，並執行 .agents/doctor.sh 確認設定
-
-最後提交：
-
-```bash
-git add AGENTS.md CLAUDE.md .agents .claude .gemini docs && git commit -m "chore: 導入 ai-workflow"
-```
-
 導入後專案會多出：
 
 ```
-AGENTS.md                 # 共用指令（Project 區塊由你填，core 區塊由套件管理）
+AGENTS.md                 # 共用指令（Project 區塊由你或 AI 填，core 區塊由套件管理）
 CLAUDE.md                 # @AGENTS.md
 .gemini/settings.json     # 讓 Gemini CLI 讀 AGENTS.md
 .agents/skills/           # wf-* 工作流程 skills 與 frontend-design（+ 你自己的 skills）
@@ -107,10 +97,9 @@ AI 之後會視需要建立其他文件，見[使用指南的專案文件](docs/
 
 既有檔案的處理方式：
 
-- `AGENTS.md`：保留原內容，在最後附加共用規則區塊
+- `AGENTS.md`：保留原內容，在最後附加共用規則區塊；舊預設 `Involvement default: ask` 會改成 `autonomous`，你自己改過的值不會動
 - `CLAUDE.md`：保留原內容，在開頭加入 `@AGENTS.md`（建議之後把共用內容搬進 `AGENTS.md`）
 - `.gemini/settings.json`：保留其他設定，只合併 `context.fileName`
-- 想先預覽不寫入：加 `--dry-run`
 
 ### 3. 更新已導入的專案
 
@@ -126,17 +115,11 @@ AI 會用 `wf-update` 抓最新版、保留專案自己改過的內容、開 PR 
 cd ~/ai-workflow && git pull && ./scripts/bootstrap.sh /path/to/your-project
 ```
 
-舊專案 `AGENTS.md` 的 `Involvement default: ask` 會自動改成新預設 `autonomous`；你自己改過的值不會動。
-
 ### 4. 選用：電腦全域預設
 
 只有在**沒導入本套件的專案**（例如還沒處理的舊 repo、臨時資料夾）也想讓 AI 遵守語言、技術選型與基本流程時才需要。只影響這台電腦本機執行的 Claude Code、Codex、Gemini CLI；雲端環境（如 claude.ai 網頁版）不會讀取。
 
-macOS / Linux 用終端機，Windows 用 Git Bash：
-
-```bash
-git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
-```
+先照[第 2 節](#2-既有專案導入工作流程) clone 本 repo，再執行（Windows 用 Git Bash）：
 
 ```bash
 ~/ai-workflow/scripts/install-global.sh
@@ -157,7 +140,7 @@ git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
 | 修改所有專案共用的規則 | 改 `template/AGENTS.md` 的 core 區塊或 `template/.agents/skills/`，推上去後在各專案對 AI 說「更新 AI 工作流程」 |
 | 修改個人全域預設 | 改 `global/global-rules.md`，再執行 `install-global.sh` |
 | 只改某個專案的規則 | 直接改該專案 `AGENTS.md` 的 Project 區塊 |
-| 新增專案專屬 skill | 建立 `.agents/skills/<名稱>/SKILL.md`（名稱只能用小寫英數與 `-`，不要用 `wf-` 開頭或 `frontend-design`，更新時會被覆蓋；內容用英文），重跑 `bootstrap.sh` 自動連結給 Claude Code |
+| 新增專案專屬 skill | 建立 `.agents/skills/<名稱>/SKILL.md`（名稱只能用小寫英數與 `-`，不要用 `wf-` 開頭或 `frontend-design`，更新時會被覆蓋；內容用英文），再連結到 `.claude/skills/` 給 Claude Code（可以請 AI 做，或重跑 `bootstrap.sh` 自動連結） |
 
 也可以直接請 AI 代勞，例如在本 repo 中說：「在共用規則加一條：所有 API 都要有 rate limit」。
 
