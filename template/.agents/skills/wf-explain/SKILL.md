@@ -1,6 +1,6 @@
 ---
 name: wf-explain
-description: Give the owner a complete handoff briefing in Traditional Chinese before shipping - what changed, the end-to-end flow, every business rule implemented, verification results, risks and open questions - then, in Involved mode, stop and wait for approval. Use after wf-docs mode B and before wf-ship, or whenever the owner asks how a change or feature works.
+description: Brief the owner in zh-TW before shipping - what changed, the end-to-end flow, every business rule, verification results and risks; in Involved mode, wait for approval. Use after wf-docs mode B and before wf-ship, or when the owner asks how a change or feature works.
 ---
 
 # Explain
@@ -13,7 +13,7 @@ Goal: the owner fully understands what will be shipped, how it flows and which b
 2. **Write the briefing** in zh-TW (Taiwan usage) using the template below. Reference code as `path:line`. Keep identifiers, routes and commands in their original form.
 3. **Save it**: if this change has a plan in `docs/plans/`, append the briefing to that file under `## 交付說明` (replace an older one). Otherwise only post it in chat.
 4. **Involved mode — stop.** Ask the owner to confirm. Do not commit, push or open a PR until they approve; once they do, `wf-ship` merges into `develop` without asking again. If they correct a business rule, fix the code, re-run `wf-verify`, and brief again on what changed.
-   **Otherwise — continue** to `wf-ship`. Post the briefing in chat as well, and put it in the PR.
+   **Otherwise — continue** to `wf-ship`. Post the briefing in chat and reuse the same text for the PR.
 
 ## Template
 

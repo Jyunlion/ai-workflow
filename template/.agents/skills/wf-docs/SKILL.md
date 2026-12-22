@@ -1,6 +1,6 @@
 ---
 name: wf-docs
-description: Keep project documentation (AGENTS.md, README, docs/, plans) accurate, non-duplicated and short. Use before writing a plan (mode A - tidy the docs the task relies on), after every finished item before shipping (mode B - assess whether related docs need updating, tidying or condensing, and do what is needed), and when the owner asks to clean up docs.
+description: Keep project docs (AGENTS.md, README, docs/, plans) accurate, non-duplicated and short. Use before planning (mode A), after every finished item before shipping (mode B), and when the owner asks to clean up docs.
 ---
 
 # Docs
@@ -20,7 +20,7 @@ Goal: documentation that is correct, has one source of truth per fact, and is as
 Run after exploring, before the `wf-plan` step.
 
 1. Read the docs relevant to the task, plus the `AGENTS.md` Project section.
-2. Check each statement against the code: commands, paths, versions, env vars, API shapes, architecture descriptions. Run or open things instead of assuming.
+2. Check the statements the task relies on against the code: commands, paths, versions, env vars, API shapes, architecture descriptions. Run or open things instead of assuming.
 3. Fix what is wrong or stale, remove duplication, condense (see Rules). Docs only; do not touch code in this step.
 4. Fill any `TODO` placeholders in the `AGENTS.md` Project section that the repo already answers.
 5. Report in zh-TW in one short list, and copy it into the plan's 「文件整理」 section:

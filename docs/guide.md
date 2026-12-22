@@ -208,7 +208,8 @@ main（正式站）──► develop（測試站）──► feat/xxx ──PR�
 - 每批從每個類別各取一項，同時開發（Claude Code 用子代理＋git worktree，其他工具輪流做）；一批收完就接著下一批，不會停下來等指示
 - 依大小分配：幾個小改動（文案、提示、小 UI）合給同一個子代理，大功能才一項一個
 - 給子代理的說明只寫「這項要做什麼」和「必知的坑」，不貼整份文件，需要時它自己去讀
-- 依工作挑模型：核心邏輯和複雜改動用最強的模型（例如 Opus），文件整理、紀錄、使用者測試用較小的模型（例如 Sonnet、Haiku）
+- 所有子代理都用主 session 的模型，依工作調整 effort（思考深度）：核心邏輯、金流、資安、資料 migration 和複雜改動用 `high`，一般功能、修正和使用者測試用 `medium`，文案、小 UI 和文件用 `low`；做不完整或 CI 沒過，就提高一級重做
+- 整批只有一個小改動，或只是更新紀錄時，主控自己做，不另外開子代理
 - 每項都跑[完整流程](#二一個需求的完整流程)，但本機只跑相關測試；子代理推完 PR 就結束，不自己等 CI
 - 一批都結束後，主控一次檢查所有 PR 的 CI，通過的依序合併；落後或衝突的併入最新 `develop` 後留到下一批再檢查
 
@@ -273,8 +274,9 @@ main（正式站）──► develop（測試站）──► feat/xxx ──PR�
 | 長時間執行免逐一核准 | auto mode（`Shift+Tab`） | `codex --full-auto` | `gemini --yolo` |
 | 額度用完自動繼續、每週研究排程 | 雲端 session 自動設定 | 手動說 | 手動說 |
 | 自主開發分類並行 | 子代理＋git worktree | 依工具支援，否則輪流 | 依工具支援，否則輪流 |
-| 子代理依工作挑模型 | 可指定子代理的模型 | 依工具支援 | 依工具支援 |
+| 子代理依工作調整 effort | 可逐一指定（v2.1.292 以上） | 依工具支援 | 依工具支援 |
 
+- Claude Code 的 effort 建議維持預設的 `medium`，遇到難解的 bug 或核心邏輯再用 `/effort high`。不要設環境變數 `CLAUDE_CODE_EFFORT_LEVEL`，它會蓋過子代理各自的 effort
 - 自主開發會長時間執行大量指令，要開自動核准模式，並建議在獨立的 clone 或容器中執行
 - 開 PR 與合併用 `gh`；`gh pr` 指令不能用時（例如 Claude Code 雲端環境），AI 會改用 GitHub REST API 開 PR、看 CI、合併。完全沒有 PR 權限時，AI 會先在本機跑完整檢查，再合併到 `develop` 後推送，發布 PR 改由你在 GitHub 開，說明內容 AI 會貼在對話裡
 - Codex 的沙盒預設不能連網，要在 `~/.codex/config.toml` 加上 `[sandbox_workspace_write]` 與 `network_access = true` 才能推送與研究

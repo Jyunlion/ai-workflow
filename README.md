@@ -18,7 +18,7 @@
 | 原則 | 做法 |
 |------|------|
 | **單一事實來源** | 所有 AI 共用規則只寫在 `AGENTS.md`（跨工具標準），各工具的專屬檔案只「指向」它 |
-| **共用技能** | 只在特定時候需要的流程封裝成 [Agent Skills](https://agentskills.io)（`SKILL.md` 開放標準），放在 `.agents/skills/`，平常只載入名稱與描述 |
+| **共用技能** | 只在特定時候需要的流程封裝成 [Agent Skills](https://agentskills.io)（`SKILL.md` 開放標準），放在 `.agents/skills/`，平常只載入名稱與描述；只有第一次建立文件才用得到的範本與來源清單放在 `references/`，需要時才讀 |
 | **可更新** | 共用規則包在 `ai-workflow:core` 標記區塊中，重跑 bootstrap 就能更新，不會動到你寫的專案內容 |
 
 | 工具 | 專案指令 | Skills |

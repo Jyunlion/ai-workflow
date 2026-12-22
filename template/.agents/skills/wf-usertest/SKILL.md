@@ -1,6 +1,6 @@
 ---
 name: wf-usertest
-description: Run a simulated user-testing round - an independent user persona uses the running app like a real person, without reading the code, reports friction, bugs and wishes, then discusses them with the product owner (you or the Autopilot coordinator), who decides what becomes a requirement. Results go to docs/user-feedback.md. Use when the owner asks for user testing (「使用者測試」「試用看看」「從使用者角度看」), and regularly during Autopilot.
+description: Run a simulated user-testing round - an independent persona uses the running app without reading the code, then discusses findings with the product owner; results go to docs/user-feedback.md. Use when the owner asks for user testing (「使用者測試」「試用看看」「從使用者角度看」) and during Autopilot.
 ---
 
 # User testing

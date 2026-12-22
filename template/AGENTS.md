@@ -93,6 +93,7 @@ Applies to new projects and components. An existing project keeps its stack; nev
 - Tests: add or update tests for every behavior change. Bug fix = failing test first, then the fix.
 - Keep diffs minimal and reviewable. One logical change per commit.
 - Never commit secrets, `.env` files, credentials, or large generated artifacts.
+- Subagents: use one only for sizeable, independent work (parallel features, a wide multi-file investigation, a simulated user), never for what you can finish in a handful of tool calls or to double-check your own work. Run them on the session's model and set effort to match the work.
 - When unsure about intent: in Involved mode ask one concise question; otherwise follow your recommendation and record it. When unsure about code, read it.
 - Report results honestly: failed checks, skipped steps and known gaps go in the summary.
 
