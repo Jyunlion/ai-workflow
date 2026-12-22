@@ -35,6 +35,7 @@ grep -q 'Never generic or opaque names' "$T/a/AGENTS.md" && grep -q 'release/YYY
 grep -q "Set effort per agent" "$T/a/.agents/skills/wf-autopilot/SKILL.md" && grep -q 'Subagents: use one only' "$T/a/AGENTS.md" && pass "子代理使用時機與 effort 規則已安裝" || fail "缺少子代理使用時機或 effort 規則"
 grep -q 'On-screen text' "$T/a/.agents/skills/wf-design/SKILL.md" && grep -q 'Hover reveal' "$T/a/.agents/skills/wf-design/SKILL.md" && grep -q 'On-screen text' "$T/a/.agents/skills/wf-review/SKILL.md" && pass "畫面文字精簡規則已安裝" || fail "缺少畫面文字精簡規則"
 grep -q -- 'git log --no-merges --first-parent' "$T/a/.agents/skills/wf-release/SKILL.md" && grep -q 'has not run for this task yet' "$T/a/.agents/skills/wf-plan/SKILL.md" && grep -q 'when you have no PR access' "$T/a/AGENTS.md" && grep -q 'overwrites them on update' "$T/a/CLAUDE.md" && pass "上線清單、文件整理、直接提交例外與 skills 歸屬規則一致" || fail "上線清單、文件整理、直接提交例外或 skills 歸屬規則不一致"
+grep -q '^If a field below is still a placeholder' "$T/a/AGENTS.md" && grep -q 'what users read in the product' "$T/a/AGENTS.md" && grep -q 'When a batch starts, mark its items 進行中' "$T/a/.agents/skills/wf-autopilot/SKILL.md" && pass "Project 填寫說明、畫面文字語言與進行中紀錄規則已安裝" || fail "缺少 Project 填寫說明、畫面文字語言或進行中紀錄規則"
 for ref in $(cd "$T/a" && grep -ohE 'references/[a-z-]+\.md' .agents/skills/wf-*/SKILL.md | sort -u); do
   ls "$T/a"/.claude/skills/*/"$ref" >/dev/null 2>&1 || fail "skill 引用的檔案不存在：${ref}"
 done; pass "skill 引用的附屬檔案都存在"

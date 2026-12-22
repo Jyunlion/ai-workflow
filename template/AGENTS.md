@@ -7,8 +7,7 @@ only point here. Keep it short: every line costs context in every session.
 <!-- ai-workflow:project:start -->
 ## Project
 
-<!-- Fill these in. Agents: if a section is still a placeholder, infer it from the repo
-     (package.json, Makefile, pyproject.toml, go.mod, CI config) and fill it in. -->
+If a field below is still a placeholder, infer it from the repo (package.json, Makefile, pyproject.toml, go.mod, CI config) and fill it in.
 
 - **What it is:** TODO one sentence.
 - **Stack:** TODO (language, framework, runtime versions).
@@ -35,8 +34,8 @@ only point here. Keep it short: every line costs context in every session.
 <!-- ai-workflow:core:start -->
 ## Language policy
 
-- **Human-facing text in Traditional Chinese, Taiwan usage (zh-TW):** chat replies, everything under `docs/`, README, commits, PRs, review summaries. Use Taiwan terms (資料, 記憶體, 專案, 程式碼, 執行, 封裝, 物件, 函式, 預設, 設定); never Simplified Chinese.
-- **AI-facing and machine text in English:** `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, prompts, config, code, identifiers, log messages, error strings.
+- **Human-facing text in Traditional Chinese, Taiwan usage (zh-TW):** chat replies, everything under `docs/`, README, commits, PRs, review summaries, and what users read in the product, error messages included (unless the project targets other locales). Use Taiwan terms (資料, 記憶體, 專案, 程式碼, 執行, 封裝, 物件, 函式, 預設, 設定); never Simplified Chinese.
+- **AI-facing and machine text in English:** `AGENTS.md`, `CLAUDE.md`, `SKILL.md`, prompts, config, code, identifiers, log messages, internal error strings.
 - Keep technical terms, commands, file paths and identifiers unchanged inside zh-TW text.
 
 ## Involvement mode

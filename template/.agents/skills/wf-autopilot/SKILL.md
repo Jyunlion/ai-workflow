@@ -61,7 +61,7 @@ Work in batches. Never wait for instructions between batches.
 5. **Each agent** runs the normal loop in Autonomous mode — `wf-docs` (A) → `wf-plan` (with `wf-design` for UI and `wf-architecture` for structure, schema or API changes) → implement → `wf-verify` (checks related to the change only) → `wf-review` → `wf-docs` (B) → `wf-explain` (short) → `wf-ship` up to opening the PR — and then ends. Agents never poll CI and never merge.
 6. **Close the batch** once every agent has ended: check the CI of all its PRs in one pass (e.g. `gh pr list --base develop --json number,title,statusCheckRollup`, or the REST API, see `wf-ship` step 6). Merge each green PR oldest first, with `wf-ship`'s merge and cleanup steps. If a PR falls behind or conflicts after an earlier merge, merge `develop` into it and push; it and any PR whose CI is still running wait for the next batch's close. A failed PR becomes a fix item (fix it at once if trivial). If `develop` is broken, fixing or reverting it comes before anything else.
 7. **User testing** — run a `wf-usertest` round every 3–4 batches and before every release, not every batch. Run it as its own agent alongside the next batch. Rotate personas, and let the User re-check shipped findings.
-8. **Bookkeeping** — the coordinating session edits `docs/autopilot.md` and `docs/user-feedback.md` itself, without an agent; item branches never touch them. At each batch close, update them, condensing when needed (items done, PR links, major decisions, new ideas; mark the user-feedback findings each PR resolves), commit directly to `develop` (docs-only: no CI, no deploy) and push; if the push is rejected, pull and retry. Then post one zh-TW line on what was merged and what is next.
+8. **Bookkeeping** — the coordinating session edits `docs/autopilot.md` and `docs/user-feedback.md` itself, without an agent; item branches never touch them. When a batch starts, mark its items 進行中, with the branch name in the PR column until the PR exists. At each batch close, update both files, condensing when needed (items done, PR links, major decisions, new ideas; mark the user-feedback findings each PR resolves). Both times, commit directly to `develop` (docs-only: no CI, no deploy) and push; if the push is rejected, pull and retry. After each close, post one zh-TW line on what was merged and what is next.
 
 Owner messages during a run are input, not stops: a new request or direction becomes a top item or changes priorities.
 
@@ -81,4 +81,4 @@ Owner messages during a run are input, not stops: a new request or direction bec
 ## Rules
 
 - Never merge into `main`; going live is always the owner's merge of a `wf-release` PR.
-- `docs/autopilot.md` is the only memory that survives a restart: keep it current at every batch close.
+- `docs/autopilot.md` is the only memory that survives a restart: keep it current at every batch start and close.
