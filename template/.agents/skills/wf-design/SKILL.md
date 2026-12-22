@@ -50,7 +50,8 @@ Every project starts here and refines them in `docs/design.md`.
   - Add help only when users would otherwise enter something wrong (format, limits), spend money or lose something, or miss a result the screen does not show. One sentence, next to where it matters.
   - When something is unclear, fix the name, layout or flow first; add text last.
   - Never repeat: no subtitle that restates the heading, no hint or placeholder that restates the label.
-  - Put longer help behind 「了解更多」, but never hide costs or consequences there.
+  - Help that is needed but only sometimes goes in a tooltip shown on hover: icon-only buttons, uncommon terms, how a number is calculated, why a control is disabled. It also opens on keyboard focus and closes with Esc; touch has no hover, so there it opens by tapping an info icon. One short sentence, no links or buttons inside; longer help goes behind 「了解更多」.
+  - Never hide what users need to decide or finish the task in a tooltip or 「了解更多」: costs, consequences, required formats, errors. And do not add an info icon to every field; that is the same clutter in another form.
   - Requirements, design rationale, feature descriptions (「此功能會…」) and developer notes belong in the docs, not on the screen.
   - Error messages, accessible names and legally required text are not subject to trimming.
 - **Onboarding:** show value before asking for effort; ask for permissions in context; no forced tours.
