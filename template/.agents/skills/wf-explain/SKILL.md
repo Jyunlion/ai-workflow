@@ -62,7 +62,7 @@ Goal: the owner fully understands what will be shipped, how it flows and which b
 
 ### 七、下一步
 - 參與模式：<需要擁有者拍板的事項>；確認無誤請回覆「可以交付」，我會合併進 `develop`。
-- 全授權模式：已合併進 `develop`，測試站會自動更新。要上線時請說「上線」。
+- 全授權模式：CI 通過後會自動合併進 `develop` 並更新測試站。要上線時請說「上線」。
 ```
 
 ## Rules

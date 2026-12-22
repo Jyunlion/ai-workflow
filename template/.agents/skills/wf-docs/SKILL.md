@@ -42,7 +42,7 @@ Run after `wf-review`, before `wf-ship`, for every finished item, however small.
 2. Find the related docs: go through `docs/README.md` and the docs it lists, plus `README.md`, the `AGENTS.md` Project section (commands, layout, rules), `docs/design.md` (new screens or components), `docs/architecture.md` (new directories, modules, tables or conventions) and API docs.
 3. Assess each related doc: is it now wrong or missing something (update), duplicated or stale (tidy), or longer than it needs to be (condense)? If none applies, leave it alone. Leave unrelated docs alone.
 4. Make the changes the assessment found (see Rules). Add docs only where a reader would otherwise be stuck; prefer editing existing sections over new files. Keep `docs/README.md` in sync with any doc added, renamed or removed.
-5. Update the plan in `docs/plans/`, if any: set 狀態 to 完成, add the PR link, tick finished steps, and record deviations from the original plan in one or two lines. Remove exploratory notes that no longer matter; keep decisions and their reasons.
+5. Update the plan in `docs/plans/`, if any: set 狀態 to 完成, tick finished steps (`wf-ship` adds the PR link), and record deviations from the original plan in one or two lines. Remove exploratory notes that no longer matter; keep decisions and their reasons.
 6. Include the doc changes in the same commit as the code they describe. In the briefing, list them, or say in one line that no doc needed changes.
 
 ## Rules

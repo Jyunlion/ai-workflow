@@ -78,6 +78,5 @@ Owner messages during a run are input, not stops: a new request or direction bec
 
 ## Rules
 
-- Never ask the owner anything except the single product-purpose question at start.
 - Never merge into `main`; going live is always the owner's merge of a `wf-release` PR.
 - `docs/autopilot.md` is the only memory that survives a restart: keep it current after every merge.
