@@ -153,7 +153,7 @@ main（正式站）──► develop（測試站）──► feat/xxx ──PR�
 **上線（`wf-release`）**
 1. 從 `develop` 切出 `release/YYYY-MM-DD`，開 PR 到 `main`。說明列出包含的變更、重大決策、上線前需要你做的事（migration、環境變數等）、風險與回滾方式
 2. 等完整 CI 通過；失敗就從 `develop` 修好再更新 release 分支
-3. 由你合併（建議選「Create a merge commit」）。被刪除的是 release 分支，`develop` 保留
+3. 由你合併（建議選「Create a merge commit」）；想讓 AI 在你說「上線」後自己合併，就在專案 `AGENTS.md` 的 Project 區塊寫明。被刪除的是 release 分支，`develop` 保留
 4. AI 把 `main` 同步回 `develop`
 
 **GitHub 設定**：免費方案的私人 repo 不會強制執行 Rulesets 與分支保護，不能靠它防止 `develop` 被刪。用 release 分支發布就不會刪到 `develop`，所以「Automatically delete head branches」可以放心開啟。
