@@ -33,6 +33,7 @@ for s in wf-release wf-research wf-init wf-ci wf-usertest wf-architecture; do [ 
 grep -q 'Never generic or opaque names' "$T/a/AGENTS.md" && grep -q 'release/YYYY-MM-DD' "$T/a/AGENTS.md" && grep -q 'Always ask the owner first' "$T/a/AGENTS.md" && grep -q 'never the Sync docs assessment' "$T/a/AGENTS.md" && grep -q 'Baseline UX rules' "$T/a/.agents/skills/wf-design/SKILL.md" && grep -q '本專案的使用體驗規則' "$T/a/.claude/skills/wf-design/references/new-direction.md" && grep -q 'Baseline rules' "$T/a/.agents/skills/wf-architecture/SKILL.md" && grep -q '本專案的架構規則' "$T/a/.claude/skills/wf-architecture/references/new-architecture.md" && grep -q 'wf-architecture' "$T/a/AGENTS.md" && pass "AGENTS.md 含必問事項、分支命名、release 流程與文件同步" || fail "AGENTS.md 缺少必問事項、分支命名、release 流程或文件同步"
 
 grep -q "Set effort per agent" "$T/a/.agents/skills/wf-autopilot/SKILL.md" && grep -q 'Subagents: use one only' "$T/a/AGENTS.md" && pass "子代理使用時機與 effort 規則已安裝" || fail "缺少子代理使用時機或 effort 規則"
+grep -q 'On-screen text' "$T/a/.agents/skills/wf-design/SKILL.md" && grep -q 'On-screen text' "$T/a/.agents/skills/wf-review/SKILL.md" && pass "畫面文字精簡規則已安裝" || fail "缺少畫面文字精簡規則"
 for ref in $(cd "$T/a" && grep -ohE 'references/[a-z-]+\.md' .agents/skills/wf-*/SKILL.md | sort -u); do
   ls "$T/a"/.claude/skills/*/"$ref" >/dev/null 2>&1 || fail "skill 引用的檔案不存在：${ref}"
 done; pass "skill 引用的附屬檔案都存在"

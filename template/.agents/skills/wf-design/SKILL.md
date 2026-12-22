@@ -34,7 +34,7 @@ Goal: every interface starts from a deliberate, project-specific direction for h
 Every project starts here and refines them in `docs/design.md`.
 
 - **System status:** responses under 0.1 s feel instant; after about 1 s show a spinner or skeleton; beyond about 10 s show progress and a way to cancel (NN/g response-time limits).
-- **No blank screens:** every data view designs loading, empty (say why and offer the next action), error (what happened, how to fix, retry) and success states.
+- **No blank screens:** every data view designs loading, empty (say why and offer the next action), error (what happened, how to fix, retry) and success states, each in a sentence or two.
 - **User control:** prefer undo for destructive actions; confirm only when undo is impossible, naming the object and the consequence, with no default "yes"; require typing the name for severe, irreversible actions.
 - **Error prevention and recovery:** constrain inputs and use sensible defaults; error messages say what went wrong and how to fix it, in plain language, next to the field, with a linked summary on long forms; never "invalid", "error occurred" or bare codes; keep what the user entered.
 - **Forms:** one column, labels above fields, mark optional fields instead of required ones, validate when a field is left or on submit (not while first typing), and use the right input types and autocomplete.
@@ -46,6 +46,13 @@ Every project starts here and refines them in `docs/design.md`.
 - **Accessibility:** WCAG 2.2 AA: keyboard operable, visible focus never hidden, sufficient contrast, labeled controls, no puzzle-style authentication, reduced-motion support.
 - **Responsive:** works from 360 px wide up to desktop without horizontal scrolling; layouts and tables adapt instead of shrinking.
 - **Content:** plain zh-TW in the users' words, no internal jargon; buttons start with a verb and say what happens.
+- **On-screen text:** no explanatory text by default; headings, labels and buttons carry the meaning.
+  - Add help only when users would otherwise enter something wrong (format, limits), spend money or lose something, or miss a result the screen does not show. One sentence, next to where it matters.
+  - When something is unclear, fix the name, layout or flow first; add text last.
+  - Never repeat: no subtitle that restates the heading, no hint or placeholder that restates the label.
+  - Put longer help behind 「了解更多」, but never hide costs or consequences there.
+  - Requirements, design rationale, feature descriptions (「此功能會…」) and developer notes belong in the docs, not on the screen.
+  - Error messages, accessible names and legally required text are not subject to trimming.
 - **Onboarding:** show value before asking for effort; ask for permissions in context; no forced tours.
 - **Honesty:** no dark patterns (hidden costs, confirmshaming, forced continuity, preselected upsells).
 
