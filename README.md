@@ -144,7 +144,7 @@ git clone https://github.com/Jyunlion/ai-workflow.git ~/ai-workflow
 | 修改所有專案共用的規則 | 改 `template/AGENTS.md` 的 core 區塊或 `template/.agents/skills/`，推上去後在各專案重跑 `bootstrap.sh` |
 | 修改個人全域預設 | 改 `global/global-rules.md`，再執行 `install-global.sh` |
 | 只改某個專案的規則 | 直接改該專案 `AGENTS.md` 的 Project 區塊 |
-| 新增專案專屬 skill | 建立 `.agents/skills/<名稱>/SKILL.md`（名稱只能用小寫英數與 `-`，內容用英文），重跑 `bootstrap.sh` 自動連結給 Claude Code |
+| 新增專案專屬 skill | 建立 `.agents/skills/<名稱>/SKILL.md`（名稱只能用小寫英數與 `-`，不要用 `wf-` 開頭或 `frontend-design`，更新時會被覆蓋；內容用英文），重跑 `bootstrap.sh` 自動連結給 Claude Code |
 
 也可以直接請 AI 代勞，例如在本 repo 中說：「在共用規則加一條：所有 API 都要有 rate limit」。
 

@@ -8,7 +8,7 @@ only point here. Keep it short: every line costs context in every session.
 ## Project
 
 <!-- Fill these in. Agents: if a section is still a placeholder, infer it from the repo
-     (package.json, Makefile, pyproject.toml, go.mod, CI config) and propose an update. -->
+     (package.json, Makefile, pyproject.toml, go.mod, CI config) and fill it in. -->
 
 - **What it is:** TODO one sentence.
 - **Stack:** TODO (language, framework, runtime versions).
@@ -102,7 +102,7 @@ Applies to new projects and components. An existing project keeps its stack; nev
 - **`main` is production; `develop` is staging** (every update deploys staging). `develop` is long-lived: never delete it, never use it as a PR head; if missing, create it from `main`. Do not rely on branch protection: GitHub Free does not enforce it on private repositories.
 - **Every change:** its own branch from the latest `origin/develop` → related local checks → PR into `develop` → merge it yourself once CI passes, without asking → delete the branch locally and on the remote (`wf-ship`).
 - **Going live:** only via `wf-release`: a temporary `release/YYYY-MM-DD` branch from `develop`, a PR into `main`, merged by the owner.
-- **Never commit directly to `main` or `develop`**, except syncing `main` back into `develop` after a release and Autopilot bookkeeping in `docs/autopilot.md` and `docs/user-feedback.md`.
+- **Never commit directly to `main` or `develop`**, except on `develop`: syncing `main` back after a release, Autopilot bookkeeping in `docs/autopilot.md` and `docs/user-feedback.md`, and the squash merge of a fully verified branch when you have no PR access (`wf-ship`).
 - **Branch names:** `<type>/<short-kebab-description>`, 2–5 lowercase English words that say what the branch changes (e.g. `feat/user-login`, `fix/null-avatar`). Never generic or opaque names (`feat/update`, `fix/bug`, `wip`, `task-1`, dates, random or session suffixes, tool prefixes like `claude/`). Only exception: `release/YYYY-MM-DD` (add `-2`, `-3` for further releases the same day).
 - **Working with branches:** create, split, switch and commit on your own branches freely, and merge `develop` into them to stay current. Never switch with uncommitted changes (commit or stash; never discard work), only rewrite or delete branches you created, never force-push. List the branches you created in the briefing.
 - **Commits:** Conventional Commits, subject in zh-TW, ≤ 72 chars: `fix(auth): 修正 token 過期未重新整理`.

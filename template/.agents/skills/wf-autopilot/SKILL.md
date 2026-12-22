@@ -11,6 +11,8 @@ Autopilot follows every Autonomous rule in `AGENTS.md` (never ask; follow your r
 
 ## Start
 
+Only 「開始自主開發」 starts a run. If the owner just mentions 「自主開發」 or 「autopilot」, answer them, and tell them that phrase if they seem to want a run.
+
 1. Read `AGENTS.md`, `docs/README.md` and every doc it lists, and skim the code. Build and run the app if it can run locally.
 2. If nothing in the repo or the start message says what the product is for, ask that one question and nothing else. Otherwise never ask.
 3. `git fetch`; make sure `develop` exists and contains the latest `main` (see Git in `AGENTS.md`).
@@ -79,4 +81,4 @@ Owner messages during a run are input, not stops: a new request or direction bec
 ## Rules
 
 - Never merge into `main`; going live is always the owner's merge of a `wf-release` PR.
-- `docs/autopilot.md` is the only memory that survives a restart: keep it current after every merge.
+- `docs/autopilot.md` is the only memory that survives a restart: keep it current at every batch close.
