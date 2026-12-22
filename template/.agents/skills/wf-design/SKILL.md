@@ -9,7 +9,7 @@ Goal: every interface starts from a deliberate, project-specific direction for h
 
 ## Steps
 
-1. **Check existing direction.** If `docs/design.md` exists, read it. Follow it for this task and only extend it (new flows, screens, components): research just the new part, then go to step 7. Steps 2–6 in full, with the sources and template in `references/new-direction.md`, are for a project with no direction yet or no UX section. Rework it only when the owner asks or the task changes the product's audience or purpose.
+1. **Check existing direction.** If `docs/design.md` exists, read it. Follow it for this task (baseline UX rules it does not address still apply) and only extend it (new flows, screens, components): research just the new part, then go to step 7. Steps 2–6 in full, with the sources and template in `references/new-direction.md`, are for a project with no direction yet or no UX section. Rework it only when the owner asks or the task changes the product's audience or purpose.
 2. **Understand the content and needs.** From the request, code and docs, write down in a few lines:
    - Product type and subject matter, target users, their main jobs, how often and under what pressure (time, stress, distraction), and context (desk, on the go, at a terminal).
    - The key tasks users come to do, as journeys from start to success.
@@ -47,17 +47,16 @@ Every project starts here and refines them in `docs/design.md`.
 - **Responsive:** works from 360 px wide up to desktop without horizontal scrolling; layouts and tables adapt instead of shrinking.
 - **Content:** plain zh-TW in the users' words, no internal jargon; buttons start with a verb and say what happens.
 - **On-screen text:** no explanatory text by default; headings, labels and buttons carry the meaning.
-  - Add help only when users would otherwise enter something wrong (format, limits), spend money or lose something, or miss a result the screen does not show. One sentence, next to where it matters.
-  - When something is unclear, fix the name, layout or flow first; add text last.
+  - When something is unclear, fix the name, layout or flow first. Add help only when users would otherwise enter something wrong, spend money, lose something, or miss a result the screen does not show: one sentence, next to where it matters, longer help behind 「了解更多」.
   - Never repeat: no subtitle that restates the heading, no hint or placeholder that restates the label.
-  - **Hover reveal** (web and desktop): keep the resting view to what users scan for, and reveal secondary details and actions in place when the pointer is over the element: a card's description or metadata, a table row's edit and delete buttons, an image's caption, a chart point's exact value. Use a tooltip only for a short label or term, such as an icon-only button.
-    - Reveal on keyboard focus too (`:focus-within`), and keep the content open while the pointer moves onto it.
-    - Reserve the space or overlay it, so nothing jumps; keep the transition short.
-    - Touch has no hover: apply the hidden state only under `@media (hover: hover)`, and elsewhere show the content or open it with a tap.
-    - Leave a cue that there is more when the content is not a repeat pattern users already know.
-  - Never hide what users need to decide or finish the task behind hover or 「了解更多」: the primary action, costs, consequences, required formats, errors. Longer help goes behind 「了解更多」.
   - Requirements, design rationale, feature descriptions (「此功能會…」) and developer notes belong in the docs, not on the screen.
   - Error messages, accessible names and legally required text are not subject to trimming.
+- **Hover reveal** (web and desktop): show at rest only what users scan for, and reveal secondary details and actions in place on hover: a card's description, a table row's edit and delete buttons, an image's caption, a chart point's exact value. Use a tooltip only for a short label, such as an icon-only button.
+  - Reveal on keyboard focus too (`:focus-within`), and keep the content open while the pointer moves onto it.
+  - Reserve the space or overlay it, so nothing jumps; keep the transition short.
+  - Touch has no hover: hide only under `@media (hover: hover)`; elsewhere show the content or open it with a tap.
+  - Leave a visual cue where users would not expect more.
+- **Never hidden** behind hover or 「了解更多」: the primary action, costs, consequences, required formats, errors.
 - **Onboarding:** show value before asking for effort; ask for permissions in context; no forced tours.
 - **Honesty:** no dark patterns (hidden costs, confirmshaming, forced continuity, preselected upsells).
 
