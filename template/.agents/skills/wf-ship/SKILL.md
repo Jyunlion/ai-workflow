@@ -45,7 +45,7 @@ In Autopilot, an item agent does only steps 1, 2 and 4, pushes its branch and re
    - With `gh`: `gh pr merge --squash --delete-branch`.
    - An Autopilot batch PR is merged with `--rebase` (REST: `merge_method=rebase`) to keep one commit per item. If the repository does not allow rebase merging, squash it and list the items in the commit body. If it conflicts with `develop` after it was pushed, rebase it under a new branch name and open a replacement PR.
    - If `gh pr` commands fail but the GitHub REST API works (e.g. GraphQL is blocked), do every PR step through `gh api`: create `repos/{owner}/{repo}/pulls` (`-f title= -f head= -f base= -F body=@file`), check `repos/{owner}/{repo}/commits/{sha}/check-runs`, merge with `-X PUT repos/{owner}/{repo}/pulls/{number}/merge -f merge_method=squash`.
-   - Without any PR access: `git switch develop && git pull`, `git merge --squash <branch>`, commit with the same message, `git push`.
+   - Without any PR access: `git switch develop && git pull`, `git merge --squash <branch>`, commit with the same message, `git push`. For an Autopilot batch use `git merge --ff-only <integration branch>` instead, to keep one commit per item; if it refuses because `develop` moved, rebase the integration branch onto `develop` and run the full checks again first.
 7. **Delete the branch** — after confirming the merge landed on `develop`, delete it locally (`git branch -D <branch>`) and on the remote (`git push origin --delete <branch>`) if it still exists, then `git fetch --prune`. Only delete branches you created.
 8. **Report** to the owner in zh-TW: the merged PR link, that staging updates automatically (docs-only changes do not deploy), and that saying 「上線」 starts a release.
 
