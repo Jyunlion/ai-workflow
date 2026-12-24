@@ -30,8 +30,8 @@ Every workflow sets `concurrency` with `cancel-in-progress: true`, per the owner
 
 Agents and CI run the tests many times per change, so a slow suite slows everything. When a suite takes more than about a minute, measure where the time goes before changing anything.
 
-- **Vitest with jsdom:** by default every test file builds its own environment. Sharing it (`isolate: false`) can remove most of that time, but tests then see what earlier files left behind. Reset modules before each file, and after each test clear leftover timers, storage, stubs and patched globals. Fix the tests that leak; keep a file isolated if it cannot share.
-- **Prove it is stable** before merging: several full runs in random order (`--sequence.shuffle`), all green, with the same number of tests. If it stays flaky, keep the isolation. Never gain speed by skipping tests, deleting them or adding retries.
+- **Vitest with jsdom:** by default every test file builds its own environment. Sharing it (`isolate: false`) can remove most of that time, but tests then see what earlier files left behind. Reset modules before each file, and after each test clear leftover timers, storage, stubs and patched globals. After each file, restore faked clocks and dates and stubbed globals centrally (`afterAll` in the setup file) instead of trusting every test file to do it. Fix the tests that leak; keep a file isolated if it cannot share.
+- **Prove it is stable** before merging: several full runs in random order (`--sequence.shuffle`), all green, with the same number of tests. Green runs alone are not proof, because a leak only shows when two files happen to meet in one worker: also run once with a temporary check at the start of each file that the date and the stubbed globals (e.g. `fetch`) are the real ones. If it stays flaky, keep the isolation. Never gain speed by skipping tests, deleting them or adding retries.
 
 ## `ci.yml` template
 
