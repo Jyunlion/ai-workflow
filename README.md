@@ -49,7 +49,7 @@ AI 會依流程自動使用，不需要你指定。
 | `wf-ci` | 建立或修改 GitHub Actions（附範本），較重的檢查只在發布時跑 |
 | `wf-research` | 每週上網研究，把產品建議寫進 `docs/research-updates.md` |
 | `wf-usertest` | 模擬使用者：不看程式碼、實際試用，回饋後和產品負責人討論，結論寫進 `docs/user-feedback.md` |
-| `wf-autopilot` | 自主開發：AI 自己發想需求、依類別分批平行開發（省 token），直到你說結束 |
+| `wf-autopilot` | 自主開發：AI 自己發想需求、依類別在背景並行開發、分批合併，直到你說結束 |
 | `wf-update` | 你說「更新 AI 工作流程」時，把共用規則與 skills 更新到最新版，保留專案自己的內容 |
 
 ## 使用方式
