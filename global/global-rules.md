@@ -10,8 +10,8 @@ These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GE
 
 ### Tech stack
 
-- New projects and components: all code in **Rust or Go** only (Go by default; Rust for performance-critical, low-level or WASM work). Existing projects keep their current stack.
-- Every UI is **React + TypeScript + shadcn/ui + Tailwind CSS**, the only non-Rust/Go code allowed. Web apps: `frontend/` + Rust/Go HTTP/JSON API in `backend/`. Desktop/mobile GUI apps: **Tauri** (Rust, default, also mobile) or **Wails** (Go, desktop). Terminal apps: Bubble Tea (Go) or Ratatui (Rust).
+- Each project decides which language does which work, from what it needs; existing code keeps its language. Choose for efficiency: the speed and resource use the work really needs, mature libraries, how quickly it can be built, tested and fixed, and running cost. Keep languages few, and record each choice with its reason.
+- UI default: **React + TypeScript + shadcn/ui + Tailwind CSS**; use something else when the project clearly gains from it.
 - Installing packages and tools is allowed whenever needed, without asking. Confirm the exact name and source first, and use a release at least 7 days old unless a newer one fixes a security issue that affects the project. Use the ecosystem's package manager, commit lockfiles, and list what was added and why.
 
 ### Workflow

@@ -10,7 +10,7 @@ only point here. Keep it short: every line costs context in every session.
 If a field below is still a placeholder, infer it from the repo (package.json, Makefile, pyproject.toml, go.mod, CI config) and fill it in.
 
 - **What it is:** TODO one sentence.
-- **Stack:** TODO (language, framework, runtime versions).
+- **Stack:** TODO (the language and framework each kind of work uses, runtime versions).
 - **Layout:** TODO (key directories and what lives there).
 
 ### Commands
@@ -54,7 +54,7 @@ Default is **Autonomous (全授權)**. Do not ask the owner which mode to use.
 
 In Autonomous and Autopilot modes, do not wait at these: implement up to that point (code, migration files, config, mocks), skip the action itself, and list it under 「需要你執行或核准」 in the briefing and PR. Work blocked by one goes in a draft PR that stays unmerged; continue with other work.
 
-Everything else, including installing packages, opening PRs and merging into `develop` (which updates staging), needs no approval. Rule conflicts (e.g. a language outside the Tech stack): prefer a compliant alternative; if none exists, proceed and record it as a major decision.
+Everything else, including installing packages, opening PRs and merging into `develop` (which updates staging), needs no approval. Rule conflicts (e.g. a need no allowed tool covers): prefer a compliant alternative; if none exists, proceed and record it as a major decision.
 
 ## Workflow
 
@@ -75,13 +75,11 @@ Other skills: `wf-init` (new project setup), `wf-ci` (any CI/CD change), `wf-res
 
 ## Tech stack
 
-Applies to new projects and components. An existing project keeps its stack; never rewrite code into another language unless the owner asks. Setup details are in `wf-init`.
+Each project decides which language does which work, from what the project needs, and records it under Stack in the Project section; follow that record. Existing code keeps its language; never rewrite it into another one unless the owner asks. Starting points and setup are in `wf-init`.
 
-- **Rust or Go only** for all code (services, APIs, CLIs, workers, libraries, tools, scripts). Go by default; Rust for performance-critical, low-level, embedded or WASM work.
-- **Every UI is React + TypeScript + shadcn/ui + Tailwind CSS**, the only place a non-Rust/Go language is allowed.
-  - Web: separate `frontend/` (Vite) and `backend/` (Rust/Go HTTP/JSON API, no server-side rendering).
-  - Desktop/mobile: Tauri (Rust, default) or Wails (Go, desktop only).
-  - Terminal: Bubble Tea + Lip Gloss (Go) or Ratatui (Rust); CLIs follow clig.dev.
+- **Choose for efficiency.** For each kind of work (API, background jobs, data or AI, UI, CLI, scripts), weigh the speed and resource use it really needs, how much mature libraries already solve, how quickly it can be built, tested and fixed, and what it costs to run. Pick the best overall fit, not a habit or a benchmark winner.
+- **Keep languages few.** Add another only when it is clearly more efficient for that work than the ones the project already uses: each one brings its own toolchain, CI and dependencies. A new language is a major decision.
+- **UI default:** React + TypeScript + shadcn/ui + Tailwind CSS; use something else when the project clearly gains from it.
 - **Architecture:** folder structure, modules, database and APIs follow `docs/architecture.md` (`wf-architecture`).
 - **Design:** UI work follows the UX and visual direction in `docs/design.md` (`wf-design`) and the `frontend-design` skill.
 - **Dependencies:** install packages and tools whenever they help, without asking. Confirm the exact name and source first, prefer well-maintained ones, and use a release at least 7 days old unless a newer one fixes a security issue that affects the project. Use the ecosystem's package manager, commit lockfiles, and list what you added and why.
