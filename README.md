@@ -97,7 +97,7 @@ AI 之後會視需要建立其他文件，見[使用指南的專案文件](docs/
 
 既有檔案的處理方式：
 
-- `AGENTS.md`：保留原內容，在最後附加共用規則區塊；舊預設 `Involvement default: ask` 會改成 `autonomous`，你自己改過的值不會動
+- `AGENTS.md`：保留原內容，在最後附加待填寫的 Project 區塊與共用規則區塊；舊預設 `Involvement default: ask` 會改成 `autonomous`，你自己改過的值不會動
 - `CLAUDE.md`：保留原內容，在開頭加入 `@AGENTS.md`（建議之後把共用內容搬進 `AGENTS.md`）
 - `.gemini/settings.json`：保留其他設定，只合併 `context.fileName`
 

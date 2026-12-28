@@ -57,6 +57,7 @@ grep -qxF -- '- Involvement default: autonomous <!-- autonomous | involved -->' 
 printf '# Q\n\n- Involvement default: involved\n' > "$T/inv/AGENTS.md"
 bootstrap "$T/inv"
 grep -qxF -- '- Involvement default: involved' "$T/inv/AGENTS.md" && pass "保留使用者自訂的值" || fail "不應改動使用者自訂的值"
+[ "$(grep -c '^- Involvement default:' "$T/inv/AGENTS.md")" = 1 ] && pass "Involvement default 只有一個" || fail "Involvement default 重複"
 
 echo "==> 既有專案"
 mkdir -p "$T/b/.gemini" "$T/b/.agents/skills/deploy"; git -C "$T/b" init -q
@@ -66,6 +67,10 @@ printf '{"theme":"dark","contextFileName":"GEMINI.md"}\n' > "$T/b/.gemini/settin
 printf -- '---\nname: deploy\ndescription: Deploy the app.\n---\n' > "$T/b/.agents/skills/deploy/SKILL.md"
 bootstrap "$T/b"
 grep -q 'Use pnpm.' "$T/b/AGENTS.md" && pass "保留既有 AGENTS.md 內容" || fail "既有內容遺失"
+"$T/b/.agents/doctor.sh" "$T/b" | grep 'Project 區塊還有' >/dev/null && pass "補上待填寫的 Project 區塊" || fail "既有 AGENTS.md 沒有補上 Project 區塊"
+cp -R "$T/b" "$T/b0"; bootstrap "$T/b"; diff -r "$T/b0" "$T/b" >/dev/null && pass "既有專案重複執行不會產生變更" || fail "既有專案第二次執行產生了變更"
+awk '/ai-workflow:project:start/{p=1} !p{print} /ai-workflow:project:end/{p=0}' "$T/b/AGENTS.md" > "$T/b0/AGENTS.md"
+"$T/b0/.agents/doctor.sh" "$T/b0" | grep '沒有 Project 區塊' >/dev/null && pass "doctor 抓到缺少 Project 區塊" || fail "doctor 沒抓到缺少 Project 區塊"
 [ "$(head -1 "$T/b/CLAUDE.md")" = "@AGENTS.md" ] && grep -q 'Claude notes' "$T/b/CLAUDE.md" && pass "CLAUDE.md 加入匯入並保留內容" || fail "CLAUDE.md 處理錯誤"
 python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["theme"]=="dark" and d["context"]["fileName"][0]=="AGENTS.md" and "contextFileName" not in d' "$T/b/.gemini/settings.json" \
   && pass "Gemini 設定合併正確" || fail "Gemini 設定合併錯誤"

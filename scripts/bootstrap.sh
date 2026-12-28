@@ -57,6 +57,15 @@ upsert_block() {
   return 0
 }
 
+append_project_block() {
+  local file="$1" block
+  block="$(awk '/^<!-- ai-workflow:project:start -->$/{p=1} p{print} /^<!-- ai-workflow:project:end -->$/{p=0}' "$TEMPLATE/AGENTS.md")"
+  if grep -q 'Involvement default:' "$file"; then
+    block="$(printf '%s\n' "$block" | grep -v 'Involvement default:')"
+  fi
+  [ "$DRY_RUN" = 1 ] || printf '\n%s\n' "$block" >> "$file"
+}
+
 copy_if_missing() {
   local rel="$1"
   if [ -e "$TARGET/$rel" ]; then
@@ -74,6 +83,10 @@ if [ ! -e "$TARGET/AGENTS.md" ]; then
   act "新增：AGENTS.md"
   run cp "$TEMPLATE/AGENTS.md" "$TARGET/AGENTS.md"
 else
+  if ! grep -qE '<!-- ai-workflow:(project|core):start -->' "$TARGET/AGENTS.md"; then
+    act "新增：AGENTS.md 的 Project 區塊（待填寫）"
+    append_project_block "$TARGET/AGENTS.md"
+  fi
   if upsert_block "$TARGET/AGENTS.md" core "$TEMPLATE/AGENTS.md"; then
     act "更新：AGENTS.md 的共用規則區塊（ai-workflow:core）"
   else
