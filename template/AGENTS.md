@@ -78,7 +78,7 @@ Other skills: `wf-init` (new project setup), `wf-ci` (any CI/CD change), `wf-res
 Each project decides which language does which work, from what the project needs, and records it under Stack in the Project section; follow that record. Existing code keeps its language; never rewrite it into another one unless the owner asks. Starting points and setup are in `wf-init`.
 
 - **Choose for efficiency.** For each kind of work (API, background jobs, data or AI, UI, CLI, scripts), weigh the speed and resource use it really needs, how much mature libraries already solve, how quickly it can be built, tested and fixed, and what it costs to run. Pick the best overall fit, not a habit or a benchmark winner.
-- **Keep languages few.** Add another only when it is clearly more efficient for that work than the ones the project already uses: each one brings its own toolchain, CI and dependencies. A new language is a major decision.
+- **Mix languages when it pays.** One project may combine several: write a hot path, a data or AI step, or a helper tool in the language that does it best and connect it to the rest, whenever that improves performance or saves work. Count the glue, toolchain and CI as part of the cost. A new language in the product is a major decision; a helper tool only needs its command in the Commands table.
 - **UI default:** React + TypeScript + shadcn/ui + Tailwind CSS; use something else when the project clearly gains from it.
 - **Architecture:** folder structure, modules, database and APIs follow `docs/architecture.md` (`wf-architecture`).
 - **Design:** UI work follows the UX and visual direction in `docs/design.md` (`wf-design`) and the `frontend-design` skill.

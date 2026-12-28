@@ -44,6 +44,6 @@ Goal: a runnable skeleton in the languages that fit this project, with commands,
 
 ## Rules
 
-- Start with the fewest languages that do the job well; a second one needs a reason written in 決策紀錄 of `docs/architecture.md`.
+- Combining languages is fine; write what each one is for and why in 決策紀錄 of `docs/architecture.md`, and how the parts connect (see Code architecture in `wf-architecture`).
 - Commit lockfiles; do not commit generated build output.
 - No sample business features: the skeleton only proves that every command works.
