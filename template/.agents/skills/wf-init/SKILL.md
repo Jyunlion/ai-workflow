@@ -10,7 +10,7 @@ Goal: a runnable skeleton in the languages that fit this project, with commands,
 ## Steps
 
 1. **Understand** — From the owner's description and the repo, write down in a few lines: what the product is, who uses it, and which parts it needs (web, API, desktop, mobile, TUI, CLI, workers). If the repo already has code, follow its existing stack and skip step 4 for those parts.
-2. **Choose the stack** by the Tech stack rules in `AGENTS.md`. For each kind of work compare two or three realistic options in one line each, pick one, and record it as a major decision. An owner's choice always wins. These are starting points, not limits:
+2. **Choose the stack** by the Tech stack rules in `AGENTS.md`. For each kind of work compare two or three realistic options in one line each, pick one, and record it with its reason as a major decision and in 決策紀錄 of `docs/architecture.md`. An owner's choice always wins. These are starting points, not limits:
 
    | Work | Usually efficient | When, and what else |
    |------|-------------------|----------------|
@@ -20,14 +20,14 @@ Goal: a runnable skeleton in the languages that fit this project, with commands,
    | | Rust | CPU-heavy work, tight memory or latency limits |
    | Data processing, AI, automation | Python | almost always, for its libraries |
    | Low-level, embedded, WASM | Rust | default; C or C++ if the platform requires it |
-   | CLI | Go or Rust for a single binary | tools handed to other people; for internal ones use the project's main language; follow clig.dev |
+   | CLI | Go or Rust | one binary to hand to other people; internal tools may use the project's main language; follow clig.dev |
    | Web UI | React + TypeScript + Vite + Tailwind CSS + shadcn/ui | default; a server-rendered framework (e.g. Next.js, Astro) when search ranking or mostly static content matters |
    | Desktop | Tauri or Wails with the React UI above | default; native toolkits for deep system integration |
    | Mobile | React Native, Flutter or Tauri | default; Swift or Kotlin when the app depends heavily on native features |
    | Terminal UI | Bubble Tea (Go), Ratatui (Rust), Textual (Python) | match the language of the code behind it |
 
    If speed decides between two options and you cannot tell from published facts, time a small prototype of the critical path instead of guessing.
-3. **Architecture** — run `wf-architecture` to write `docs/architecture.md`: folder tree, modules and dependency direction, database and API conventions. The scaffold follows it.
+3. **Architecture** — run `wf-architecture` to write `docs/architecture.md`: folder tree, modules and dependency direction, how parts in different languages connect, database and API conventions. The scaffold follows it.
 4. **Scaffold** with each ecosystem's official generator, latest stable versions:
    - Go: `go mod init <module>`, `cmd/<app>/main.go`, packages under `internal/`.
    - Rust: `cargo new` (workspace if several crates).
@@ -44,6 +44,5 @@ Goal: a runnable skeleton in the languages that fit this project, with commands,
 
 ## Rules
 
-- Combining languages is fine; write what each one is for and why in 決策紀錄 of `docs/architecture.md`, and how the parts connect (see Code architecture in `wf-architecture`).
 - Commit lockfiles; do not commit generated build output.
 - No sample business features: the skeleton only proves that every command works.

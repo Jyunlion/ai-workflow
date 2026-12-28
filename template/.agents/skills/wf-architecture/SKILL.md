@@ -22,7 +22,7 @@ Goal: code that stays easy to find, change and run in parallel by several agents
 ### Folder structure
 
 - Organize by feature or domain, not by technical layer: top-level folders say what the product does (`orders/`, `billing/`), not the framework (`controllers/`, `models/`).
-- Repository root: one folder per part (`frontend/`, `backend/`, further services or workers named after what they do), `docs/`, migrations in one place (e.g. `backend/migrations/`), deploy files where their tools expect them.
+- Repository root: one folder per part (`frontend/`, `backend/`, further services or workers named after what they do), helper tools in `tools/<name>/`, `docs/`, migrations in one place (e.g. `backend/migrations/`), deploy files where their tools expect them.
 - Go (go.dev "Organizing a Go module"): thin `cmd/<app>/main.go` that only wires dependencies; code in domain packages under `internal/`; `pkg/` only for code meant for other modules. Short, lowercase, singular package names without stutter; no `util`, `common`, `helpers` or `misc` packages. `golang-standards/project-layout` is not an official standard; do not copy it wholesale.
 - Rust (Cargo layout): logic in `src/lib.rs` and its modules, a thin `src/main.rs`, extra binaries in `src/bin/`, integration tests in `tests/`; a workspace with `crates/<name>` once there are several crates.
 - React (Bulletproof React): `src/app/` (routes, providers), `src/features/<feature>/` (that feature's components, API calls, hooks, types), `src/components/ui/` (shadcn/ui), `src/lib/` (shared code). Imports flow shared → features → app; features never import each other's internals. Colocate tests with the code they cover.
@@ -32,7 +32,7 @@ Goal: code that stays easy to find, change and run in parallel by several agents
 
 ### Code architecture
 
-- Modular monolith first: one deployable backend with clear module boundaries; split out a service only for a concrete reason (independent scaling, separate ownership, different release cadence).
+- Modular monolith first: one deployable backend with clear module boundaries; split out a service only for a concrete reason (independent scaling, separate ownership, different release cadence, work that needs another language).
 - Dependencies point inward: domain logic never imports HTTP, database or framework packages; handlers and storage adapters depend on it. Add only the abstraction you need: in Go, small interfaces defined where they are used.
 - Each module owns its data and exposes a small API; no module reads another module's tables or internals.
 - Parts in different languages meet only at an explicit contract, never through shared tables. Use the simplest link that is fast enough: a CLI with JSON or files for tools and batch steps, an HTTP API with OpenAPI or a queue for services, and an in-process link (WASM, native extension) only when a measured hot path cannot afford the call. Generate types from the contract instead of writing them twice, and test the link itself.

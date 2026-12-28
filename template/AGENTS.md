@@ -54,7 +54,7 @@ Default is **Autonomous (全授權)**. Do not ask the owner which mode to use.
 
 In Autonomous and Autopilot modes, do not wait at these: implement up to that point (code, migration files, config, mocks), skip the action itself, and list it under 「需要你執行或核准」 in the briefing and PR. Work blocked by one goes in a draft PR that stays unmerged; continue with other work.
 
-Everything else, including installing packages, opening PRs and merging into `develop` (which updates staging), needs no approval. Rule conflicts (e.g. a need no allowed tool covers): prefer a compliant alternative; if none exists, proceed and record it as a major decision.
+Everything else, including installing packages, opening PRs and merging into `develop` (which updates staging), needs no approval. When rules conflict with a need, prefer a compliant alternative; if none exists, proceed and record it as a major decision.
 
 ## Workflow
 
@@ -62,7 +62,7 @@ Default loop for any non-trivial change: **Explore → Tidy docs → Plan → Im
 
 1. **Explore** — read the relevant code, tests and docs first. Do not guess at APIs; open the file.
 2. **Tidy docs** — `wf-docs` mode A: verify and condense the docs the task relies on.
-3. **Plan** — `wf-plan` for new features, changes touching more than ~3 files, schema/API changes or anything ambiguous; it runs `wf-design` when the task touches any UI and `wf-architecture` when it changes structure, schema or APIs. Involved mode stops here for approval.
+3. **Plan** — `wf-plan` for new features, changes touching more than ~3 files, schema/API changes or anything ambiguous; it runs `wf-design` when the task touches any UI and `wf-architecture` when it changes structure, schema or APIs or adds a language. Involved mode stops here for approval.
 4. **Implement** — small, focused steps following existing patterns. No unrelated refactors or drive-by reformatting.
 5. **Verify** — `wf-verify`: the checks related to the change; CI on the PR runs the full suite. Never claim something works without running it.
 6. **Review** — `wf-review` on your own diff.
