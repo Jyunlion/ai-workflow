@@ -154,7 +154,7 @@ cd ~/ai-workflow && git pull && ./scripts/bootstrap.sh /path/to/your-project
 ```
 
 ```bash
-~/ai-workflow/scripts/test.sh   # 套件本身的端對端測試（CI 會在 Linux 與 macOS 執行）
+~/ai-workflow/scripts/test.sh   # 套件本身的端對端測試（CI 每次在 Linux 執行；macOS 只在 scripts/ 或 CI 設定有改時與每週一執行）
 ```
 
 ## 第三方內容
