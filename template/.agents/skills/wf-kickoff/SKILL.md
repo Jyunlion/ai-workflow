@@ -38,7 +38,7 @@ Ask about the big picture only, in the owner's words rather than technical terms
 |------|----------------|
 | Users | who uses it; only the owner, a team, or the public; rough scale |
 | Core task | the one thing the first version must do well |
-| Scope | which features come first, and what it will not do |
+| Scope | which features come first, which wait until later, and what it should never do |
 | Usage | where and when it is used; phone, computer or both; web, app or other |
 | Accounts | sign-in or not; different roles or not |
 | Data | what it stores, whether that is personal or sensitive, shared or private |
@@ -72,7 +72,10 @@ Ask about the big picture only, in the owner's words rather than technical terms
 ## 第一版
 - 核心流程：<唯一一條要先做好的流程>
 - 包含：...
-- 不做：...
+- 第一版先不做：<第一版完成後可以再做>
+
+## 不要做
+- <擁有者明確排除、之後也不做的事；沒有就寫「無」>
 
 ## 選擇結果
 | 項目 | 選擇 | 來源 |

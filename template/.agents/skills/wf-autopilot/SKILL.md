@@ -46,7 +46,10 @@ On 「繼續自主開發」 (from the owner or a scheduled task), read `docs/aut
    - gaps against the UX rules in `docs/design.md`, accessibility, docs and onboarding.
 3. **Write each idea as a requirement** in `docs/autopilot.md`: category, user story (身為…我想要…以便…), acceptance criteria, out of scope, value, effort.
 4. **Prioritize** within each category: broken build or data-loss bugs > security > the owner's priority direction > core-journey features, the first version in `docs/product.md` before anything later > other features > UX/performance > maintainability. Alternate features with optimizations; never spend more than two items in a row on refactoring or docs alone.
-5. **Stay within `docs/product.md`.** Removing or substantially changing existing user-facing behavior, changing the product direction, or rewriting existing code in another language or framework goes under 「提案（未實作）」 instead of being built. Adding a part or tool in another language is allowed (Tech stack in `AGENTS.md`).
+5. **Look anywhere, build within the direction.** Ideas may come from outside `docs/product.md`; what you do with them depends on what they change:
+   - Same users and same problem: build it. Items under 「第一版先不做」 can be built once the first version works; items under 「不要做」 never.
+   - Different users or a different problem, removing or substantially changing existing user-facing behavior, or rewriting existing code in another language or framework: write it under 「提案（未實作）」 with the evidence and impact, and do not build it. When the owner accepts one that changes the direction, update `docs/product.md` first.
+   Adding a part or tool in another language is allowed (Tech stack in `AGENTS.md`).
 
 Ideation runs alongside development: keep building while you refill the list. Never leave a category idle while a user-testing round or research is still running: fill it right away from the faster sources (code gaps, measured performance, security, UX gaps), and re-prioritize when that feedback arrives.
 
