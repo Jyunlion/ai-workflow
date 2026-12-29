@@ -5,7 +5,7 @@ description: Settle a project's direction with the owner once, before any design
 
 # Kickoff
 
-Goal: the owner chooses the direction by looking at concrete options, at the one moment when changing it costs nothing. After this, work continues without questions.
+Goal: the owner chooses the direction by looking at concrete options, before anything is built on it. After this, work continues without questions.
 
 ## When
 
@@ -23,7 +23,7 @@ Goal: the owner chooses the direction by looking at concrete options, at the one
 3. **Round 2: questionnaire.** Follow directly with every area below that applies to the chosen direction, typically 8–15 questions. When round 1 has an obvious answer, send both rounds together.
 4. **Record** the result in `docs/product.md` (template below) and list the file in `docs/README.md`. In a new project it ships with the skeleton from `wf-init`; otherwise ship it with `wf-ship` as a docs-only change.
 5. **Continue without asking.** Decide everything else yourself from `docs/product.md`. Only the always-ask items in `AGENTS.md`, and the approvals of Involved mode if the owner chose it, still stop for the owner.
-6. **Build the first version as one core journey** that really works, before anything else. As soon as it runs, tell the owner in one or two lines how to try it and that this is the cheapest time to change direction. Do not wait for a reply.
+6. **Build the first version as one core journey** that really works, before other features. As soon as it runs, tell the owner in one or two lines how to try it, and that a change of direction is still cheap before more is built. Do not wait for a reply.
 
 ## Illustrations
 

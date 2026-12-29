@@ -30,12 +30,12 @@ On 「繼續自主開發」 (from the owner or a scheduled task), read `docs/aut
 
 - File missing, or 狀態 is 已結束: reply in one zh-TW line that no autopilot run is active and do nothing else. A scheduled resume must never restart a finished run.
 - 狀態 is 等待上線: check the release PR. If it is merged, finish `wf-release` step 7, then end the run (see Stop). If not, and `wf-release` step 6 lets you merge it, do that and finish; otherwise reply in one line that you are waiting for the owner to merge it, with its link, and do nothing else.
-- 狀態 is 執行中: run Start steps 3 and 5, check the integration branch, the open batch PR and the branch of every 「進行中」 and 「待整合」 item, and continue the work loop. If the run was interrupted (none of your agents is still running), first smoke-test the latest `develop` (build it and walk one core journey in the running app); fix a break before any other work.
+- 狀態 is 執行中: run Start steps 2, 3 and 5, check the integration branch, the open batch PR and the branch of every 「進行中」 and 「待整合」 item, and continue the work loop. If the run was interrupted (none of your agents is still running), first smoke-test the latest `develop` (build it and walk one core journey in the running app); fix a break before any other work.
 - A new 「開始自主開發」 after 已結束 starts a new run: set 狀態 back to 執行中.
 
 ## Ideate (whenever fewer than 3 items are waiting, or a category has none waiting)
 
-1. **Users** — findings you accept in `wf-usertest` rounds (Work loop step 8) become requirements. Until the app can run, write down who uses the product and their key journeys, and walk them through the code and tests instead.
+1. **Users** — findings you accept in `wf-usertest` rounds (Work loop step 8) become requirements. Until the app can run, walk the users and journeys in `docs/product.md` through the code and tests instead.
 2. **Gather ideas** from:
    - open findings in `docs/user-feedback.md`;
    - `docs/research-updates.md` suggestions and other research docs; run `wf-research` if it has nothing recent;
