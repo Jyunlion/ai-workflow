@@ -34,6 +34,10 @@ Goal: every interface starts from a deliberate, project-specific direction for h
 
 Every project starts here and refines them in `docs/design.md`.
 
+- **Intuitive first use:** a first-time user completes the main task without reading any help. The rules below serve this goal; when they pull apart, choose what passes it.
+- **Controls next to what they affect:** put an action on or beside the item it changes, and arrange controls in the same order and direction as the things they control, so nobody has to guess what a control will change.
+- **Direct manipulation:** let users act on the content itself (edit in place, drag to reorder, resize) instead of through a separate form or settings page, when the change is small and easy to undo. Every drag also works with a click or tap and with the keyboard (WCAG 2.2, 2.5.7).
+- **Visible results:** show the effect of a change at once and where the user is looking: a live preview for a color, an updated total for a quantity. If the server can still refuse it, show the change as pending and roll back with an explanation.
 - **System status:** responses under 0.1 s feel instant; after about 1 s show a spinner or skeleton; beyond about 10 s show progress and a way to cancel (NN/g response-time limits).
 - **No blank screens:** every data view designs loading, empty (say why and offer the next action), error (what happened, how to fix, retry) and success states, each in a sentence or two.
 - **User control:** prefer undo for destructive actions; confirm only when undo is impossible, naming the object and the consequence, with no default "yes"; require typing the name for severe, irreversible actions.
