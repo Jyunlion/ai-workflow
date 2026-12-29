@@ -21,7 +21,7 @@ Two roles:
 
 ## Steps
 
-1. **Personas.** Read `docs/user-feedback.md`. If it has no personas, derive 2–4 from the product vision (`docs/autopilot.md` 產品願景 or `README.md`): role-based name (e.g. 「第一次使用的小店老闆」), goals, tech comfort, context (device, time pressure, environment), what frustrates them. Always include one first-time, low-tech user. Pick the persona least recently used.
+1. **Personas.** Read `docs/user-feedback.md`. If it has no personas, derive 2–4 from `docs/product.md` (or `README.md` if it is missing): role-based name (e.g. 「第一次使用的小店老闆」), goals, tech comfort, context (device, time pressure, environment), what frustrates them. Always include one first-time, low-tech user. Pick the persona least recently used.
 2. **Start the app** from the latest `develop` (or use staging) with test data. Never production, real payments, real emails or messages, or real credentials (always-ask items in `AGENTS.md`).
 3. **User session.** The User picks 2–4 realistic goals for this persona (things they would want to get done, not a feature checklist) and pursues each end to end:
    - web and desktop UI: drive a real browser (e.g. Playwright) and look at screenshots; check a phone-size viewport too;

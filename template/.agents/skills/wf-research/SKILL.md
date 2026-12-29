@@ -9,7 +9,7 @@ Goal: a steady, sourced stream of product ideas that Autopilot and the owner can
 
 ## Steps
 
-1. **Context** — read `docs/README.md`, the product vision (`docs/autopilot.md` 產品願景, or `README.md`), and earlier entries in `docs/research-updates.md`. Note which earlier suggestions were built (check `docs/autopilot.md` and merged PRs) so you do not repeat them.
+1. **Context** — read `docs/README.md`, the product direction (`docs/product.md`, or `README.md` if it is missing), and earlier entries in `docs/research-updates.md`. Note which earlier suggestions were built (check `docs/autopilot.md` and merged PRs) so you do not repeat them.
 2. **Research on the web.** This needs network access; if you have none, say so in one zh-TW line and stop. Cover:
    - competitors and comparable products: new features, pricing, changelogs and launches;
    - user feedback: reviews, app stores, forums, social posts about this product or its competitors;

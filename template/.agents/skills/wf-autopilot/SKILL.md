@@ -5,7 +5,7 @@ description: Develop the project continuously without asking the owner - invent 
 
 # Autopilot
 
-Goal: the owner only says start and stop. You act as product owner and engineer: decide what the product needs, write the requirements, build them, and keep `develop` (staging) working at all times.
+Goal: after the kickoff, the owner only says start and stop. You act as product owner and engineer: decide what the product needs, write the requirements, build them, and keep `develop` (staging) working at all times.
 
 Autopilot follows every Autonomous rule in `AGENTS.md` (never ask; follow your recommendation and record major decisions; always-ask items are implemented up to the action and listed for the owner), plus the rules below.
 
@@ -14,7 +14,7 @@ Autopilot follows every Autonomous rule in `AGENTS.md` (never ask; follow your r
 Only 「開始自主開發」 starts a run. If the owner just mentions 「自主開發」 or 「autopilot」, answer them, and tell them that phrase if they seem to want a run.
 
 1. Read `AGENTS.md`, `docs/README.md` and every doc it lists, and skim the code. Build and run the app if it can run locally.
-2. If nothing in the repo or the start message says what the product is for, ask that one question and nothing else. Otherwise never ask.
+2. If `docs/product.md` is missing, run `wf-kickoff` and wait for the owner's answers before going on. From then on, never ask.
 3. `git fetch`; make sure `develop` exists and contains the latest `main` (see Git in `AGENTS.md`).
 4. Create or update `docs/autopilot.md` from the template in `references/autopilot-template.md`. Set 狀態 to 執行中. Record any priority direction from the start message under 優先方向. Define 3–6 categories that fit this project (e.g. 使用者端、合作方端、金流、日常操作、後台與基礎設施) unless the file already has them; the owner may edit them.
 5. **Schedules.** If your environment can create recurring scheduled tasks (e.g. Claude Code cloud), make sure exactly one of each exists and record them under 排程:
@@ -22,7 +22,7 @@ Only 「開始自主開發」 starts a run. If the owner just mentions 「自主
    - weekly research: see `wf-research`.
    Reuse recorded ones that still exist. If your environment cannot schedule, write 「無」.
 6. If the project has no application code yet (the Project section of `AGENTS.md` is still TODO), the first item is `wf-init`: run it alone and merge it before any parallel work.
-7. Tell the owner in 2–3 zh-TW lines what you understood the product to be and the first items per category, then start without waiting.
+7. Tell the owner in 2–3 zh-TW lines what you understood the product to be and the first items per category, then start without waiting for a reply.
 
 ## Resume
 
@@ -45,8 +45,8 @@ On 「繼續自主開發」 (from the owner or a scheduled task), read `docs/aut
    - security: dependency audit, input validation, auth gaps;
    - gaps against the UX rules in `docs/design.md`, accessibility, docs and onboarding.
 3. **Write each idea as a requirement** in `docs/autopilot.md`: category, user story (身為…我想要…以便…), acceptance criteria, out of scope, value, effort.
-4. **Prioritize** within each category: broken build or data-loss bugs > security > the owner's priority direction > core-journey features > other features > UX/performance > maintainability. Alternate features with optimizations; never spend more than two items in a row on refactoring or docs alone.
-5. **Stay within the product vision.** Removing or substantially changing existing user-facing behavior, changing the product direction, or rewriting existing code in another language or framework goes under 「提案（未實作）」 instead of being built. Adding a part or tool in another language is allowed (Tech stack in `AGENTS.md`).
+4. **Prioritize** within each category: broken build or data-loss bugs > security > the owner's priority direction > core-journey features, the first version in `docs/product.md` before anything later > other features > UX/performance > maintainability. Alternate features with optimizations; never spend more than two items in a row on refactoring or docs alone.
+5. **Stay within `docs/product.md`.** Removing or substantially changing existing user-facing behavior, changing the product direction, or rewriting existing code in another language or framework goes under 「提案（未實作）」 instead of being built. Adding a part or tool in another language is allowed (Tech stack in `AGENTS.md`).
 
 Ideation runs alongside development: keep building while you refill the list. Never leave a category idle while a user-testing round or research is still running: fill it right away from the faster sources (code gaps, measured performance, security, UX gaps), and re-prioritize when that feedback arrives.
 

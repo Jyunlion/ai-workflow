@@ -9,7 +9,7 @@ Goal: a runnable skeleton in the languages that fit this project, with commands,
 
 ## Steps
 
-1. **Understand** — From the owner's description and the repo, write down in a few lines: what the product is, who uses it, and which parts it needs (web, API, desktop, mobile, TUI, CLI, workers). If the repo already has code, follow its existing stack and skip step 4 for those parts.
+1. **Understand** — If the repo has no application code yet, run `wf-kickoff` first and wait for the owner's answers. From `docs/product.md`, or the code and docs of an existing repo, write down in a few lines which parts the product needs (web, API, desktop, mobile, TUI, CLI, workers). If the repo already has code, follow its existing stack and skip step 4 for those parts.
 2. **Choose the stack** by the Tech stack rules in `AGENTS.md`. For each kind of work compare two or three realistic options in one line each, pick one, and record it with its reason as a major decision and in 決策紀錄 of `docs/architecture.md`. An owner's choice always wins. These are starting points, not limits:
 
    | Work | Usually efficient | When, and what else |

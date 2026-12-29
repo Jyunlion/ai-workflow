@@ -36,6 +36,7 @@ AI 會依流程自動使用，不需要你指定。
 
 | Skill | 用途 |
 |-------|------|
+| `wf-kickoff` | 每個專案開頭問一次方向：提出 2～3 個方向並附畫面示意或情境，再用選擇題確認大方向，寫進 `docs/product.md` |
 | `wf-init` | 新專案初始化：選定技術、建立骨架、補完 Project 區塊、建立 `develop` 與 CI |
 | `wf-docs` | 計畫前整理精簡文件（模式 A）；每個項目完成時評估相關文件是否需要更新、整理或精簡（模式 B）；整理時，描述有對應的專有名詞就直接改用；維護 `docs/README.md` 索引 |
 | `wf-design` + `frontend-design` | 有介面時先大量參考外部資源，定出專案自己的使用體驗與視覺設計，讓第一次使用的人不看說明就能完成主要任務；實作時避免「AI 味」 |
@@ -60,7 +61,7 @@ GitHub「New repository」→「Repository template」選 `project-template` →
 
 > 這是一個 ___ 的專案，請幫我初始化
 
-AI 會用 `wf-init` 選定技術、建立專案骨架、補完 `AGENTS.md` 的 Project 區塊、建立 `develop` 與 CI。
+AI 會先用 `wf-kickoff` 請你選方向（可以直接回「照建議」），再用 `wf-init` 選定技術、建立專案骨架、補完 `AGENTS.md` 的 Project 區塊、建立 `develop` 與 CI。
 
 ### 2. 既有專案：導入工作流程
 
