@@ -48,7 +48,7 @@ Goal: a steady, sourced stream of product ideas that Autopilot and the owner can
 
    Use the categories from `docs/autopilot.md` when it has them.
 4. **Ship it** as a docs-only change with `wf-ship`: branch `docs/weekly-research-update`, PR into `develop`, merge (no CI, no deploy).
-5. **Report** the top findings and suggestions in 3–5 zh-TW lines, including the one or two strongest opportunities beyond the direction, if any. This informs the owner: do not ask for a decision or wait for one.
+5. **Report** the top findings and suggestions in 3–5 zh-TW lines, including the one or two strongest opportunities beyond the direction, counting the open proposals in `docs/autopilot.md`; skip those already reported unless something changed. This informs the owner: do not ask for a decision or wait for one.
 
 ## Weekly schedule
 
