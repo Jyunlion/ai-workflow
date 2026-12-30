@@ -7,7 +7,12 @@ description: Ship a finished change into develop - commit in zh-TW, open a PR, m
 
 Goal: clean, traceable history and a `develop` branch (staging) that always works. CI on the PR runs the full checks; locally you run only the checks related to the change.
 
-In Autopilot, an item agent does only steps 1, 2 and 4, pushes its branch and reports it; the coordinating session does the rest once per batch, as described in `wf-autopilot`. When you run several owner tasks in parallel, their subagents also do only steps 1, 2 and 4; you open one PR per task (tiny ones share one), let their CI runs overlap, and merge them one at a time.
+In Autopilot, an item agent does only steps 1, 2 and 4, pushes its branch and reports it; the coordinating session does the rest once per batch, as described in `wf-autopilot`.
+
+**Several owner tasks in parallel:** each subagent does only steps 1, 2 and 4, like an item agent, and updates no doc except its own plan. You then:
+- make each task's doc changes on its branch from the subagent's report (`wf-docs` mode B), and open one PR per task (tiny ones share one) so their CI runs overlap;
+- merge one at a time. After a merge, a remaining PR that touches the same files or depends on the merged change repeats steps 3–6; the others merge as they are;
+- report all tasks together, one section each. In Involved mode, write all plans before starting the subagents and get them approved together, and ask for approval of all briefings together.
 
 ## Steps
 
@@ -46,7 +51,7 @@ In Autopilot, an item agent does only steps 1, 2 and 4, pushes its branch and re
    - An Autopilot batch PR is merged with `--rebase` (REST: `merge_method=rebase`) to keep one commit per item. If the repository does not allow rebase merging, squash it and list the items in the commit body. If it conflicts with `develop` after it was pushed, rebase it under a new branch name and open a replacement PR.
    - If `gh pr` commands fail but the GitHub REST API works (e.g. GraphQL is blocked), do every PR step through `gh api`: create `repos/{owner}/{repo}/pulls` (`-f title= -f head= -f base= -F body=@file`), check `repos/{owner}/{repo}/commits/{sha}/check-runs`, merge with `-X PUT repos/{owner}/{repo}/pulls/{number}/merge -f merge_method=squash`.
    - Without any PR access: `git switch develop && git pull`, `git merge --squash <branch>`, commit with the same message, `git push`. For an Autopilot batch use `git merge --ff-only <integration branch>` instead, to keep one commit per item; if it refuses because `develop` moved, rebase the integration branch onto `develop` and run the full checks again first.
-7. **Delete the branch** — after confirming the merge landed on `develop`, delete it locally (`git branch -D <branch>`) and on the remote (`git push origin --delete <branch>`) if it still exists, then `git fetch --prune`. Only delete branches you created.
+7. **Delete the branch** — after confirming the merge landed on `develop`, remove its worktree if it has one (`git worktree remove <path>`; git refuses to delete a branch a worktree still uses), then delete it locally (`git branch -D <branch>`) and on the remote (`git push origin --delete <branch>`) if it still exists, then `git fetch --prune`. Only delete branches you created.
 8. **Report** to the owner in zh-TW: the merged PR link, that staging updates automatically (docs-only changes do not deploy), and that saying 「上線」 starts a release.
 
 ## Rules

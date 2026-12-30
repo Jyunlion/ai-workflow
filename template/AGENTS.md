@@ -62,7 +62,7 @@ Default loop for any non-trivial change: **Explore → Tidy docs → Plan → Im
 
 **Work in parallel by default.** The steps are ordered within one change, not across changes:
 
-- Several independent tasks from the owner, or one task with independent parts, run at the same time, each on its own branch and worktree (one subagent each when your tool has them).
+- Several independent tasks from the owner run at the same time, each on its own branch and worktree (one subagent each when your tool has them); so do independent parts of one task, which merge back into that task's branch. See `wf-ship` for how they land.
 - Send independent reads, searches and checks together in one go.
 - Run CI waits and long commands in the background; meanwhile start the next independent task or finish the docs. Come back and merge before you report done.
 - Keep in sequence: work on the same screen, schema changes, merges, and full test suites on one machine.
