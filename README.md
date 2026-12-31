@@ -34,6 +34,40 @@ AI 每次啟動會自動載入：專案的 `AGENTS.md`（Project 區塊由你或
 
 AI 會依流程自動使用，不需要你指定；只有 `wf-ui-check`、`wf-code-check`、`wf-usage`、`wf-release`、`wf-autopilot` 和 `wf-update` 是你要求時才執行。
 
+### 你說什麼，會執行哪個 skill
+
+意思相近就會觸發，不必一字不差。更多說法與寫法見[提示詞範例](docs/guide.md#三提示詞範例)。
+
+| 你說 | 執行的 skill |
+|------|--------------|
+| **開發** | |
+| 「這是一個 ___ 的專案，請幫我初始化」 | `wf-kickoff` → `wf-init` |
+| 「重新確認專案方向：…」 | `wf-kickoff` |
+| 「新增 ___ 功能」 | `wf-docs` → `wf-plan`（有介面加 `wf-design`，動到結構、資料表或 API 加 `wf-architecture`）→ 實作 → `wf-verify` → `wf-review` → `wf-docs` → `wf-explain` → `wf-ship` |
+| 「我要看計畫：新增 ___」 | 同上，計畫和交付說明完成後各停下來等你核准 |
+| 「先幫我規劃 ___，只寫計畫」 | `wf-docs` → `wf-plan`，寫完就停 |
+| 「把按鈕文字改成 ___」等小修改 | 直接改 → `wf-verify` → `wf-docs` → `wf-ship` |
+| 「上線」「發布」 | `wf-release` |
+| **自主開發** | |
+| 「開始自主開發」「繼續自主開發」 | `wf-autopilot`，還沒選過方向會先執行 `wf-kickoff` |
+| 「結束」「收尾」「先上線結束」「立刻停止」 | `wf-autopilot` 收尾；「先上線結束」再加 `wf-usertest` 與 `wf-release` |
+| **檢查，只回報不修改** | |
+| 「檢查畫面」「有沒有跑版」「檢查直覺性」 | `wf-ui-check` |
+| 「檢查程式碼」「完整檢查程式碼」「檢查資安」 | `wf-code-check` |
+| 「檢查用量」「檢查 AI 工作效率」 | `wf-usage` |
+| **單獨使用** | |
+| 「整理目前所有文件」「檢查文件和程式碼有沒有一致」 | `wf-docs` |
+| 「幫這個專案定設計方向」 | `wf-design` |
+| 「整理這個專案的架構」 | `wf-architecture` |
+| 「說明 ___ 的流程與商業邏輯」 | `wf-explain` |
+| 「幫我 review ___ 分支」 | `wf-review` |
+| 「幫我做一輪使用者測試」「試用看看」 | `wf-usertest` |
+| 「執行每週研究」 | `wf-research` |
+| 「幫我設定 CI 與部署」 | `wf-ci` |
+| 「更新 AI 工作流程」 | `wf-update` |
+
+### 各 skill 的用途
+
 | Skill | 用途 |
 |-------|------|
 | `wf-kickoff` | 每個新專案開頭問一次方向：提出 2～3 個方向並附畫面示意或情境，再用選擇題確認大方向，寫進 `docs/product.md` |
