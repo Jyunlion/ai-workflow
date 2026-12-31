@@ -13,7 +13,7 @@ Goal: a steady, sourced stream of product ideas that Autopilot and the owner can
 2. **Research on the web.** This needs network access; if you have none, say so in one zh-TW line and end this skill (an Autopilot run continues with its other sources). Cover:
    - competitors and comparable products: new features, pricing, changelogs and launches; and what people use when they have no such product (a spreadsheet, a chat group, paper);
    - user feedback: reviews, app stores, forums, social posts about this product or its competitors. Weigh what people did (paid, switched, built a workaround) above what they say they want, and say how many separate people said it and when: one post is one opinion;
-   - trends and technology: new versions or security advisories for the project's dependencies, platform changes;
+   - trends and technology: new versions or security advisories for the project's dependencies, platform changes; skills or open source that could now replace work this project does itself;
    - regulation, when the product touches payments, privacy, health or similar areas;
    - **other kinds of products:** describe the hardest open user problem without this product's own terms and search how unrelated products solved it. Keep an idea only if you can say what makes it work there and why that also holds here;
    - **beyond the chosen direction:** `docs/product.md` guides what gets built, not what you look at. Each time, look for other users, problems or approaches worth more than the current ones, and for evidence that the current direction is wrong. Start with the 「假設」 rows in `docs/product.md`: check the one that would change the most if wrong and has not been checked yet. If you find nothing convincing, say so instead of forcing an idea.
@@ -58,5 +58,5 @@ Set this up when the owner asks for weekly research or when Autopilot starts. If
 
 ## Rules
 
-- Suggestions are ideas, not commitments: Autopilot decides within the direction, and only the owner changes the direction.
+- Suggestions are ideas, not commitments: Autopilot decides within the direction, and only the owner changes who the product serves, the problem it solves and 「不要做」.
 - Never copy competitors' designs, text or brand; describe what users need instead.

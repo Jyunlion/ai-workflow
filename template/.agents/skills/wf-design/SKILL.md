@@ -9,7 +9,7 @@ Goal: every interface starts from a deliberate, project-specific direction for h
 
 ## Steps
 
-1. **Check existing direction.** If `docs/design.md` exists, read it. Follow it for this task (baseline UX rules it does not address still apply) and only extend it (new flows, screens, components): research just the new part, then go to step 7. Steps 2–6 in full, with the sources and template in `references/new-direction.md`, are for a project with no direction yet or no UX section. Rework it only when the owner asks or the task changes the product's audience or purpose.
+1. **Check existing direction.** If `docs/design.md` exists, read it. Follow it for this task (baseline UX rules it does not address still apply) and only extend it (new flows, screens, components): research just the new part, then go to step 7. Steps 2–6 in full, with the sources and template in `references/new-direction.md`, are for a project with no direction yet or no UX section. Change a part on your own when user testing, real feedback or a measurement shows it does not serve the users, and note why next to it. Rework the whole only when the owner asks or the task changes the product's audience or purpose.
 2. **Understand the content and needs.** From `docs/product.md`, the request, code and docs, write down in a few lines:
    - Product type and subject matter, target users, their main jobs, how often and under what pressure (time, stress, distraction), and context (desk, on the go, at a terminal).
    - The key tasks users come to do, as journeys from start to success.

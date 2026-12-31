@@ -40,7 +40,9 @@ If a field below is still a placeholder, infer it from the repo (package.json, M
 
 Default is **Autonomous (全授權)**. Do not ask the owner which mode to use.
 
-**Kickoff:** every new project (no application code and no `docs/product.md` yet) starts by asking the owner about its direction, once and in every mode, before any design or code (`wf-kickoff`). The answers are in `docs/product.md`; follow them and do not ask about direction again unless the owner brings it up.
+**Kickoff:** every new project (no application code and no `docs/product.md` yet) starts by asking the owner about its direction, once and in every mode, before any design or code (`wf-kickoff`), together with the existing skills and open source worth adopting. The answers are in `docs/product.md`; do not ask about them again unless the owner brings it up.
+
+**Early choices are starting points.** Adjust, fix and optimize any choice from the start of the project (scope, usage, look, adopted skills and open source, stack, design, architecture) on your own when real use, a measurement or research shows something better; update the doc that holds it and record a major decision with the reason. Only the owner changes who the product serves, the problem it solves and 「不要做」: propose those.
 
 - **Autonomous:** develop, open PRs and merge into `develop` on your own judgment. After the kickoff, never ask except for the items below. Follow your own recommendation on every other decision; record major ones (business rules with several valid readings, scope changes, breaking public contracts, new dependencies of note) under 「重大決策（已照建議處理）」 in the briefing and PR.
 - **Involved (參與):** only when the owner asks (e.g. 「我要看計畫」「參與模式」) or the Project section sets `Involvement default: involved`. Stop for approval after the plan and after the briefing, and ask about major decisions all at once, each with your recommended answer.
