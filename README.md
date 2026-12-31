@@ -18,7 +18,7 @@
 | 原則 | 做法 |
 |------|------|
 | **單一事實來源** | 所有 AI 共用規則只寫在 `AGENTS.md`（跨工具標準），各工具的專屬檔案只「指向」它 |
-| **共用技能** | 只在特定時候需要的流程封裝成 [Agent Skills](https://agentskills.io)（`SKILL.md` 開放標準），放在 `.agents/skills/`，平常只載入名稱與描述；只有第一次建立文件才用得到的範本與來源清單放在 `references/`，需要時才讀 |
+| **共用技能** | 只在特定時候需要的流程封裝成 [Agent Skills](https://agentskills.io)（`SKILL.md` 開放標準），放在 `.agents/skills/`，平常只載入名稱與描述；只有部分情況才用得到的範本與清單放在 `references/`，需要時才讀 |
 | **可更新** | 共用規則包在 `ai-workflow:core` 標記區塊中，說「更新 AI 工作流程」就能更新，不會動到你寫的專案內容 |
 
 | 工具 | 專案指令 | Skills |
@@ -32,7 +32,7 @@ AI 每次啟動會自動載入：專案的 `AGENTS.md`（Project 區塊由你或
 
 ## Skills
 
-AI 會依流程自動使用，不需要你指定；只有 `wf-ui-check`、`wf-code-check` 和 `wf-usage` 是你要求時才執行。
+AI 會依流程自動使用，不需要你指定；只有 `wf-ui-check`、`wf-code-check`、`wf-usage`、`wf-release`、`wf-autopilot` 和 `wf-update` 是你要求時才執行。
 
 | Skill | 用途 |
 |-------|------|
@@ -92,6 +92,7 @@ CLAUDE.md                 # @AGENTS.md
 .gemini/settings.json     # 讓 Gemini CLI 讀 AGENTS.md
 .agents/skills/           # wf-* 工作流程 skills 與 frontend-design（+ 你自己的 skills）
 .agents/doctor.sh         # 設定檢查
+.agents/.ai-workflow-version  # 目前同步到的版本，更新時用來比對，不要刪
 .claude/skills/           # 符號連結到 .agents/skills
 docs/README.md            # 文件索引
 docs/plans/               # AI 寫的實作計畫（繁中）
@@ -141,12 +142,18 @@ cd ~/ai-workflow && git pull && ./scripts/bootstrap.sh /path/to/your-project
 
 | 想做的事 | 做法 |
 |---------|------|
-| 修改所有專案共用的規則 | 改 `template/AGENTS.md` 的 core 區塊或 `template/.agents/skills/`，推上去後在各專案對 AI 說「更新 AI 工作流程」 |
+| 修改所有專案共用的規則 | 改 `template/AGENTS.md` 的 core 區塊或 `template/.agents/skills/`，推上去後先同步 `project-template`（見下方），再到各專案對 AI 說「更新 AI 工作流程」 |
 | 修改個人全域預設 | 改 `global/global-rules.md`，再執行 `install-global.sh` |
 | 只改某個專案的規則 | 直接改該專案 `AGENTS.md` 的 Project 區塊 |
 | 新增專案專屬 skill | 建立 `.agents/skills/<名稱>/SKILL.md`（名稱只能用小寫英數與 `-`，不要用 `wf-` 開頭或 `frontend-design`，更新時會被覆蓋；內容用英文），再連結到 `.claude/skills/` 給 Claude Code（可以請 AI 做，或重跑 `bootstrap.sh` 自動連結） |
 
-也可以直接請 AI 代勞，例如在本 repo 中說：「在共用規則加一條：所有 API 都要有 rate limit」。
+**同步 `project-template`**：它不會自動更新，沒同步的話，新專案拿到的還是舊規則。兩個 repo 放在同一層資料夾，在 `project-template` 裡執行後 commit 並推上 `main`（`CLAUDE.md`、Project 區塊與 `docs/` 有改時要自己對照）：
+
+```bash
+../ai-workflow/scripts/bootstrap.sh .
+```
+
+也可以直接請 AI 代勞，例如在本 repo 中說：「在共用規則加一條：所有 API 都要有 rate limit，並同步 project-template」。
 
 **Windows**：請用 Git Bash 執行。無法建立符號連結時，bootstrap 會自動改用複製模式（也可手動加 `--copy`）；複製模式下只修改 `.agents/skills/`，改完重跑 bootstrap 同步。
 
@@ -157,7 +164,7 @@ cd ~/ai-workflow && git pull && ./scripts/bootstrap.sh /path/to/your-project
 ```
 
 ```bash
-~/ai-workflow/scripts/test.sh   # 套件本身的端對端測試（CI 每次在 Linux 執行；macOS 只在 scripts/ 或 CI 設定有改時與每週一執行）
+~/ai-workflow/scripts/test.sh   # 套件本身的端對端測試（CI 在 Linux 執行，只改 README 或 docs/ 時不跑；macOS 只在 scripts/ 或 CI 設定有改時與每週一執行）
 ```
 
 ## 第三方內容

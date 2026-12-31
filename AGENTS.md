@@ -19,4 +19,5 @@ The owner's shared AI coding workflow kit, applied to other repositories; not an
 - Everything must stay idempotent: running bootstrap twice produces no changes.
 - Never overwrite user content outside `ai-workflow:*` marker blocks.
 - When changing `template/`, `global/` or scripts, update `README.md` / `docs/guide.md` and extend `scripts/test.sh`.
+- Work directly on `main`; this repo and `project-template` have no `develop`. After pushing a change to `template/` or `scripts/`, sync `project-template` (see 自訂與維護 in `README.md`), or new projects get the old rules.
 - Commits: Conventional Commits with zh-TW subject, e.g. `feat(skills): 新增 debug skill`.
