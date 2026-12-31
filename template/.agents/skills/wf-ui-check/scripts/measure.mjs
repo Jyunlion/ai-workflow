@@ -2,6 +2,7 @@
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { hoverShift, pressControls, tabThrough } from './probe.mjs';
 
 const usage = `Usage: node measure.mjs --base <url> --out <dir> [options] <path>...
 
@@ -9,14 +10,17 @@ const usage = `Usage: node measure.mjs --base <url> --out <dir> [options] <path>
   --widths <list>   comma-separated widths (default 360,768,1280 plus both sides of each CSS breakpoint)
   --wait <selector> element that shows the page is ready
   --no-webkit       skip the Safari engine
+  --no-press        do not click the controls (writes are always blocked: only GET requests go out)
+  --max <n>         most controls to click, tab to and hover per page (default 40)
 
 Run it from a directory where "playwright" and "axe-core" are installed.`;
 
-const options = { paths: [], webkit: true };
+const options = { paths: [], webkit: true, press: true, max: 40 };
 const args = process.argv.slice(2);
 while (args.length) {
   const arg = args.shift();
   if (arg === '--no-webkit') options.webkit = false;
+  else if (arg === '--no-press') options.press = false;
   else if (arg === '--help') { console.log(usage); process.exit(0); }
   else if (arg.startsWith('--')) options[arg.slice(2)] = args.shift();
   else options.paths.push(arg);
@@ -74,7 +78,7 @@ const inspect = (touch) => {
   const css = (el) => styles.get(el) ?? styles.set(el, getComputedStyle(el)).get(el);
   const name = (el) => {
     const base = el.tagName.toLowerCase() + (el.id ? `#${el.id}` : '') + [...el.classList].slice(0, 3).map((c) => `.${c}`).join('');
-    const text = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('placeholder') || '').trim().replace(/\s+/g, ' ').slice(0, 30);
+    const text = (el.innerText || el.getAttribute('aria-label') || el.getAttribute('placeholder') || el.getAttribute('alt') || el.getAttribute('src')?.split('/').pop() || '').trim().replace(/\s+/g, ' ').slice(0, 30);
     return text ? `${base} "${text}"` : base;
   };
   const add = (type, el, detail) => {
@@ -151,21 +155,108 @@ const inspect = (touch) => {
     if (times > gaps.length / 2 && gaps.some((g) => Math.abs(g - usual) > 1)) add('spacing', parent, `gaps between children are ${gaps.join(', ')}px; most are ${usual}px`);
   }
 
+  for (const el of all) {
+    if (css(el).cursor !== 'pointer' || css(el.parentElement).cursor === 'pointer' || el.closest('a[href], button, input, select, textarea, summary, label, [tabindex]') || el.querySelector('a[href], button, input, select, textarea, summary, [tabindex]')) continue;
+    add('keyboard', el, 'can be clicked but not reached with the keyboard');
+  }
+
+  for (const el of all.filter((node) => node.matches('img'))) {
+    const { width, height } = el.getBoundingClientRect();
+    if (el.complete && !el.naturalWidth && el.currentSrc) add('image', el, 'image did not load');
+    else if (el.naturalWidth && css(el).objectFit === 'fill' && Math.abs(width / height / (el.naturalWidth / el.naturalHeight) - 1) > 0.05) add('image', el, `stretched: shown ${Math.round(width)}x${Math.round(height)}, original ${el.naturalWidth}x${el.naturalHeight}`);
+  }
+
+  const textual = all.filter((el) => ownText(el) && el.innerText?.trim());
+  for (const el of textual) if (parseFloat(css(el).fontSize) < 12) add('small-text', el, `${css(el).fontSize} text`);
+
+  const sizes = textual.filter((el) => el.matches('p, li, td, dd')).map((el) => parseFloat(css(el).fontSize)).sort((a, b) => a - b);
+  const body = sizes[Math.floor(sizes.length / 2)];
+  for (const el of all.filter((node) => node.matches('h1, h2') && node.innerText.trim())) {
+    if (body && parseFloat(css(el).fontSize) <= body && +css(el).fontWeight < 600) add('heading', el, `same size and weight as body text (${css(el).fontSize})`);
+  }
+
+  const segmenter = new Intl.Segmenter('zh-Hant', { granularity: 'word' });
+  const short = 'h1, h2, h3, h4, button, [role=button], [role=tab], label, th, nav a, [class*=btn], [class*=tag], [class*=badge]';
+  for (const el of all.filter((node) => node.matches(short) && !node.querySelector(short) && /\p{Script=Han}/u.test(node.innerText ?? ''))) {
+    const chars = [];
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!visible(node.parentElement)) continue;
+      for (let i = 0; i < node.length; i++) {
+        const range = document.createRange();
+        range.setStart(node, i);
+        range.setEnd(node, i + 1);
+        const box = range.getClientRects()[0];
+        if (box?.width) chars.push({ char: node.data[i], middle: box.top + box.height / 2, height: box.height });
+      }
+    }
+    let line = 0;
+    chars.forEach((c, i) => { if (i && c.middle - chars[i - 1].middle > c.height / 2) line += 1; c.line = line; });
+    if (!line) continue;
+    const text = chars.map((c) => c.char).join('');
+    const last = chars.filter((c) => c.line === line).map((c) => c.char).join('').trim();
+    const split = [...segmenter.segment(text)].filter(({ segment, index, isWordLike }) => isWordLike && /^\p{Script=Han}{2,}$/u.test(segment) && chars[index].line !== chars[index + segment.length - 1].line).map(({ segment }) => segment);
+    if ([...last].length <= 2) add('line-break', el, `last line is only 「${last}」`);
+    else if (split.length) add('line-break', el, `splits the word 「${split.join('」「')}」 across lines`);
+    else if (!el.matches('h1, h2, h3, h4')) add('line-break', el, `wraps to ${line + 1} lines`);
+  }
+
+  const texts = [...new Set(textual.filter((el) => !interactive.some((control) => control.contains(el)) && !el.matches('h1, h2, h3, td, th, label')).map((el) => el.innerText.trim().replace(/\s+/g, ' ')).filter((text) => [...text].length >= 8))].slice(0, 80);
+
   const buttons = interactive.filter((el) => el.matches('button, [role=button], input[type=submit], a[class*=btn], a[class*=button]')).map((el) => {
     const s = css(el);
     return { element: name(el), look: `bg ${s.backgroundColor} | text ${s.color} | radius ${s.borderRadius} | font ${s.fontSize}/${s.fontWeight} | height ${Math.round(el.getBoundingClientRect().height)}` };
   });
-  return { findings, buttons };
+  return { findings, buttons, texts };
 };
 
-const contrast = async () => {
-  const { violations } = await window.axe.run(document, { runOnly: ['color-contrast'] });
-  return violations.flatMap(({ nodes }) => nodes.map((node) => {
-    const el = document.querySelector(node.target[0]);
+const audit = async () => {
+  const { violations, incomplete } = await window.axe.run(document, { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'], rules: { 'target-size': { enabled: false } } });
+  const describe = (node) => {
+    const el = document.querySelector(node.target.flat()[0]);
     const box = el?.getBoundingClientRect();
+    return { element: `${node.target.flat().join(' ')} "${(el?.innerText ?? '').trim().replace(/\s+/g, ' ').slice(0, 30)}"`, box: box ? [box.x + scrollX, box.y + scrollY, box.width, box.height].map(Math.round) : null };
+  };
+  const findings = violations.flatMap(({ id, help, nodes }) => nodes.map((node) => {
+    if (id !== 'color-contrast') return { type: 'accessibility', ...describe(node), detail: `${help} (${id})` };
     const { contrastRatio, expectedContrastRatio, fgColor, bgColor } = node.any[0].data;
-    return { type: 'contrast', element: `${node.target[0]} "${(el?.innerText ?? '').trim().slice(0, 30)}"`, detail: `${contrastRatio}:1 (${fgColor} on ${bgColor}), needs ${expectedContrastRatio}`, box: box ? [box.x + scrollX, box.y + scrollY, box.width, box.height].map(Math.round) : null };
+    return { type: 'contrast', ...describe(node), detail: `${contrastRatio}:1 (${fgColor} on ${bgColor}), needs ${expectedContrastRatio}` };
   }));
+  const unsure = incomplete.filter(({ id }) => id === 'color-contrast').flatMap(({ nodes }) => nodes.map((node) => ({ selector: node.target.flat()[0], ...describe(node) }))).slice(0, 20);
+  return { findings, unsure };
+};
+
+const pictureContrast = async (page, unsure) => {
+  const findings = [];
+  const reader = await page.context().newPage();
+  for (const { selector, element, box } of unsure) {
+    const target = page.locator(selector).first();
+    const style = await target.evaluate((el) => { const s = getComputedStyle(el); return { color: s.color, large: parseFloat(s.fontSize) >= 24 || (parseFloat(s.fontSize) >= 18.66 && +s.fontWeight >= 700) }; }).catch(() => null);
+    if (!style) continue;
+    await target.evaluate((el) => { el.dataset.was = el.getAttribute('style') ?? ''; el.style.setProperty('transition', 'none', 'important'); el.style.setProperty('color', 'transparent', 'important'); el.style.setProperty('text-shadow', 'none', 'important'); });
+    const shot = await target.screenshot({ timeout: 2000 }).catch(() => null);
+    await target.evaluate((el) => { el.setAttribute('style', el.dataset.was); delete el.dataset.was; });
+    if (!shot) continue;
+    const worst = await reader.evaluate(async ([data, color]) => {
+      const image = await createImageBitmap(new Blob([Uint8Array.from(atob(data), (c) => c.charCodeAt(0))]));
+      const canvas = new OffscreenCanvas(image.width, image.height);
+      const pen = canvas.getContext('2d', { willReadFrequently: true });
+      const light = ([r, g, b]) => [r, g, b].map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
+      pen.fillStyle = color;
+      pen.fillRect(0, 0, 1, 1);
+      const text = light(pen.getImageData(0, 0, 1, 1).data);
+      pen.drawImage(image, 0, 0);
+      const { data: pixels } = pen.getImageData(0, 0, image.width, image.height);
+      const ratios = [];
+      const step = Math.max(1, Math.floor(pixels.length / 4 / 5000)) * 4;
+      for (let i = 0; i < pixels.length; i += step) { const back = light(pixels.subarray(i, i + 3)); ratios.push((Math.max(text, back) + 0.05) / (Math.min(text, back) + 0.05)); }
+      return ratios.sort((a, b) => a - b)[Math.floor(ratios.length * 0.1)];
+    }, [shot.toString('base64'), style.color]);
+    const needed = style.large ? 3 : 4.5;
+    if (worst < needed) findings.push({ type: 'contrast', element, box, detail: `about ${worst.toFixed(1)}:1 at the hardest places of the picture or gradient behind it, needs ${needed}` });
+  }
+  await reader.close();
+  return findings;
 };
 
 const slug = (path) => path.replace(/^\/|\/$/g, '').replace(/[^\w-]+/g, '-') || 'home';
@@ -191,15 +282,16 @@ const visit = async (browser, engine, path, width, breakpoint) => {
     await page.evaluate(() => document.fonts.ready.then(() => new Promise((done) => setTimeout(done, 300))));
     const breakpoints = await page.evaluate(readBreakpoints);
     const shifts = await page.evaluate(() => window.__shifts);
-    const { findings, buttons } = await page.evaluate(inspect, touch);
+    const { findings, buttons, texts } = await page.evaluate(inspect, touch);
     if (axeSource && engine === 'chromium' && !breakpoint) {
       await page.evaluate(axeSource);
-      findings.push(...await page.evaluate(contrast));
+      const { findings: broken, unsure } = await page.evaluate(audit);
+      findings.push(...broken, ...await pictureContrast(page, unsure));
     }
     const cls = shifts.reduce((sum, shift) => sum + shift.value, 0);
     if (cls > 0.1) findings.push({ type: 'layout-shift', element: [...new Set(shifts.flatMap((s) => s.elements))].slice(0, 5).join(', '), detail: `CLS ${cls.toFixed(2)}, good is 0.1 or less`, box: null });
     await page.screenshot({ path: join(out, `${file}.png`), fullPage: true });
-    results.push({ path, width, engine, status: response?.status(), finalUrl: page.url(), screenshot: `${file}.png`, errors, findings, buttons });
+    results.push({ path, width, engine, status: response?.status(), finalUrl: page.url(), screenshot: `${file}.png`, errors, findings, buttons, texts });
     return breakpoints;
   } catch (error) {
     skipped.push(`${path} at ${width} in ${engine}: ${error.message.split('\n')[0]}`);
@@ -226,6 +318,20 @@ if (!options.widths) {
   const edges = [...new Set(breakpoints.flatMap((width) => [width - 1, width]))].filter((width) => !base.includes(width));
   await inBatches(options.paths.flatMap((path) => edges.map((width) => () => visit(chromium, 'chromium', path, width, true))));
 }
+
+const presses = [];
+await inBatches(options.paths.flatMap((path) => {
+  const width = base.at(-1);
+  const settings = { browser: chromium, contextOptions: { viewport: { width, height: 900 }, storageState: options.state, reducedMotion: 'reduce' }, url: url(path), wait: options.wait, limit: +options.max, inBatches };
+  const record = (findings) => results.push({ path, width, engine: 'chromium', extra: true, errors: [], findings, buttons: [], texts: [] });
+  const job = (label, run) => () => run().catch((error) => skipped.push(`${label} on ${path}: ${error.message.split('\n')[0]}`));
+  return [
+    job('keyboard focus', async () => record(await tabThrough(settings))),
+    job('hover', async () => record(await hoverShift(settings))),
+    ...(options.press ? [job('pressing controls', async () => { const { findings, pressed, total } = await pressControls(settings); record(findings); presses.push(`${path} ${pressed}/${total}`); })] : []),
+  ];
+}), 3);
+if (!options.press) skipped.push('controls that do nothing: --no-press was used');
 await chromium.close();
 
 if (options.webkit) {
@@ -235,7 +341,7 @@ if (options.webkit) {
     await webkit.close();
   } else skipped.push('Safari engine (WebKit) is not installed: npx playwright install webkit');
 }
-if (!axeSource) skipped.push('contrast: axe-core is not installed');
+if (!axeSource) skipped.push('contrast and accessibility: axe-core is not installed');
 
 const merged = new Map();
 for (const { path, width, engine, findings } of results) {
@@ -250,11 +356,14 @@ for (const { path, width, engine, buttons } of results) {
   if (engine !== 'chromium' || width !== base.at(-1)) continue;
   for (const { element, look } of buttons) (looks[look] ??= []).push(`${path} ${element}`);
 }
-const report = { base: options.base, breakpoints, skipped, findings: [...merged.values()].sort((a, b) => a.path.localeCompare(b.path) || a.type.localeCompare(b.type)), buttonLooks: Object.entries(looks).map(([look, used]) => ({ look, count: used.length, examples: used.slice(0, 4) })).sort((a, b) => b.count - a.count), pages: results.map(({ findings, buttons, ...page }) => page) };
+const texts = Object.fromEntries(options.paths.map((path) => [path, results.find((r) => r.path === path && r.width === base.at(-1) && !r.extra)?.texts ?? []]));
+const views = results.filter((r) => !r.extra);
+const report = { base: options.base, breakpoints, skipped, findings: [...merged.values()].sort((a, b) => a.path.localeCompare(b.path) || a.type.localeCompare(b.type)), buttonLooks: Object.entries(looks).map(([look, used]) => ({ look, count: used.length, examples: used.slice(0, 4) })).sort((a, b) => b.count - a.count), texts, pages: views.map(({ findings, buttons, texts: _, ...page }) => page) };
 writeFileSync(join(out, 'report.json'), JSON.stringify(report, null, 2));
 
 for (const { path, type, element, detail, seen } of report.findings) console.log(`${path}  [${type}]  ${element}  ${detail}  @ ${seen.join(', ')}`);
-console.log(`\n${report.findings.length} candidates, ${results.length} page views, breakpoints: ${breakpoints.join(', ') || 'none found'}`);
+console.log(`\n${report.findings.length} candidates, ${views.length} page views, breakpoints: ${breakpoints.join(', ') || 'none found'}`);
+if (presses.length) console.log(`controls pressed (visible at first load, writes blocked): ${presses.join(', ')}`);
 console.log(`${report.buttonLooks.length} different button looks (see buttonLooks in report.json)`);
 for (const { path, width, status, finalUrl, errors } of report.pages) {
   if (status >= 400) console.log(`HTTP ${status}: ${path} at ${width}`);
