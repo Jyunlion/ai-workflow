@@ -26,10 +26,13 @@ Goal: show from logs how AI work in **this project** went, and the few changes t
 |---|---|---|
 | Weighted share | cache read dominates: long sessions re-send everything on every request | one session per task; start a new one when the topic changes |
 | Context at start | large before any work | shorten always-loaded files (`AGENTS.md`, `CLAUDE.md`); disconnect unused MCP servers |
+| Subagent start | large and many subagents ran | choose an agent type with fewer tools; group small tasks into one subagent |
+| Context after a compaction | still large | start a new session with a short handover instead of continuing |
+| Context written to the cache again | pauses or compactions take a noticeable share | after a long break, start a new session with a short handover; do not change the model halfway |
 | Tools, re-sent | one tool or command carries far more than the rest | limit its output (`head`, quiet flags, line ranges); let a subagent read and return a summary |
 | Repeats | the same file or command again and again with nothing changed | note the answer in the docs; read once |
 | Failures in a row | the same tool fails three times or more | put the working command or the gotcha in Project rules |
-| Over one minute, sleeping or watching | the main session sits waiting | run it in the background and continue; speed up that command |
+| Waiting for background work, over one minute, sleeping or watching | the main session sits waiting while other work was possible | run it in the background and continue; speed up that command |
 | Several calls per reply, reads one by one | independent reads and checks went out singly | send them together |
 | Subagents at once | independent work existed, yet one ran at a time | start them together, each on its own worktree |
 | Skills with no use | a skill that should have run did not | check its description, or whether the work needed it. On-demand skills with no use are normal |
@@ -40,8 +43,10 @@ Low parallelism is only a finding if the work could have been split: check the b
 
 - Only logs on this machine: a cloud session sees its own container's sessions, not those on the owner's computer or in other cloud sessions. For a useful cloud report, run it at the end of a long session.
 - Gemini CLI is not covered. Old logs may have been cleaned up, and a session started in a parent folder counts only while it worked inside the project.
-- Weighted tokens put input, cache and output on one scale; they ignore price differences between models and are not a bill. The dollar figure is Claude Code's own estimate for whole sessions; a subscription is billed differently.
-- Tool sizes are estimated at 4 characters per token, too low for Chinese text. Tool time includes waiting for permission.
+- Weighted tokens put input, cache and output on one scale; cache reads are weighted by model family, and models the script does not know get 0.1. They ignore other price differences between models and are not a bill. The dollar figure is Claude Code's own estimate for whole sessions; a subscription is billed differently.
+- Tool sizes are estimated at 4 characters per token, too low for Chinese text. Tool time includes waiting for permission. A repeat counts as unchanged until an edit tool changes something, so edits made by shell commands are missed.
+- The Codex reader was checked against its source code and made-up logs, not real ones. If its numbers look wrong, say so.
+- Times are in UTC.
 
 ## Fixes
 

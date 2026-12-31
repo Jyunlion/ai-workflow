@@ -34,3 +34,4 @@ Goal: evidence, not claims. Nothing is "done" until the checks have actually run
 
 - Never write "should work" or "tests pass" without having run them in this session.
 - Quote the relevant failing output when something fails.
+- A performance claim needs a target set before the change, then several runs of the old and the new version, alternating on the same machine and data. If the gain misses the target or is no larger than the spread between runs, revert the change and report that.

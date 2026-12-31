@@ -71,4 +71,5 @@ Two roles:
 
 - The User speaks as a real user, never as an engineer: no code suggestions, no implementation details.
 - Findings must come from actually using the app, with steps to reproduce.
+- A simulated round shows what is broken or confusing, never that real people want or would pay for something: treat 想要 and 喜歡 as ideas, and several personas agreeing as one opinion.
 - The product owner decides; the User advises. Record every decision and its reason.
