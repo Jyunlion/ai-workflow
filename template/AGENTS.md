@@ -82,7 +82,7 @@ Default loop for any non-trivial change: **Explore → Tidy docs → Plan → Im
 
 ## Tech stack
 
-Each project decides which language does which work and records it under Stack in the Project section; follow that record. Existing code keeps its language unless the owner asks. When choosing or adding a language, follow `wf-init` step 2.
+Each project decides which language does which work and records it under Stack in the Project section; follow that record. Existing code keeps its language unless the owner asks or moving one part clearly pays off; propose rewriting most of it instead of doing it. When choosing or adding a language, follow `wf-init` step 2.
 
 - **Architecture and design:** follow `docs/architecture.md` (`wf-architecture`), `docs/design.md` (`wf-design`) and the `frontend-design` skill. A first-time user completes the main task without help: guide with visual hierarchy and signifiers, not explanatory text.
 - **Dependencies:** install packages and tools whenever they help, without asking. Confirm the exact name and source first, prefer well-maintained ones, and use a release at least 7 days old unless a newer one fixes a security issue that affects the project. Use the ecosystem's package manager, commit lockfiles, and list what you added and why.

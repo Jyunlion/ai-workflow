@@ -10,7 +10,7 @@ These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GE
 
 ### Tech stack
 
-- Each project decides which language does which work, from what it needs; existing code keeps its language. Choose for efficiency: the speed and resource use the work really needs, mature libraries, how quickly it can be built, tested and fixed, and running cost. Mix languages in one project when that improves performance or saves work, connected through explicit contracts (CLI, HTTP API, queue), and record each choice with its reason.
+- Each project decides which language does which work, from what it needs; existing code keeps its language unless moving one part clearly pays off; propose rewriting most of it instead of doing it. Choose for efficiency: the speed and resource use the work really needs, mature libraries, how quickly it can be built, tested and fixed, and running cost. Mix languages in one project when that improves performance or saves work, connected through explicit contracts (CLI, HTTP API, queue), and record each choice with its reason.
 - UI default: **React + TypeScript + shadcn/ui + Tailwind CSS**; use something else when the project clearly gains from it.
 - Installing packages and tools is allowed whenever needed, without asking. Confirm the exact name and source first, and use a release at least 7 days old unless a newer one fixes a security issue that affects the project. Use the ecosystem's package manager, commit lockfiles, and list what was added and why.
 

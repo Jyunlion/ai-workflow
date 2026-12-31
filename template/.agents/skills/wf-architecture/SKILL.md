@@ -5,7 +5,7 @@ description: Define folder structure, module boundaries, data model, migrations 
 
 # Architecture
 
-Goal: code that stays easy to find, change and run in parallel by several agents, because every project follows a deliberate, written structure grounded in established practice. The baseline rules below are a floor, not the architecture: each project decides its own structure, data model and conventions in `docs/architecture.md`. It is decided once per project and extended by later tasks.
+Goal: code that stays easy to find, change and run in parallel by several agents, because every project follows a deliberate, written structure grounded in established practice. The baseline rules below are a floor, not the architecture: each project decides its own structure, data model and conventions in `docs/architecture.md`. It is decided once per project, then extended and corrected by later tasks.
 
 ## Steps
 

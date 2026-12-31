@@ -5,7 +5,7 @@ description: Define the UX and visual direction of any user interface (web, desk
 
 # Design
 
-Goal: every interface starts from a deliberate, project-specific direction for how it works (UX) and how it looks (visual), grounded in real research, not generic defaults. The baseline UX rules below are a floor, not the design: each project researches its own domain and users and writes its own UX rules in `docs/design.md`. The direction is decided once per project and extended by later tasks, so the product stays consistent.
+Goal: every interface starts from a deliberate, project-specific direction for how it works (UX) and how it looks (visual), grounded in real research, not generic defaults. The baseline UX rules below are a floor, not the design: each project researches its own domain and users and writes its own UX rules in `docs/design.md`. The direction is decided once per project, then extended and corrected by later tasks, so the product stays consistent.
 
 ## Steps
 
