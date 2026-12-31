@@ -61,6 +61,17 @@ grep -q 'if your tool does not load it' "$T/a/AGENTS.md" && pass "不會自動�
 grep -q 'Use the established term' "$T/a/.agents/skills/wf-docs/SKILL.md" && grep -q 'established technical term' "$KIT/global/global-rules.md" && pass "文件改用專有名詞規則已安裝" || fail "缺少文件改用專有名詞規則"
 grep -q '## Mode C: the whole project' "$T/a/.agents/skills/wf-docs/SKILL.md" && grep -q 'Check the claim, not the name' "$T/a/.agents/skills/wf-docs/SKILL.md" && grep -q 'Never rewrite history' "$T/a/.agents/skills/wf-docs/SKILL.md" && grep -q 'Condense without changing meaning' "$T/a/.agents/skills/wf-docs/SKILL.md" && pass "整個專案的文件整理規則已安裝" || fail "缺少整個專案的文件整理規則"
 grep -q 'once and in every mode' "$T/a/AGENTS.md" && grep -q 'however clear the request is' "$T/a/.agents/skills/wf-kickoff/SKILL.md" && grep -q 'run `wf-kickoff`' "$T/a/.agents/skills/wf-init/SKILL.md" && grep -q 'run `wf-kickoff`' "$T/a/.agents/skills/wf-autopilot/SKILL.md" && grep -q 'docs/product.md' "$T/a/docs/README.md" && ! grep -q '產品願景' "$T/a/.agents/skills/wf-autopilot/references/autopilot-template.md" && pass "專案開頭選方向的規則已安裝，產品方向只記在 docs/product.md" || fail "缺少專案開頭選方向的規則，或產品方向記在多個地方"
+grep -q 'starts no `pull_request` CI on a conflicting PR' "$T/a/.agents/skills/wf-ship/SKILL.md" && grep -q 'a conflicting PR gets no CI' "$T/a/.agents/skills/wf-release/SKILL.md" && grep -q 'Hand over to a new session after each batch' "$T/a/.agents/skills/wf-autopilot/SKILL.md" && grep -q 'Heavy tests take turns' "$T/a/.agents/skills/wf-autopilot/SKILL.md" && grep -q 'Never wait over 4 minutes in one reply (trial)' "$T/a/.agents/skills/wf-autopilot/SKILL.md" && grep -q '^## Cloud sessions' "$T/a/.agents/skills/wf-usage/SKILL.md" && grep -q 'Read only what you need' "$T/a/AGENTS.md" && grep -q 'by saved PID' "$T/a/AGENTS.md" && pass "等 CI 前查衝突、換 session、子代理執行方式與雲端用量規則已安裝" || fail "缺少等 CI 前查衝突、換 session、子代理執行方式或雲端用量規則"
+CI_SKILL="$T/a/.agents/skills/wf-ci/SKILL.md"
+[ "$(grep -c '^    runs-on:' "$CI_SKILL")" = "$(grep -c '^    timeout-minutes:' "$CI_SKILL")" ] && [ "$(grep -c '^concurrency:' "$CI_SKILL")" = "$(grep -c '^permissions:' "$CI_SKILL")" ] && pass "CI 範本的每個 workflow 都有唯讀權限，每個 job 都有時間上限" || fail "CI 範本缺少唯讀權限或時間上限"
+LONG="$T/a/.agents/skills/wf-autopilot/scripts/long-run.sh"
+export LONG_RUN_DIR="$T/long-run"
+out="$(LONG_RUN_WAIT=1 bash "$LONG" slow 'sleep 3; echo finished; exit 3')"
+case "$out" in RUNNING*) pass "long-run.sh 時間到會先回報還在執行" ;; *) fail "long-run.sh 沒有回報 RUNNING：$out" ;; esac
+if LONG_RUN_WAIT=1 bash "$LONG" slow 'echo again' >/dev/null 2>&1; then fail "long-run.sh 不應重複啟動同名指令"; fi
+rc=0; out="$(LONG_RUN_WAIT=20 bash "$LONG" slow)" || rc=$?
+[ "$rc" = 3 ] && printf '%s' "$out" | grep -q finished && pass "long-run.sh 傳回輸出與結束代碼" || fail "long-run.sh 結果不正確（${rc}）：$out"
+unset LONG_RUN_DIR
 for ref in $(cd "$T/a" && grep -ohE 'references/[a-z-]+\.md' .agents/skills/wf-*/SKILL.md | sort -u); do
   ls "$T/a"/.claude/skills/*/"$ref" >/dev/null 2>&1 || fail "skill 引用的檔案不存在：${ref}"
 done; pass "skill 引用的附屬檔案都存在"

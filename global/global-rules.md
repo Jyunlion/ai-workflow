@@ -35,7 +35,7 @@ These apply in every repository. A project's own `AGENTS.md` / `CLAUDE.md` / `GE
 - Going live only when the owner asks: cut a temporary `release/YYYY-MM-DD` branch from `develop` and open a PR into `main` for the owner to merge; afterwards sync `main` back into `develop`. Never use `develop` as a PR head and never delete it.
 - Branch names are `<type>/<short-kebab-description>` and say what the branch changes (e.g. `feat/short-url-expiry`); never generic or opaque names like `feat/update`, `wip`, dates or random suffixes (release branches excepted).
 - Never switch branches with uncommitted changes, never touch branches you did not create, never force-push.
-- CI: tests, lint, typecheck and build on every PR; vulnerability scans and Docker build only on PRs into `main`; skip CI and deploys for docs-only changes; cancel superseded runs with `concurrency`.
+- CI: tests, lint, typecheck and build on every PR; vulnerability scans and Docker build only on PRs into `main`; skip CI and deploys for docs-only changes; cancel superseded runs with `concurrency`; read-only `permissions` and a `timeout-minutes` on every job.
 
 ### Engineering
 
