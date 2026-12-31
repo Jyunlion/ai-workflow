@@ -11,12 +11,12 @@ Goal: a steady, sourced stream of product ideas that Autopilot and the owner can
 
 1. **Context** — read `docs/README.md`, the product direction (`docs/product.md`, or `README.md` if it is missing), and earlier entries in `docs/research-updates.md`. Note which earlier suggestions were built (check `docs/autopilot.md` and merged PRs) so you do not repeat them.
 2. **Research on the web.** This needs network access; if you have none, say so in one zh-TW line and end this skill (an Autopilot run continues with its other sources). Cover:
-   - competitors and comparable products: new features, pricing, changelogs and launches;
-   - user feedback: reviews, app stores, forums, social posts about this product or its competitors;
+   - competitors and comparable products: new features, pricing, changelogs and launches; and what people use when they have no such product (a spreadsheet, a chat group, paper);
+   - user feedback: reviews, app stores, forums, social posts about this product or its competitors. Weigh what people did (paid, switched, built a workaround) above what they say they want, and say how many separate people said it and when: one post is one opinion;
    - trends and technology: new versions or security advisories for the project's dependencies, platform changes;
    - regulation, when the product touches payments, privacy, health or similar areas;
    - **other kinds of products:** describe the hardest open user problem without this product's own terms and search how unrelated products solved it. Keep an idea only if you can say what makes it work there and why that also holds here;
-   - **beyond the chosen direction:** `docs/product.md` guides what gets built, not what you look at. Each time, look for other users, problems or approaches worth more than the current ones, and for evidence that the current direction is wrong. If you find nothing convincing, say so instead of forcing an idea.
+   - **beyond the chosen direction:** `docs/product.md` guides what gets built, not what you look at. Each time, look for other users, problems or approaches worth more than the current ones, and for evidence that the current direction is wrong. Start with the 「假設」 rows in `docs/product.md`: check the one that would change the most if wrong and has not been checked yet. If you find nothing convincing, say so instead of forcing an idea.
    Search narrowly and open only what could change a suggestion. Prefer primary sources, but a vendor's page only proves that a feature exists, not that it works well or is wanted. Cite only pages you opened, never a search snippet or memory, with link and date.
    Before you suggest something, check in the code or the app that it does not exist already, and search once for the case against it (who dropped it, who complains about it); put what you find in the reason. Write 「沒找到」 and where you looked, never 「沒有人做」.
 3. **Write a new entry** at the top of `docs/research-updates.md` (zh-TW), creating the file if needed:
@@ -42,7 +42,7 @@ Goal: a steady, sourced stream of product ideas that Autopilot and the owner can
    |------|-----------|------|------|------|
 
    ### 方向以外的機會
-   - <機會，或目前方向可能有錯的證據>（[來源，YYYY-MM](URL)）— 會改變什麼、影響與成本；沒有就寫「無」
+   - <機會，或目前方向可能有錯的證據>（[來源，YYYY-MM](URL)）— 會改變什麼、反面證據、影響與成本；沒有就寫「無」
 
    ### 過往建議追蹤
    - <之前的建議> — 已實作／進行中／未採納（原因）

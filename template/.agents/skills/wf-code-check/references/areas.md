@@ -40,8 +40,8 @@ Each point is a question to answer from the code. Skip areas the project does no
 ## Performance
 
 - Queries inside loops, lists with no limit, filters and joins on large tables without an index, whole objects loaded for a list.
-- Slow work inside a request that could run in the background; the same external call repeated.
-- Caches without expiry or a rule for clearing them, or shared between users by mistake.
+- Slow work inside a request that could run in the background; the same external call repeated; independent calls or queries awaited one after another.
+- Caches without expiry or a rule for clearing them; caches or global variables that can carry one user's data into another's request.
 - Measure or show the query plan where you can; otherwise say it was read from code.
 
 ## Frontend code
@@ -52,7 +52,7 @@ Web, mobile and desktop screens. How they look and feel belongs to `wf-ui-check`
 - **Requests:** a slow earlier response overwriting a newer one; a second click sending the form twice; failures the user never hears about; input lost after an error.
 - **Trust:** prices, permissions or limits decided only in the browser; text from users inserted as raw HTML; long-lived tokens where any script can read them.
 - **Leaks:** timers, listeners, subscriptions and requests that go on after the screen closes.
-- **Contract:** types and fields that differ from what the API really returns; empty and missing values not handled.
+- **Contract:** types and fields that differ from what the API really returns; empty and missing values not handled; data an older version saved on the device that the new one cannot load.
 - **Structure:** components that fetch, apply business rules and draw all at once; near-identical components that should be one.
 - **Speed:** large bundles loaded everywhere, full-size images, heavy work on every render, long lists drawn whole.
 

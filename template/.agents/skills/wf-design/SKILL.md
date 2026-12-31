@@ -77,9 +77,9 @@ Every project starts here and refines them in `docs/design.md`.
 
 - **Accessibility:** WCAG 2.2 AA: keyboard operable, visible focus never hidden, sufficient contrast, labeled controls, no puzzle-style authentication, reduced-motion support.
 - **Targets:** at least 24×24 CSS px (WCAG 2.2 AA), 44×44 for touch; primary actions large and within thumb reach on mobile (Fitts's law).
-- **Responsive:** works from 360 px wide up to desktop without horizontal scrolling; layouts and tables adapt instead of shrinking.
+- **Responsive:** works from 320 px wide (WCAG 2.2, 1.4.10) up to desktop without horizontal scrolling; layouts and tables adapt instead of shrinking.
 - **Content:** plain zh-TW in the users' words, no internal jargon; buttons start with a verb and say what happens.
-- **Honesty:** no dark patterns (hidden costs, confirmshaming, forced continuity, preselected upsells).
+- **Honesty:** no dark patterns (hidden costs, confirmshaming, forced continuity, preselected upsells). Never invent proof: testimonials, user counts, ratings, customer logos and certifications appear only when real; otherwise leave that section out.
 
 ## Rules
 

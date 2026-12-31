@@ -23,7 +23,7 @@ Goal: find what looks broken or is hard to use, with evidence. This skill checks
    node <repo>/.agents/skills/wf-ui-check/scripts/measure.mjs --base http://localhost:3000 --out <temp dir> /path /other
    ```
 
-   It opens each page at 360, 768 and 1280 px and on both sides of every CSS breakpoint it finds, repeats phone and desktop in WebKit (Safari's engine), then at desktop width clicks, tabs to and hovers the controls visible at first load, and writes `report.json` and screenshots. `--state <file>` passes a Playwright login state; `--help` lists the rest. Keep the output and any login state out of the repo.
+   It opens each page at 320, 360, 768 and 1280 px and on both sides of every CSS breakpoint it finds, repeats phone and desktop in WebKit (Safari's engine), then at desktop width clicks, tabs to and hovers the controls visible at first load, and writes `report.json` and screenshots. `--state <file>` passes a Playwright login state; `--help` lists the rest. Keep the output and any login state out of the repo.
 4. **Look at the screenshots.** Measurements are candidates, not verdicts: open the screenshot behind each one and drop what is intended (a badge on a card's corner, a carousel, a control that already shows its result). Then judge what the script cannot, using the table below.
 5. **Try the hard cases** on the main screens: no data, one item, many items, very long names and numbers, an error, a slow load, and opened menus and dialogs, whose controls the script does not reach. Use test data or intercepted responses (Playwright `page.route`).
 6. **Report** with the template below. Merge the same cause into one finding, worst first.
@@ -47,7 +47,6 @@ Goal: find what looks broken or is hard to use, with evidence. This skill checks
 | | Consistency | `buttonLooks` | same kind of button, same look on every page |
 | | Contrast | `contrast` | text over images and gradients, where the number is an estimate; dark mode if there is one |
 | | Touch target | `touch-target` | main actions large and within thumb reach |
-
 | Function | Accessibility | `accessibility`, `keyboard`, `focus` | everything works with the keyboard, with a visible focus; controls and fields have names |
 | | Dead controls | `dead-control` | things that look usable and do nothing |
 | Content and quality | Line breaks | `line-break` | headings, buttons and labels that leave one or two characters on the last line, split a word or wrap when they should not |

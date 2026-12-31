@@ -21,8 +21,8 @@ Goal: the owner chooses the direction by looking at concrete options, before any
    - Vague request: the directions differ in who they serve or which problem they solve, never only in the number of features.
    - Clear request: keep the owner's idea and vary its focus, such as which task comes first or how it is used.
 3. **Round 2: questionnaire.** Follow directly with every area below that applies to the chosen direction, typically 8–15 questions. When round 1 has an obvious answer, send both rounds together.
-4. **Record** the result in `docs/product.md` (template below) and list the file in `docs/README.md`. In a new project it ships with the skeleton from `wf-init`; otherwise ship it with `wf-ship` as a docs-only change.
-5. **Continue without asking.** Decide everything else yourself from `docs/product.md`. Only the always-ask items in `AGENTS.md`, and the approvals of Involved mode if the owner chose it, still stop for the owner.
+4. **Record** the result in `docs/product.md` (template below) and list the file in `docs/README.md`. Ship it right away with `wf-ship` as a docs-only change, before `wf-init` or any other work, so the answers cannot be lost.
+5. **Continue without asking.** Decide everything else yourself from `docs/product.md`. Only the approvals of Involved mode, if the owner chose it, still stop for the owner; handle always-ask items as `AGENTS.md` says.
 6. **Build the first version as one core journey** that really works, before other features. As soon as it runs, tell the owner in one or two lines how to try it, and that a change of direction is still cheap before more is built. Do not wait for a reply.
 
 ## Illustrations
@@ -37,7 +37,7 @@ Ask about the big picture only, in the owner's words rather than technical terms
 | Area | What to settle |
 |------|----------------|
 | Users | who uses it; only the owner, a team, or the public; rough scale |
-| Core task | the one thing the first version must do well |
+| Core task | the one thing the first version must do well, and how users get it done today |
 | Scope | which features come first, which wait until later, and what it should never do |
 | Usage | where and when it is used; phone, computer or both; web, app or other |
 | Accounts | sign-in or not; different roles or not |
@@ -66,6 +66,7 @@ Ask about the big picture only, in the owner's words rather than technical terms
 ## 產品願景
 - 目標使用者：...
 - 要解決的問題：...
+- 現在怎麼解決：<不用這個產品時的做法，以及哪裡不好>
 - 核心價值：...
 - 主要使用情境：...
 

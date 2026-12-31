@@ -7,7 +7,7 @@ import { hoverShift, pressControls, tabThrough } from './probe.mjs';
 const usage = `Usage: node measure.mjs --base <url> --out <dir> [options] <path>...
 
   --state <file>    Playwright storage state for signed-in pages
-  --widths <list>   comma-separated widths (default 360,768,1280 plus both sides of each CSS breakpoint)
+  --widths <list>   comma-separated widths (default 320,360,768,1280 plus both sides of each CSS breakpoint)
   --wait <selector> element that shows the page is ready
   --no-webkit       skip the Safari engine
   --no-press        do not click the controls (writes are always blocked: only GET requests go out)
@@ -68,7 +68,7 @@ const readBreakpoints = () => {
     }
   };
   for (const sheet of document.styleSheets) { try { visit(sheet.cssRules); } catch { continue; } }
-  return [...found].filter((width) => width > 360 && width <= 1920).sort((a, b) => a - b);
+  return [...found].filter((width) => width > 320 && width <= 1920).sort((a, b) => a - b);
 };
 
 const inspect = (touch) => {
@@ -311,7 +311,8 @@ const inBatches = async (jobs, size = 4) => {
 };
 
 const chromium = await playwright.chromium.launch();
-const base = options.widths ? options.widths.split(',').map(Number) : [360, 768, 1280];
+const base = options.widths ? options.widths.split(',').map(Number) : [320, 360, 768, 1280];
+const phone = base.find((width) => width >= 360) ?? base[0];
 const found = await inBatches(options.paths.flatMap((path) => base.map((width) => () => visit(chromium, 'chromium', path, width, false))));
 const breakpoints = [...new Set(found.flat())].sort((a, b) => a - b);
 if (!options.widths) {
@@ -337,7 +338,7 @@ await chromium.close();
 if (options.webkit) {
   const webkit = await playwright.webkit?.launch().catch(() => null);
   if (webkit) {
-    await inBatches(options.paths.flatMap((path) => [base[0], base.at(-1)].map((width) => () => visit(webkit, 'webkit', path, width, false))));
+    await inBatches(options.paths.flatMap((path) => [phone, base.at(-1)].map((width) => () => visit(webkit, 'webkit', path, width, false))));
     await webkit.close();
   } else skipped.push('Safari engine (WebKit) is not installed: npx playwright install webkit');
 }
