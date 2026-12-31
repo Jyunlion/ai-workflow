@@ -81,7 +81,7 @@ Goal: code that stays easy to find, change and run in parallel by several agents
 - The owner's explicit architecture instructions always win over references and defaults.
 - The baseline rules never replace project thinking: a `docs/architecture.md` that only restates the baseline is incomplete.
 - Prefer the simplest structure that meets today's needs; add layers, services or abstractions when a real need appears.
-- Restructuring existing code is a separate refactor item, done in small steps with tests passing, never mixed into feature work.
+- Restructuring existing code is a separate refactor item, done in small steps with tests passing, never mixed into feature work or fixes. Where the code lacks tests, first add ones that pin its current behavior.
 - In Involved mode the architecture is approved together with the plan. Otherwise, record it and continue.
 - Keep `docs/architecture.md` short and decisive; `wf-docs` rules apply.
 - Libraries and CLI-only projects: apply the same steps at a smaller scale (package layout, public API, error types, config).
