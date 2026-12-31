@@ -6,7 +6,7 @@ The owner's shared AI coding workflow kit, applied to other repositories; not an
 
 - `template/` — files copied into target projects.
 - `global/global-rules.md` — user-level defaults installed into `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`.
-- `scripts/bootstrap.sh` applies or updates the kit in a project; `scripts/doctor.sh` is also copied into projects as `.agents/doctor.sh`.
+- `scripts/bootstrap.sh` applies or updates the kit in a project; `scripts/doctor.sh` is also copied into projects as `.agents/doctor.sh`; `scripts/install-global.sh` installs the global rules.
 - `scripts/test.sh` — end-to-end tests; run after every change.
 - `README.md` (setup, how it works, maintenance) and `docs/guide.md` (day-to-day usage) — owner-facing docs in zh-TW. Each topic lives in one of them; the other links to it.
 

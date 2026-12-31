@@ -100,7 +100,7 @@ For any non-trivial change, run each step's skill without being asked; if your t
 - **`main` is production; `develop` is staging** (every update deploys staging). Never delete `develop` or use it as a PR head; if missing, create it from `main`. Do not rely on branch protection: GitHub Free does not enforce it on private repositories.
 - **Every change:** its own branch from the latest `origin/develop`, shipped with `wf-ship`.
 - **Going live:** only via `wf-release`; the owner merges its PR into `main`, or you do if the Project section says the owner's 「上線」 approves the merge.
-- **Never commit directly to `main` or `develop`**, except on `develop`: syncing `main` back after a release, Autopilot bookkeeping in `docs/autopilot.md` and `docs/user-feedback.md`, and the merge of a fully verified branch when you have no PR access (`wf-ship`).
+- **Never commit directly to `main` or `develop`**, except on `develop`: syncing `main` into it, Autopilot bookkeeping in `docs/autopilot.md` and `docs/user-feedback.md`, and the merge of a fully verified branch when you have no PR access (`wf-ship`).
 - **Branch names:** `<type>/<short-kebab-description>`, 2–5 lowercase English words that say what the branch changes (e.g. `feat/user-login`). Never generic or opaque names (`fix/bug`, `wip`, `task-1`, dates, random or session suffixes, tool prefixes like `claude/`), except `release/YYYY-MM-DD`.
 - **Working with branches:** never switch with uncommitted changes (commit or stash; never discard work), only rewrite or delete branches you created, never force-push. List the branches you created in the briefing.
 - **Commits:** one logical change each, Conventional Commits, subject in zh-TW, ≤ 72 chars: `fix(auth): 修正 token 過期未重新整理`.
