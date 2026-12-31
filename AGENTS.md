@@ -20,4 +20,6 @@ The owner's shared AI coding workflow kit, applied to other repositories; not an
 - Never overwrite user content outside `ai-workflow:*` marker blocks.
 - When changing `template/`, `global/` or scripts, update `README.md` / `docs/guide.md` and extend `scripts/test.sh`.
 - Work directly on `main`; this repo and `project-template` have no `develop`. After pushing a change to `template/` or `scripts/`, sync `project-template` (see 自訂與維護 in `README.md`), or new projects get the old rules.
+- After a push, never wait for CI in the foreground: start one background command that ends when the runs finish, report to the owner that CI is still running, and come back only to report the result or fix a failure.
+- Cloud sessions often cannot open documentation sites (`getaddrinfo ENOTFOUND`). Do not retry another page of the same site: read the official docs from the project's GitHub repository (`git clone --depth 1`, `raw.githubusercontent.com`) or its npm or PyPI package instead.
 - Commits: Conventional Commits with zh-TW subject, e.g. `feat(skills): 新增 debug skill`.
