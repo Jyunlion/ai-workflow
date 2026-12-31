@@ -1,16 +1,22 @@
 ---
 name: wf-ui-check
-description: Check a web UI's screens on demand - alignment, spacing, overflow, truncation, overlap, responsive breakpoints, cross-browser, layout shift, FOUC, empty states, visual hierarchy, consistency, contrast and touch targets - by measuring the running app and looking at screenshots, then report in zh-TW without changing code. Use only when the owner asks, e.g. 「檢查畫面」「檢查版面」「有沒有跑版」「UI 檢查」.
+description: Check a UI on demand, in two ways. Screens - alignment, spacing, overflow, truncation, overlap, responsive breakpoints, cross-browser, layout shift, FOUC, empty states, visual hierarchy, consistency, contrast and touch targets, by measuring the running app and looking at screenshots. Intuitive use - walk the main tasks as a first-time user and find where and why they get stuck. Reports in zh-TW without changing code. Use only when the owner asks, e.g. 「檢查畫面」「檢查版面」「有沒有跑版」「UI 檢查」「檢查直覺性」「好不好懂」.
 ---
 
 # UI check
 
 Goal: find what looks broken or is hard to use, with evidence. This skill checks and reports; it changes no product code unless the owner also asks for fixes.
 
-## Steps
+## Which check
+
+- 「檢查畫面」「檢查版面」「跑版」: the screen check, in the steps below.
+- 「檢查直覺性」「好不好懂」「會不會用」: the intuitive-use check. Follow steps 1 and 2 below for access and safety, then `references/intuitive.md` instead of the rest.
+- Both, or 「完整檢查」「UI 檢查」 with nothing more specific: run the two at the same time and give one report with one numbering.
+
+## Steps for the screen check
 
 1. **Scope** — the pages the owner names; otherwise every main screen in `docs/design.md` or the router, saying which you left out. Include signed-in pages, and one page per dynamic route.
-2. **Start the app** with test data (Commands in `AGENTS.md`), or use staging. Never production data; do not submit, delete or send anything while checking.
+2. **Start the app** with test data (Commands in `AGENTS.md`), or use staging. Never production data, real payments, or real emails and messages. The screen check submits and deletes nothing; the intuitive-use check may, on test data, because it finishes the tasks.
 3. **Measure** with the bundled script, run from a directory where `playwright` and `axe-core` are installed. If the project lacks either, install them in a temporary directory outside the repo and run from there, so the project gets no new dependency:
 
    ```bash
@@ -62,6 +68,6 @@ Judge against `docs/design.md` first, then the baseline UX rules in `wf-design`.
 
 ## Rules
 
-- Account for all 15 items: a finding, no problem, or not checked with the reason. Never report an item as fine without having looked.
+- Screen check: account for all 15 items: a finding, no problem, or not checked with the reason. Never report an item as fine without having looked.
 - WebKit on Linux is close to Safari, not identical: real iPhone behavior (toolbars, keyboard, notch) stays unchecked, so say so.
-- Not a web UI (native, desktop, terminal): skip the script and check the same items from the platform's own screenshots.
+- Not a web UI (native, desktop, terminal): skip the script and Playwright and check the same items from the platform's own screenshots.
